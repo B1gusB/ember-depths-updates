@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#5f9187">
+<title>Tillwick</title>
+<style>:root{--paper:#f3e6c4;--paper2:#e6d6ae;--ink:#2e2a2b;--ink2:#6b5a4c;--moss:#5f9187;--moss2:#2f5552;--clay:#a8503c;--sky:#a9cbd6;--gold:#c99a3a;--red:#9c4a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d2620;touch-action:none;font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.hide{display:none!important}
+button{font-family:inherit;color:var(--ink);border:none;cursor:pointer}
+.ib{width:40px;height:40px;border-radius:12px;background:rgba(243,230,196,.92);font-size:20px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#hud{position:fixed;left:0;right:0;top:0;pointer-events:none;padding:calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 0 calc(8px + env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:flex-start}
+#clock{background:rgba(243,230,196,.92);border-radius:12px;padding:5px 10px;font-size:13px;line-height:1.3;box-shadow:0 2px 0 rgba(0,0,0,.25);min-width:120px}
+#date{font-weight:700}#money{color:var(--moss2);font-weight:800;font-variant-numeric:tabular-nums}
+#hudr{display:flex;gap:8px;align-items:center;pointer-events:auto}
+#energy{width:110px;height:14px;border-radius:7px;background:rgba(59,47,42,.55);overflow:hidden;border:2px solid var(--paper)}
+#enfill{height:100%;background:#5f9187;width:100%}
+#vehud{position:fixed;top:calc(64px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));background:rgba(243,230,196,.9);border-radius:10px;padding:4px 8px;font-size:12px;line-height:1.35;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#vehud .bar{display:inline-block;width:60px;height:7px;background:#cdbf9f;border-radius:4px;vertical-align:middle;overflow:hidden}
+#vehud .bar i{display:block;height:100%;background:var(--clay)}
+#toolbar{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(59,47,42,.55);padding:4px;border-radius:12px}
+.slot{width:44px;height:44px;border-radius:9px;background:var(--paper);position:relative;display:flex;align-items:center;justify-content:center}
+.slot.sel{outline:3px solid var(--gold);outline-offset:-1px;background:#fff7e3}
+.slot canvas{width:32px;height:32px;image-rendering:pixelated}
+.slot .n{position:absolute;right:3px;bottom:1px;font-size:10px;font-weight:700}
+.slot .k{position:absolute;left:3px;top:1px;font-size:9px;color:var(--ink2)}
+#touch{position:fixed;inset:0;pointer-events:none}
+#stickZone{position:absolute;left:0;bottom:0;width:45%;height:70%;pointer-events:auto}
+#stickBase{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(243,230,196,.18);border:2px solid rgba(243,230,196,.4);left:calc(30px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom))}
+#stickKnob{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(243,230,196,.75);left:31px;top:31px}
+#btns{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:170px;height:170px;pointer-events:none}
+.rb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(243,230,196,.9);font-weight:700;font-size:12px;box-shadow:0 3px 0 rgba(0,0,0,.3);width:54px;height:54px;padding:0;line-height:1.05}
+.rb.big{width:80px;height:80px;right:0;bottom:0;background:#f7e7b9;font-size:14px}
+.rb:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+#bVeh{right:88px;bottom:4px}#bWork{right:12px;bottom:90px}#bBag{right:86px;bottom:70px;width:44px;height:44px}
+#bVeh:not(.hide)~#bBag{right:96px;bottom:92px}
+#bWork.on{background:#bfe08e}
+#toast{position:fixed;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:5}
+#toast div{background:rgba(59,47,42,.85);color:var(--paper);padding:5px 12px;border-radius:10px;font-size:13px;animation:tin .25s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}}
+#dlg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(640px,94vw);background:var(--paper);border-radius:14px;padding:10px 14px 10px;box-shadow:0 4px 0 rgba(0,0,0,.3);z-index:8;border:2px solid var(--moss2)}
+#dlgName{font-weight:800;color:var(--clay);font-size:14px;margin-bottom:3px}
+#dlgText{font-size:15px;line-height:1.4;min-height:40px}
+#dlgBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.pb{background:var(--moss);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:0 2px 0 var(--moss2)}
+.pb.alt{background:var(--paper2);color:var(--ink);box-shadow:0 2px 0 #c2b391}
+.pb:disabled{opacity:.45}
+#panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:92vh;background:var(--paper);border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.3);z-index:9;display:flex;flex-direction:column;border:2px solid var(--moss2)}
+#pHead{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;font-weight:800;font-size:17px;background:var(--moss);color:#fbf6ea;border-radius:13px 13px 0 0;margin-bottom:8px}
+#pHead .ib{width:34px;height:34px;font-size:16px;background:var(--paper2)}
+#pBody{overflow-y:auto;padding:0 12px 12px;font-size:14px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.tabs{display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap}
+.tab{background:var(--paper2);border-radius:9px;padding:6px 11px;font-weight:700;font-size:13px}
+.tab.on{background:var(--clay);color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:6px 6px;border-radius:10px;background:rgba(255,255,255,.45);margin-bottom:5px}
+.row canvas{width:32px;height:32px;image-rendering:pixelated;flex:none}
+.row .d{flex:1;min-width:0}.row .d b{display:block}.row .d small{color:var(--ink2);font-size:12px}
+.row .pr{font-weight:800;color:var(--moss2);white-space:nowrap}
+.row .pb{padding:6px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.cell{background:rgba(255,255,255,.5);border-radius:10px;padding:4px;text-align:center;font-size:11px;position:relative}
+.cell canvas{width:36px;height:36px;image-rendering:pixelated}
+.cell .n{position:absolute;right:5px;top:3px;font-weight:800}
+.cell.sel{outline:3px solid var(--gold)}
+.note{color:var(--ink2);font-size:12.5px;margin:4px 2px 8px;line-height:1.35}
+.hearts{color:var(--red);letter-spacing:1px;font-size:13px}
+#fade{position:fixed;inset:0;background:#141a16;opacity:0;pointer-events:none;transition:opacity .5s;z-index:20}
+#fade.on{opacity:1;pointer-events:auto}
+#title{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#a9cbd6}
+#title.hide{display:none}
+#title h1{margin:0;font-size:clamp(34px,8vw,60px);color:#3b2f2a;letter-spacing:1px;text-shadow:0 3px 0 rgba(255,255,255,.5)}
+#title .sub{color:#4f4136;font-size:14px;margin-bottom:10px}
+#title .pb{min-width:200px;font-size:16px;padding:11px 18px}
+#title canvas{image-rendering:pixelated}
+#hudl{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+#goal{background:rgba(47,85,82,.88);color:#fbf6ea;border-radius:10px;padding:4px 9px;font-size:12px;max-width:min(330px,46vw);line-height:1.3}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" class="hide">
+  <div id="hudl"><div id="clock"><div id="date"></div><div id="time"></div><div id="money"></div></div><div id="goal" class="hide"></div></div>
+  <div id="hudr"><div id="energy"><div id="enfill"></div></div><button id="menuBtn" class="ib">&#9776;</button></div>
+  <div id="vehud" class="hide"></div>
+</div>
+<div id="toolbar" class="hide"></div>
+<div id="touch" class="hide">
+  <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
+  <div id="btns">
+    <button id="bAct" class="rb big">Use</button>
+    <button id="bVeh" class="rb hide">Exit</button>
+    <button id="bWork" class="rb hide">Work</button>
+    <button id="bBag" class="rb sm">Bag</button>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="dlg" class="hide"><div id="dlgName"></div><div id="dlgText"></div><div id="dlgBtns"></div></div>
+<div id="panel" class="hide"><div id="pHead"><span id="pTitle"></span><button id="pClose" class="ib">&#10005;</button></div><div id="pBody"></div></div>
+<div id="fade"></div>
+<div id="title"></div>
+<script>/* ===== data.js ===== */
+// ---------- Tillwick data (numbers from farmgame/design/design.md) ----------
+const TITLE = 'Tillwick', FARM_NAME = 'Bellbrook';
+const SEASONS = ['Spring', 'Summer', 'Fall', 'Winter'];
+const DAYNAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const SEASON_DAYS = 14, FEST_DAY = 10;
+const DAY_START = 6 * 60, DAY_END = 26 * 60, SEC_PER_MIN = 0.65;
+const UNIT = 'bu';
+const WEATHER_ICON = { sun: '☀', rain: '☂', storm: '⛈', snow: '❄' };
+const RAIN = [{ rain: .25 }, { rain: .12, storm: .05 }, { rain: .20 }, { snow: .30 }];
+const ENERGY_COST = { hoe: 2, water: 1, clear: 1 };
+const HEART = 100, MAX_HEARTS = 8, TALK_PTS = 15, FEST_TALK_PTS = 25;
+const GIFT_PTS = { love: 80, like: 40, neutral: 15, dislike: -20 };
+const FERT_TILE = 1.2, FERT_BONUS = .4;
+const FUEL_FARM = 1.4, FUEL_PUMP = 1.5;
+const SILO_CAP = 3000, RESALE = .5, RENT_REAPER = 250;
+const PRICE_WOB = [.88, 1.12], SPIKE = 1.25, CONTRACT_MULT = 1.3;
+
+// shape/col only change the look. seasons: 0 spring 1 summer 2 fall 3 winter
+const CROPS = {
+  // hand crops (garden / greenhouse): seed = packet price, sell = fixed price
+  radish: { name: 'Radish', seasons: [0], seed: 10, days: 4, regrow: 0, yield: 1, sell: 30, shape: 'root', col: '#c8523a', col2: '#e07a64' },
+  lettuce: { name: 'Lettuce', seasons: [0, 2], seed: 15, days: 5, regrow: 0, yield: 1, sell: 40, shape: 'bush', col: '#9cbf5a', col2: '#c4dc8a', leaf: '#7fae4e' },
+  peas: { name: 'Peas', seasons: [0], seed: 20, days: 7, regrow: 3, yield: 1, sell: 24, shape: 'vine', col: '#7fae4e', col2: '#a9d070' },
+  strawberry: { name: 'Strawberry', seasons: [0], seed: 60, days: 7, regrow: 3, yield: 1, sell: 45, shape: 'bush', col: '#c8523a', col2: '#f3e6c4' },
+  tomato: { name: 'Tomato', seasons: [1], seed: 40, days: 8, regrow: 3, yield: 1, sell: 38, shape: 'vine', col: '#c8523a', col2: '#e07a64' },
+  courgette: { name: 'Courgette', seasons: [1], seed: 25, days: 6, regrow: 0, yield: 1, sell: 55, shape: 'root', col: '#4f7a3a', col2: '#6e9a45', leaf: '#3e6b3a' },
+  melon: { name: 'Melon', seasons: [1], seed: 70, days: 10, regrow: 0, yield: 1, sell: 190, shape: 'round', col: '#a9c77a', col2: '#6e9a45' },
+  blueberry: { name: 'Blueberry', seasons: [1], seed: 80, days: 9, regrow: 2, yield: 3, sell: 20, shape: 'bush', col: '#5b7895', col2: '#7f9ab5' },
+  carrot: { name: 'Carrot', seasons: [2, 0], seed: 15, days: 5, regrow: 0, yield: 1, sell: 42, shape: 'root', col: '#d9813a', col2: '#e89a58' },
+  beetroot: { name: 'Beetroot', seasons: [2], seed: 20, days: 6, regrow: 0, yield: 1, sell: 50, shape: 'root', col: '#7a3e6b', col2: '#9c5a8a' },
+  pumpkin: { name: 'Pumpkin', seasons: [2], seed: 90, days: 11, regrow: 0, yield: 1, sell: 270, shape: 'round', col: '#d9813a', col2: '#b86a2c' },
+  cranberry: { name: 'Cranberry', seasons: [2], seed: 70, days: 7, regrow: 2, yield: 2, sell: 20, shape: 'bush', col: '#9c2f3a', col2: '#c8523a' },
+  kale: { name: 'Frost Kale', seasons: [3], seed: 30, days: 6, regrow: 0, yield: 1, sell: 70, shape: 'bush', col: '#6f9a9a', col2: '#eef2f4', leaf: '#4f7a7a' },
+  // field crops (machines): seedTile = c per tile, yieldTile = bu per tile, price = co-op base c/bu
+  wheat: { field: 1, name: 'Wheat', seasons: [0, 1], days: 10, seedTile: 2, yieldTile: 3.0, price: 6.0, seasonPrice: [1, .9, .95, 1.2], shape: 'grain', col: '#e6c870', col2: '#c9a852' },
+  barley: { field: 1, name: 'Barley', seasons: [0, 2], days: 8, seedTile: 2, yieldTile: 3.2, price: 5.0, seasonPrice: [.9, 1, .95, 1.15], shape: 'grain', col: '#d9c27a', col2: '#b9a25a' },
+  oats: { field: 1, name: 'Oats', seasons: [0, 1, 2], days: 7, seedTile: 1, yieldTile: 3.0, price: 4.5, seasonPrice: [.95, .9, 1, 1.2], shape: 'grain', col: '#cdbf8e', col2: '#ad9f6e' },
+  canola: { field: 1, name: 'Canola', seasons: [0, 1], days: 12, seedTile: 3, yieldTile: 2.0, price: 11, seasonPrice: [1.05, .9, 1, 1.15], shape: 'bush', col: '#e8d34a', col2: '#e8d34a', leaf: '#6e9a45' },
+  maize: { field: 1, name: 'Maize', seasons: [1], days: 14, seedTile: 4, yieldTile: 4.0, price: 6.5, seasonPrice: [1.1, 1.05, .85, 1.2], shape: 'tall', col: '#d6b34e', col2: '#b8962e', leaf: '#5f8f3e' },
+  sunflower: { field: 1, name: 'Sunflower', seasons: [1, 2], days: 12, seedTile: 3, yieldTile: 2.2, price: 10, seasonPrice: [1.1, 1, .85, 1.15], shape: 'tall', head: 1, col: '#e3b23c', col2: '#6e4e35', leaf: '#6a9440' },
+  soybean: { field: 1, name: 'Soybeans', seasons: [1, 2], days: 11, seedTile: 3, yieldTile: 2.4, price: 9.5, seasonPrice: [1.05, 1, .85, 1.2], shape: 'bush', col: '#b8a25a', col2: '#d0bc78', leaf: '#7aa84c' },
+  wwheat: { field: 1, name: 'Winter Wheat', seasons: [2], days: 16, seedTile: 2, yieldTile: 3.4, price: 6.5, seasonPrice: [1, .9, .95, 1.2], shape: 'grain', col: '#e0c068', col2: '#c0a048', dormant: 1 },
+};
+const FORAGE = {
+  wildGarlic: { name: 'Wild Garlic', season: 0, sell: 25, col: '#f3e6c4' },
+  posy: { name: 'Meadow Posy', season: 1, sell: 30, col: '#e8b4b8' },
+  blackberry: { name: 'Blackberries', season: 1, sell: 20, col: '#4a2a4a' },
+  hazelnut: { name: 'Hazelnuts', season: 2, sell: 35, col: '#a5774f' },
+  snowdrop: { name: 'Snowdrop', season: 3, sell: 40, col: '#fbf6ea' },
+};
+const ITEMS = {
+  tool_hoe: { name: 'Hoe', tool: 'hoe' }, tool_can: { name: 'Watering can', tool: 'can' }, tool_hand: { name: 'Hands', tool: 'hand' }, tool_seeds: { name: 'Seeds', tool: 'seeds' },
+  tea: { name: 'Tea', food: 15, price: 20, desc: 'Strong, milky.' },
+  scone: { name: 'Scone', food: 30, price: 45, desc: 'Still warm.' },
+  hotPie: { name: 'Hot Pie', food: 60, price: 110, desc: 'A proper lunch.' },
+  cocoa: { name: 'Cocoa', food: 25, price: 35, desc: 'Winter only.', winter: 1 },
+  machineOil: { name: 'Machine Oil', price: 30, desc: 'Bram swears by it.', col: '#3a3a3a' },
+  steelHoe: { name: 'Steel Hoe', price: 1200, once: 1, desc: 'Tills 3 tiles in a row (4 energy).' },
+  bigCan: { name: 'Big Can', price: 1500, once: 1, desc: '40 charges, waters 3 in a row (2 energy).' },
+  drip: { name: 'Drip Sprinkler', price: 350, desc: 'Place on garden soil. Waters the 4 tiles around it every morning.', from: 1, place: 'drip' },
+  ring: { name: 'Ring Sprinkler', price: 1000, desc: 'Place on garden soil. Waters all 8 tiles around it every morning.', from: 2, place: 'ring' },
+  bellSeed: { name: 'Bell Seed', desc: 'A keepsake from the Sowing Bell.' },
+  lantern: { name: 'Frost Lantern', desc: 'A keepsake from Frost Lights.' },
+};
+for (const k in CROPS) if (!CROPS[k].field) {
+  ITEMS[k] = { name: CROPS[k].name, crop: k };
+  ITEMS[k + 'Seed'] = { name: CROPS[k].name + ' seeds', seedOf: k, price: CROPS[k].seed };
+}
+for (const k in CROPS) if (CROPS[k].field) ITEMS[k] = { name: CROPS[k].name, crop: k, fieldCrop: 1 };
+for (const k in FORAGE) ITEMS[k] = { name: FORAGE[k].name, sell: FORAGE[k].sell, col: FORAGE[k].col, forage: 1 };
+ITEMS.tea.icon = g => { px(g, 3, 6, 9, 8, PAL.ol); px(g, 4, 7, 7, 6, '#fbf6ea'); px(g, 5, 8, 5, 2, '#a5774f'); px(g, 11, 8, 3, 3, PAL.ol); };
+ITEMS.cocoa.icon = g => { px(g, 3, 6, 9, 8, PAL.ol); px(g, 4, 7, 7, 6, '#a8503c'); px(g, 5, 8, 5, 2, '#5a4636'); px(g, 11, 8, 3, 3, PAL.ol); px(g, 6, 3, 1, 3, '#c9c3b6'); };
+ITEMS.scone.icon = g => { px(g, 3, 7, 10, 7, PAL.ol); px(g, 4, 7, 8, 6, '#d9b45a'); px(g, 5, 8, 6, 2, '#e6c870'); px(g, 6, 10, 1, 1, '#7a3e6b'); px(g, 9, 11, 1, 1, '#7a3e6b'); };
+ITEMS.hotPie.icon = g => { px(g, 2, 7, 12, 7, PAL.ol); px(g, 3, 8, 10, 5, '#d9b45a'); px(g, 3, 7, 10, 2, '#e6c870'); px(g, 6, 5, 1, 2, '#c9c3b6'); px(g, 9, 4, 1, 2, '#c9c3b6'); };
+ITEMS.machineOil.icon = g => { px(g, 4, 4, 8, 11, PAL.ol); px(g, 5, 5, 6, 9, '#5f9187'); px(g, 6, 2, 3, 3, PAL.ol); px(g, 6, 8, 4, 3, '#f3e6c4'); };
+ITEMS.drip.icon = g => { px(g, 7, 6, 2, 8, '#8a8580'); px(g, 4, 4, 8, 3, PAL.ol); px(g, 5, 5, 6, 1, '#a9cbd6'); };
+ITEMS.ring.icon = g => { px(g, 7, 6, 2, 8, '#8a8580'); px(g, 3, 3, 10, 4, PAL.ol); px(g, 4, 4, 8, 2, '#c99a3a'); px(g, 2, 2, 1, 1, '#a9cbd6'); px(g, 13, 2, 1, 1, '#a9cbd6'); };
+ITEMS.steelHoe.icon = g => drawToolIcon(g, 'hoe');
+ITEMS.bigCan.icon = g => drawToolIcon(g, 'can');
+ITEMS.bellSeed.icon = g => { px(g, 5, 5, 6, 7, PAL.ol); px(g, 6, 6, 4, 5, '#c99a3a'); };
+ITEMS.lantern.icon = g => { px(g, 5, 3, 6, 11, PAL.ol); px(g, 6, 5, 4, 7, '#ffd98a'); px(g, 7, 1, 2, 2, PAL.ol); };
+ITEMS.wildGarlic.icon = g => { px(g, 4, 6, 2, 9, '#4f7a3a'); px(g, 10, 6, 2, 9, '#4f7a3a'); px(g, 7, 4, 1, 11, '#6e9a45'); for (const [x, y] of [[6, 2], [8, 3], [7, 1], [5, 4], [9, 5]]) px(g, x, y, 2, 2, '#fbf6ea'); };
+ITEMS.posy.icon = g => { px(g, 7, 8, 2, 7, '#4f7a3a'); for (const [x, y, c] of [[4, 3, '#e8b4b8'], [9, 2, '#f2e6a6'], [7, 5, '#b9c6e8'], [11, 5, '#e8b4b8'], [3, 7, '#f2e6a6']]) { px(g, x - 1, y, 3, 1, c); px(g, x, y - 1, 1, 3, c); } };
+ITEMS.blackberry.icon = g => { px(g, 2, 3, 6, 3, '#4f7a3a'); for (const [x, y] of [[5, 7], [8, 6], [7, 9], [10, 9], [6, 11], [9, 12]]) { px(g, x, y, 3, 3, '#2e2a2b'); px(g, x, y, 2, 2, '#4a2a4a'); } };
+ITEMS.hazelnut.icon = g => { for (const [x, y] of [[3, 7], [8, 5], [7, 10]]) { px(g, x, y, 6, 5, '#5a4636'); px(g, x + 1, y + 1, 4, 3, '#a5774f'); px(g, x + 1, y - 1, 4, 2, '#6e9a45'); } };
+ITEMS.snowdrop.icon = g => { px(g, 7, 5, 1, 10, '#4f7a3a'); px(g, 5, 10, 2, 5, '#6e9a45'); px(g, 8, 4, 2, 1, '#4f7a3a'); px(g, 8, 5, 4, 5, '#fbf6ea'); px(g, 9, 10, 2, 1, '#cfe3e6'); };
+
+const TOOLBAR = ['hoe', 'can', 'seeds', 'hand'];
+const TOOL_LABEL = { hoe: 'Hoe', can: 'Water', seeds: 'Plant', hand: 'Pick' };
+
+// machines: speed/workSpeed in tiles per second, fuel in litres, burn = litres per second
+const MACHINES = {
+  pip40: { kind: 'tractor', name: 'Morrow Pip 40', price: 4500, speed: 5.0, workSpeed: 2.5, fuel: 40, burn: .08, burnWork: .2, maxWidth: 2, cls: 1, col: '#4f8c86', col2: '#3f7570', size: 1, len: 14, r: 8, desc: 'Small, honest tractor. Pulls implements up to 2 wide.' },
+  cob75: { kind: 'tractor', name: 'Morrow Cob 75', price: 14000, speed: 5.5, workSpeed: 3.0, fuel: 80, burn: .1, burnWork: .3, maxWidth: 3, cls: 2, col: '#4f8c86', col2: '#2e2a2b', size: 2, len: 16, r: 9, desc: 'Mid tractor. Up to 3 wide, pulls the Tipper.' },
+  shire120: { kind: 'tractor', name: 'Morrow Shire 120', price: 32000, speed: 6.0, workSpeed: 3.5, fuel: 140, burn: .14, burnWork: .45, maxWidth: 4, cls: 3, col: '#4f8c86', col2: '#efe3c2', size: 3, len: 18, r: 10, desc: 'Big tractor. Pulls anything we sell.' },
+  tillerT2: { kind: 'cultivator', name: 'Kettleby Tiller T2', price: 2500, width: 2, col: '#a8503c', desc: 'Turns stubble or grass into tilled soil. 2 tiles wide.' },
+  tillerT3: { kind: 'cultivator', name: 'Kettleby Tiller T3', price: 6000, width: 3, col: '#a8503c', desc: '3 tiles wide.' },
+  tillerT4: { kind: 'cultivator', name: 'Kettleby Tiller T4', price: 9500, width: 4, col: '#a8503c', desc: '4 tiles wide.' },
+  drillD2: { kind: 'seeder', name: 'Sowell Drill D2', price: 3000, width: 2, hopper: 300, col: '#c99a3a', desc: 'Sows tilled field tiles. Hopper holds 300 tiles of seed.' },
+  drillD3: { kind: 'seeder', name: 'Sowell Drill D3', price: 7500, width: 3, hopper: 600, col: '#c99a3a', desc: '3 wide, 600-tile hopper.' },
+  drillD4: { kind: 'seeder', name: 'Sowell Drill D4', price: 11000, width: 4, hopper: 1000, col: '#c99a3a', desc: '4 wide, 1000-tile hopper.' },
+  sprayS2: { kind: 'sprayer', name: 'Mistwell Spray S2', price: 3200, width: 2, tank: 300, col: '#5b7895', desc: 'Fertilizer on young crops: +40% yield. 300-tile tank.' },
+  sprayS4: { kind: 'sprayer', name: 'Mistwell Spray S4', price: 8500, width: 4, tank: 800, col: '#5b7895', desc: '4 wide, 800-tile tank.' },
+  harvT2: { kind: 'harvester', name: 'Sheafcroft Reaper T2', price: 8000, width: 2, cap: 300, col: '#e8dcc0', desc: 'Trailed harvester for any tractor. 300 bu tank.' },
+  combH3: { kind: 'combine', name: 'Sheafcroft Harvester H3', price: 38000, width: 3, cap: 600, speed: 4.5, workSpeed: 2.8, fuel: 120, burn: .12, burnWork: .4, col: '#e8dcc0', col2: '#7d5170', len: 14, r: 12, desc: 'Self-propelled harvester. 3 wide, 600 bu.' },
+  cart200: { kind: 'trailer', name: 'Brindle Cart 200', price: 1800, cap: 200, needCls: 1, width: 2, col: '#7d5170', desc: 'Grain cart, 200 bu.' },
+  hauler500: { kind: 'trailer', name: 'Brindle Hauler 500', price: 5500, cap: 500, needCls: 1, width: 2, col: '#7d5170', desc: 'Grain trailer, 500 bu.' },
+  tipper1k: { kind: 'trailer', name: 'Brindle Tipper 1000', price: 12000, cap: 1000, needCls: 2, width: 3, col: '#7d5170', desc: 'Big tipper, 1000 bu. Needs a Cob 75 or bigger.' },
+};
+// farm yard parking spots [tx, ty, angle]
+const YARD_SPOTS = [[18, 10, 0], [21, 10, 0], [24, 10, 0], [27, 10, 0], [30, 10, 0], [33, 10, 0], [36, 10, 0], [20, 13, -1.57], [20, 16, -1.57], [29, 16, -1.57], [29, 13, -1.57]];
+
+const FIELD_INFO = [
+  { name: 'Home Strip', x: 3, y: 28, w: 14, h: 10, price: 0, rent: 0, start: 'STUBBLE', desc: 'Comes with the lease' },
+  { name: 'Bell Field', x: 21, y: 26, w: 16, h: 12, price: 6000, rent: 600, start: 'STUBBLE', desc: 'Flat and kind' },
+  { name: 'North Acre', x: 40, y: 3, w: 18, h: 13, price: 9500, rent: 950, start: 'GRASS', desc: 'Floods by the brook in spring' },
+  { name: 'Brook Piece', x: 40, y: 26, w: 18, h: 15, price: 12000, rent: 1200, start: 'GRASS', desc: 'The big one' },
+];
+
+const SHOPS = {
+  store: { name: "Reed's Sundries", who: 'tamsin', hours: [9, 18], closed: 2, blurb: 'Seed packets for this season. Tamsin also buys garden crops and forage, and collects your market crate at 6pm.', goods: ['drip', 'ring'] },
+  cafe: { name: 'Crumb & Kettle', who: 'wynn', hours: [7, 14], blurb: 'Bread, tea and a seat by the window.', goods: ['tea', 'scone', 'hotPie', 'cocoa'] },
+  dealer: { name: 'Holloway Machine Yard', who: 'bram', hours: [8, 17], sat: [9, 13], closed: 6, blurb: 'Every machine is in stock. New machines are delivered to your farm yard right away. Bram buys machines back at half price.', goods: ['machineOil', 'steelHoe', 'bigCan'] },
+  coop: { name: 'Tillwick Co-op', who: 'odile', hours: [8, 18], closed: 6, blurb: 'Drive a loaded harvester or trailer onto the weigh pad (south of the co-op, by the silos) and press Sell. The pad, the pump and the board work all day and night.' },
+  hall: { name: 'Town Hall', who: 'hester', hours: [9, 16], closed: [5, 6], blurb: 'Hester keeps the land book and the town projects.' },
+};
+const UPGRADES = [
+  { name: 'Restore the greenhouse', price: 5000, flag: 'greenhouse', from: 1, desc: '24 beds that ignore the seasons. Done by morning.' },
+];
+// ---------- maps (from design.md section 10, checked to exact size) ----------
+const FARM_MAP = [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T..........................................................T",
+"T..HHHHHH.......SSSSSSS..GGGGGG.........333333333333333333.T",
+"T..HHHHHH.....T.SSSSSSS..GGGGGG..OOO....333333333333333333.T",
+"T..HHHHHH.......SSSSSSS..GGGGGG..OOO....333333333333333333.T",
+"T..HHHHHH.cw....SSSSSSS..GGdGGG..OOO....333333333333333333.T",
+"T..HHdHHH.......SSSSSSSF................333333333333333333.T",
+"T...............SSSDSSS.................333333333333333333.T",
+"T...............::::::::::::::::::::::::333333333333333333.T",
+"T..############.::::::::::::::::::::::::333333333333333333.T",
+"T..#gggggggggg#....::...................333333333333333333.T",
+"T..#gggggggggg#....::...................333333333333333333.T",
+"T..#gggggggggg#....::...................333333333333333333.T",
+"T..#gggggggggg#....::..........T........333333333333333333.T",
+"T..#gggggggggg#....::...................333333333333333333.T",
+"T..#gggggggggg#....::...T.......................::.........T",
+"T..#####:######....::...........................::.........T",
+"T..................::.................T.........::.........T",
+"T..................::...........................::.........T",
+"T..========================================================>",
+"T..========================================================>",
+"T........::.................::..................::.........T",
+"T........::.................::..................::.........T",
+"T.T......::..T..............::..................::.........T",
+"T........::.................::..................::.........T",
+"T........::..........2222222222222222...444444444444444444.T",
+"T........::..........2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222.T.444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T..11111111111111....2222222222222222...444444444444444444.T",
+"T.......................................444444444444444444.T",
+"T....~~~~...............................444444444444444444.T",
+"T...~~~~~~.......T.................T....444444444444444444.T",
+"T...~~~~~~.................................................T",
+"T...~~~~~~.........T.......................................T",
+"T..........................................................T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+];
+const TOWN_MAP = [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T......................................T",
+"T...........T..........................T",
+"T..MMMMMMMM........==.........T........T",
+"T..MMMMMMMM........==..................T",
+"T..MMMMMMMM........==..................T",
+"T..MMMMMMMM........==..................T",
+"T..MMMdMMMM..RRRRR.==..KKKKK...........T",
+"T..yyyyyyyyy.RRRRR.==..KKKKK.......T...T",
+"T..yyyyyyyyy.RRRRR.==..KKKKK...........T",
+"T..yyyyyyyyy.RRdRR.==..KKdKK...........T",
+"T...............::::::::...............T",
+"T.T.............::::::::..LLLLLL.......T",
+"T...............::::::*:..LLLLLL.......T",
+"<===============::::::::==dLLLLL====...T",
+"<===============::::::::==LLLLLL====...T",
+"T.....P.....b...::::::::..LLLLLL.......T",
+"T..CCCdCCCC.....::::::::...............T",
+"T..CCCCCCCC.....::::::::.............T.T",
+"T..CCCCCCCC........==..................T",
+"T..CCCCCCCC........==..................T",
+"T..CCCCCCCC........==..................T",
+"T..........WWWhdhh.==...~~~~~~.EEEE....T",
+"T..OOO.OOO.WWWhhhh.==...~~~~~~.EEEE....T",
+"T..OOO.OOO....hhhh.==...~~~~~~.EdEE....T",
+"T..OOO.OOO.........==...~~~~~~.........T",
+"T..................==.T.~~~~~~.........T",
+"T...........T.....................T....T",
+"T......................................T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+];
+// ---------- villagers (writer + game-designer) ----------
+// places: [map, tx, ty]; null map = indoors (hidden)
+const P = {
+  coopCounter: ['town', 7, 22], cafeTable: ['town', 21, 11], cafeCounter: ['town', 26, 11], reedsCounter: ['town', 16, 11],
+  square: ['town', 19, 12], square2: ['town', 22, 15], squareBench: ['town', 20, 17], pondBench: ['town', 23, 25], townPond: ['town', 27, 27],
+  pondEasel: ['town', 30, 26], yardCounter: ['town', 8, 8], hallDesk: ['town', 29, 17], roadEdge: ['town', 2, 13],
+  farmGate: ['farm', 12, 19], farmEasel: ['farm', 37, 23], home: [null, 0, 0],
+};
+const S = (...a) => a.map(([h, p]) => [h, ...P[p]]);
+const FEST_SPOTS = [[17, 12], [18, 14], [21, 12], [23, 15], [19, 16], [22, 17]];
+const VILLAGERS = [
+  { id: 'odile', name: 'Odile Brackwater', role: 'Co-op manager', shop: 'coop',
+    look: { id: 'odile', skin: '#f1d1b5', hair: '#c9c3b6', shirt: '#c99a3a', pants: '#5a4636', bun: 1, glasses: 1 },
+    sched: { def: S([0, 'home'], [8, 'coopCounter'], [17, 'cafeTable'], [19, 'home']), Sun: S([0, 'home'], [10, 'pondBench'], [16, 'square'], [19, 'home']) },
+    loves: ['strawberry', 'hotPie', 'hazelnut'], likes: ['tea', 'carrot'], dislikes: ['radish', 'wildGarlic'],
+    intro: "So you're Hester's replacement. Odile, co-op. Tip grain on the weigh pad, read the board, and we'll get on fine.",
+    lines: ["Barley's up a tenth today. Don't tell the barley.", 'Tip your load on the pad, the scale does the rest.', 'I keep a ledger for everything. Even the cat.'],
+    season: ['Spring sowing. My favourite column in the book.', 'Hot week. Prices sweat too. Watch the board.', 'Harvest glut. If you can store it, store it.', 'Winter prices, {name}. This is what bins are for.'],
+    gLove: "Oh. Well. I'll... note that down. Thank you.", gLike: 'Very kind. Noted, with a tick.', gDislike: "That's... a {item}. Noted.",
+    events: {
+      3: { lines: ['Do you know what this is?', '*She holds up a faded receipt.', "Hester's first sale. 1983. Eleven bushels of oats.", 'I keep it to remember small is how everything starts.'], choice: ['Can I see your ledger?', "Eleven? That's adorable."], after: "Ha. Don't let her hear you." },
+      6: { lines: ['*Odile sits on the silo steps with a thermos.', "I wanted to farm, once. Turns out I'm better at counting.", "But your name's in my book every week now.", "That's the closest I've come. Thank you for that."], reward: 'seedDisc', rewardText: 'Co-op seed now costs 10% less.' } } },
+  { id: 'tamsin', name: 'Tamsin Reed', role: "Runs Reed's Sundries", shop: 'store',
+    look: { id: 'tamsin', skin: '#f1d1b5', hair: '#a8503c', shirt: '#f3e6c4', pants: '#5a4636', apron: '#6e9a45', hs: 2 },
+    sched: { def: S([0, 'home'], [9, 'reedsCounter'], [18, 'square'], [20, 'home']), Wed: S([0, 'home'], [10, 'farmGate'], [13, 'cafeTable'], [15, 'square'], [20, 'home']) },
+    loves: ['melon', 'posy', 'blueberry'], likes: ['scone', 'peas'], dislikes: ['beetroot', 'machineOil'],
+    intro: "You're the new farmer! I'm Tamsin, Reed's Sundries. Seeds, gossip, and I collect your market crate at six.",
+    lines: ["Did you hear? No? Come closer. Actually, I'll tell you later.", 'Fresh seed packets in! I can smell the summer already.', "Bring me anything green and I'll find it a kitchen."],
+    season: ["Radishes in four days. Instant joy, that's what I sell.", 'Melons this year? Go on. Be brave.', 'Pumpkins are my rent money. Grow big ones.', "Quiet shop, warm stove. I've read every seed catalogue twice."],
+    gLove: "For me? You absolute peach. I'm telling everyone.", gLike: "Ooh, thank you! That's going straight on the counter.", gDislike: "Ah. A {item}. It's... very {item}.",
+    events: {
+      3: { lines: ["I have to tell someone or I'll burst.", "Wynn's been practising a cake. For Hester's birthday.", 'Oh no. That was a secret. Was that a secret?'], choice: ["Your secret's safe.", 'Everyone knows now, Tamsin.'], after: "You're a good egg, {name}." },
+      6: { lines: ['My gran ran this shop. I sold her seeds before I could spell.', 'Some days I wonder if I chose it, or it chose me.', 'Then someone like you buys radishes, and I know.'], reward: 'mondaySeeds', rewardText: 'Tamsin will leave you 5 seeds every Monday.' } } },
+  { id: 'bram', name: 'Bram Holloway', role: 'Mechanic, Holloway Machine Yard', shop: 'dealer',
+    look: { id: 'bram', skin: '#e0b48f', hair: '#8a8580', shirt: '#c9c3b6', pants: '#3d4a66', overalls: 1, beard: '#c9c3b6', hat: '#4c5663', hatBand: '#3d4a66' },
+    sched: { def: S([0, 'home'], [8, 'yardCounter'], [17, 'home']), Sat: S([0, 'home'], [9, 'yardCounter'], [13, 'townPond'], [18, 'home']), Sun: S([0, 'home'], [8, 'townPond'], [12, 'cafeTable'], [14, 'home']) },
+    loves: ['hotPie', 'pumpkin', 'blackberry'], likes: ['tea', 'machineOil'], dislikes: ['lettuce', 'strawberry'],
+    intro: "Bram. You've got Hester's old Pip. Treat her right and she'll outlive us both.",
+    lines: ['Mm.', "Old Pip still running? Good. She's honest.", 'Grease the hitch. Saves you a headache.'],
+    season: ['Fields are soft. Go easy on the turns.', "Heat's hard on engines. And on me.", "Harvest week. Sleep's for winter.", "Bring her in the shed. We'll take a look."],
+    gLove: "...That'll do nicely. Thanks.", gLike: 'Hm. Good.', gDislike: 'Hm. Give it to Tamsin.',
+    events: {
+      3: { lines: ['*Bram wipes his hands on a rag.', 'That Pip of yours. She was Hester\'s.', 'I put her first engine in. Long time ago.'], choice: ['Teach me to look after her?', "She's still going."], after: '...Shed. Saturday. Bring tea.' },
+      6: { lines: ['*Bram watches the water for a long while.', "My boy went to the city. Good job. Doesn't call much.", 'Nice having someone young about the yard again.', "Don't make it soppy."], reward: 'machineOil', rewardText: 'Bram gives you a tin of Machine Oil.' } } },
+  { id: 'wynn', name: 'Wynn Ashby', role: 'Baker, Crumb & Kettle', shop: 'cafe',
+    look: { id: 'wynn', skin: '#c08a64', hair: '#2e2a2b', shirt: '#fbf6ea', pants: '#6e4e35', apron: '#efe3c2', bun: 1 },
+    sched: { def: S([0, 'home'], [6, 'cafeCounter'], [14, 'home'], [16, 'roadEdge'], [18, 'square'], [19, 'home']) },
+    loves: ['blueberry', 'wildGarlic', 'cranberry'], likes: ['strawberry', 'hazelnut'], dislikes: ['melon', 'machineOil'],
+    intro: "Oh! Hi. I'm Wynn. I bake. At the café. Scones are... warm. Come by before two.",
+    lines: ['Oh! Hi. The scones are... warm. Still. Hi.', "Up at four. Dough doesn't wait.", 'Your hands look like hard work. Sit a minute?'],
+    season: ['Wild garlic bread this week. If I find enough.', 'Too hot to bake. I bake anyway.', 'Cranberry loaf season. My best season.', "Cocoa's on. You look like you need one."],
+    gLove: "I... I know exactly what I'm baking tomorrow.", gLike: 'Oh, nice. Thank you.', gDislike: 'Oh, um. Thank you. Truly. Hm.',
+    events: {
+      3: { lines: ['*Wynn slides a small roll across to you.', "It's... new. Wild garlic. You're the first to try it."], choice: ["It's wonderful.", 'Needs more garlic.'], after: "Okay. Okay! I'll make more. Thank you.", reward: 'hotPie', rewardText: 'Wynn gives you a Hot Pie.' },
+      6: { lines: ['I walk out to the edge of town every day. To look at the fields.', 'My bread comes from somewhere. I like seeing where.', 'Would it be weird if I brought you breakfast sometimes?'], choice: ['Not weird at all.', "Only if it's scones."], reward: 'mondayScone', rewardText: 'A scone will wait in your market crate every Monday.' } } },
+  { id: 'hester', name: 'Hester Quill', role: 'Town clerk, farmed Bellbrook for 41 years', shop: 'hall',
+    look: { id: 'hester', skin: '#f1d1b5', hair: '#fbf6ea', shirt: '#4f6a4a', pants: '#4f6a4a', hat: '#6e4e35', hatBand: '#a8503c' },
+    sched: { def: S([0, 'home'], [9, 'hallDesk'], [16, 'squareBench'], [18, 'home']), Sat: S([0, 'home'], [10, 'farmGate'], [12, 'cafeTable'], [14, 'squareBench'], [18, 'home']), Sun: S([0, 'home'], [11, 'squareBench'], [15, 'home']) },
+    loves: ['peas', 'cocoa', 'snowdrop'], likes: ['radish', 'scone'], dislikes: ['courgette', 'blackberry'],
+    intro: "So you're the one the co-op picked. Keys. Hoe. Don't lose either.",
+    lines: ['Still standing, {name}? Good. The farm likes stubborn.', "I'm not checking on you. I'm walking. Near your fields.", "Forty-one years on that land. It'll teach you, if you let it."],
+    season: ['North Acre floods by the brook. Mind that.', "Don't water at noon. Even I learned that eventually.", 'Mud season. Wipe your boots in my hall.', "Winter's for mending. Fences, engines, people."],
+    gLove: "Hmph. You remembered. Don't make a habit of it.", gLike: 'That will do.', gDislike: '{item}. The weed of vegetables.',
+    events: {
+      3: { lines: ['*Hester leans on the fence.', "You sow straighter than I did. Don't let it go to your head.", 'My husband ploughed in wiggles. Said the worms liked it.'], choice: ['Tell me about him?', 'The worms seem fine.'], after: 'Another time. Not bad, {name}. Not bad.' },
+      6: { lines: ['I saw the lights on at Bellbrook last night.', 'We built that greenhouse the year Tillwick nearly lost the co-op.', 'I thought it would rot with me. You proved me wrong.', "Here. The old field book. Every planting since '79."], reward: 'fieldBook', rewardText: 'The field book: read it at the house for a crop tip.' } } },
+  { id: 'ellis', name: 'Ellis Penrose', role: 'Painter, lives by the pond',
+    look: { id: 'ellis', skin: '#e0b48f', hair: '#6e4e35', shirt: '#a9cbd6', pants: '#5a4636', hat: '#c99a3a', hatBand: '#c99a3a' },
+    sched: { def: S([0, 'home'], [9, 'pondEasel'], [12, 'cafeTable'], [14, 'square2'], [18, 'home']), Tue: S([0, 'home'], [9, 'pondEasel'], [12, 'cafeTable'], [14, 'farmEasel'], [18, 'home']), Fri: S([0, 'home'], [9, 'pondEasel'], [12, 'cafeTable'], [14, 'farmEasel'], [18, 'home']) },
+    loves: ['posy', 'melon', 'cocoa'], likes: ['tomato', 'hazelnut'], dislikes: ['radish', 'beetroot'],
+    intro: "Hello. I'm Ellis. I paint. Mostly the pond. Your farm is very... stripy. I mean that kindly.",
+    lines: ['The light on the silo at five o\'clock. Have you seen it?', "I'm painting the pond again. It keeps changing its mind.", 'Your tractor leaves such nice stripes.'],
+    season: ["Everything's the colour of new paint.", 'Sunflower yellow is impossible to mix. I keep trying.', 'Ochre, rust, amber. Fall is just showing off.', 'Snow makes everything quiet enough to hear yourself.'],
+    gLove: "This is going in a painting. You're going in a painting.", gLike: 'Oh, lovely colour. Thank you.', gDislike: '{item}. Bold choice. Like a tiny warning light.',
+    events: {
+      3: { lines: ["Don't look! ...Fine, look.", '*The painting shows your fields as coloured stripes.', 'Your rows make the best shapes. Like a quilt.'], choice: ["Can I have it when it's done?", "It's very... stripy."], after: 'Maybe. If you keep making nice stripes.' },
+      6: { lines: ['Nobody here asked why I came to Tillwick.', 'The city was loud. Not outside. Inside my head.', "It's quiet here. You're part of why."], reward: 'painting', rewardText: 'Ellis gives you a painting of Bellbrook. It hangs in your house.' } } },
+];
+const FESTIVALS = [
+  { id: 'bell', season: 0, day: FEST_DAY, start: 10, end: 16, name: 'Sowing Bell', desc: 'Hester rings the old bell and the town plants the square together. Chat with everyone, then plant the bell seed at the bell.' },
+  { id: 'pull', season: 1, day: FEST_DAY, start: 10, end: 16, name: 'Tractor Pull', desc: 'The high street becomes a pulling lane. Talk to the bell post to take your three pulls.' },
+  { id: 'supper', season: 2, day: FEST_DAY, start: 16, end: 22, name: 'Long Table Supper', desc: 'One long table, everyone brings one thing from their own work. Put something on the table at the bell.' },
+  { id: 'frost', season: 3, day: FEST_DAY, start: 17, end: 21, name: 'Frost Lights', desc: 'Help clear the square, then Odile throws the switch and the silos light up. Meet at the bell.' },
+];
+const TUTORIAL = [
+  { k: 'till', text: 'Till 3 garden tiles with the hoe (garden by the house)' },
+  { k: 'plant', text: 'Plant radish seeds on tilled soil' },
+  { k: 'water', text: 'Water your seeds (refill at the well)' },
+  { k: 'drive', text: 'Climb into the Pip 40 tractor by the shed' },
+  { k: 'hitch', text: 'Drive next to the Tiller T2 and Hitch it' },
+  { k: 'field', text: 'Till 12 tiles of Home Strip (south-west field)' },
+  { k: 'odile', text: 'Walk east along the road to Tillwick and meet Odile at the co-op' },
+  { k: 'sleep', text: 'Head home to bed when you are tired' },
+];
+
+/* ===== core.js ===== */
+'use strict';
+// ---------- core: canvas, math, input, saves ----------
+const TS = 16;                       // tile size in world px
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+let VW = 0, VH = 0, DPR = 1, ZOOM = 3;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const irnd = (a, b) => Math.floor(rnd(a, b + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function hash(n) { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); n = n ^ (n >>> 15); return (n >>> 0) / 4294967296; }
+function srng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const money = n => fmt(n) + 'c';
+const cpb = n => (Math.round(n * 10) / 10).toFixed(1) + 'c';
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  VW = window.innerWidth; VH = window.innerHeight;
+  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+  // about 12-13 tiles visible on the short side; whole-number-ish zoom keeps pixels crisp
+  const short = Math.min(VW, VH);
+  ZOOM = Math.max(2, Math.round(short / (TS * 12.5) * 2) / 2);
+  if (Math.max(VW, VH) < 700) ZOOM = Math.max(2, ZOOM - 0.5);
+}
+window.addEventListener('resize', resize); resize();
+
+// ---------- input ----------
+const Input = {
+  keys: {}, pressed: {}, stick: { x: 0, y: 0, on: false, id: null, ox: 0, oy: 0 }, touchMode: !!(window.matchMedia && matchMedia('(pointer: coarse)').matches),
+  dir() {
+    let x = 0, y = 0; const k = this.keys;
+    if (k.ArrowLeft || k.KeyA) x -= 1; if (k.ArrowRight || k.KeyD) x += 1;
+    if (k.ArrowUp || k.KeyW) y -= 1; if (k.ArrowDown || k.KeyS) y += 1;
+    if (x || y) { const l = Math.hypot(x, y); return { x: x / l, y: y / l, m: 1 }; }
+    const s = this.stick; if (s.on) { const m = Math.min(1, Math.hypot(s.x, s.y)); if (m > 0.15) return { x: s.x / (Math.hypot(s.x, s.y) || 1), y: s.y / (Math.hypot(s.x, s.y) || 1), m }; }
+    return { x: 0, y: 0, m: 0 };
+  },
+  take(code) { if (this.pressed[code]) { this.pressed[code] = false; return true; } return false; },
+};
+window.addEventListener('keydown', e => {
+  if (e.repeat) return; Input.keys[e.code] = true; Input.pressed[e.code] = true;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
+});
+window.addEventListener('keyup', e => { Input.keys[e.code] = false; });
+window.addEventListener('blur', () => { Input.keys = {}; Input.stick.on = false; });
+(function setupStick() {
+  const zone = $('stickZone'), base = $('stickBase'), knob = $('stickKnob'), R = 46;
+  const home = () => { base.style.left = ''; base.style.top = ''; base.style.bottom = ''; knob.style.transform = ''; };
+  zone.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0], s = Input.stick; if (s.on) return;
+    s.on = true; s.id = t.identifier; s.ox = t.clientX; s.oy = t.clientY; s.x = s.y = 0;
+    base.style.left = (t.clientX - 55) + 'px'; base.style.top = (t.clientY - 55) + 'px'; base.style.bottom = 'auto';
+    Audio2.unlock(); e.preventDefault();
+  }, { passive: false });
+  const move = e => {
+    const s = Input.stick; if (!s.on) return;
+    for (const t of e.changedTouches) if (t.identifier === s.id) {
+      let dx = t.clientX - s.ox, dy = t.clientY - s.oy; const l = Math.hypot(dx, dy);
+      if (l > R) { dx = dx / l * R; dy = dy / l * R; }
+      s.x = dx / R; s.y = dy / R; knob.style.transform = `translate(${dx}px,${dy}px)`;
+    }
+  };
+  const end = e => { const s = Input.stick; for (const t of e.changedTouches) if (t.identifier === s.id) { s.on = false; s.x = s.y = 0; home(); } };
+  window.addEventListener('touchmove', move, { passive: true });
+  window.addEventListener('touchend', end); window.addEventListener('touchcancel', end);
+})();
+window.addEventListener('touchstart', () => { if (!Input.touchMode) { Input.touchMode = true; if (window.UI) UI.layout(); } }, { passive: true });
+
+// ---------- saves ----------
+const SAVE_KEY = 'tillwick.save1';
+const Store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { } },
+};
+
+/* ===== art.js ===== */
+// ---------- art: everything is drawn in code ----------
+const PAL = {
+  ol: '#2e2a2b', ol2: '#5a4636',
+  g1: '#8fb36a', g2: '#80a75d', g3: '#a2c27b', g4: '#6f9450', gW: '#e6ecef', gW2: '#d3dde3',
+  path: '#cdb183', path2: '#bc9d6c', road: '#b9b2a2', road2: '#a59e8e',
+  soil: '#9a7352', soil2: '#8a6446', till: '#7c5638', till2: '#6b4a30', wet: '#5a3f2b', wet2: '#4c3524',
+  water: '#6f9fb0', water2: '#86b5c3', water3: '#5d8b9c',
+  wood: '#a9784f', wood2: '#8a5f3d', wood3: '#c49468',
+  wall: '#ecdfc4', wall2: '#d9c8a6', stone: '#b7b0a2', stone2: '#9c9587',
+  roofR: '#9c4a3a', roofR2: '#7f3b2e', roofG: '#6f8a5a', roofG2: '#5a7249', roofB: '#5f8099', roofB2: '#4d6a80', roofY: '#c9a052', roofY2: '#a9843f', roofS: '#5f6b7a', roofS2: '#4c5663',
+  leaf: '#5f8d48', leaf2: '#4c7639', leaf3: '#77a55a', trunk: '#7a5636',
+  skin: ['#f1d1b5', '#e0b48f', '#c08a64', '#8f5f40'],
+  red: '#c2584a', gold: '#d9a441', sky: '#a9c7cf', white: '#f7f2e6',
+};
+function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return [c, g]; }
+function px(g, x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+
+// ---- ground tiles (into a per-map base canvas) ----
+function drawGround(g, t, x, y, tx, ty, winter) {
+  const h = hash(tx * 7919 + ty * 104729), X = x, Y = y;
+  const G1 = winter ? PAL.gW : PAL.g1, G2 = winter ? PAL.gW2 : PAL.g2, G3 = winter ? '#f3f6f7' : PAL.g3;
+  switch (t) {
+    case 'grass': case 'flowers': case 'tree': case 'pine': case 'bush': case 'rock': case 'fence': case 'bld': case 'deco': {
+      px(g, X, Y, TS, TS, G1);
+      if (h < .5) { px(g, X + (h * 97 | 0) % 13, Y + (h * 53 | 0) % 13, 2, 1, G2); px(g, X + (h * 31 | 0) % 12 + 2, Y + (h * 71 | 0) % 12 + 2, 1, 2, G2); }
+      if (h > .82) { px(g, X + (h * 41 | 0) % 12 + 2, Y + (h * 17 | 0) % 12 + 2, 1, 1, G3); px(g, X + (h * 23 | 0) % 12 + 1, Y + (h * 89 | 0) % 12 + 3, 2, 1, G3); }
+      if (t === 'flowers' && !winter) {
+        const cols = ['#f2e6a6', '#e8b4b8', '#f7f2e6', '#b9c6e8'];
+        for (let i = 0; i < 3; i++) { const fx = X + 2 + ((h * (i + 3) * 997) | 0) % 11, fy = Y + 2 + ((h * (i + 5) * 787) | 0) % 11; px(g, fx, fy + 1, 1, 2, PAL.g4); px(g, fx - 1, fy, 3, 1, cols[(i + (h * 9 | 0)) % 4]); px(g, fx, fy - 1, 1, 3, cols[(i + (h * 9 | 0)) % 4]); px(g, fx, fy, 1, 1, '#d9a441'); }
+      }
+      break;
+    }
+    case 'path': case 'yard':
+      px(g, X, Y, TS, TS, t === 'yard' ? '#c3ad86' : PAL.path);
+      for (let i = 0; i < 4; i++) { const q = hash(tx * 31 + ty * 17 + i); px(g, X + (q * 15 | 0), Y + ((q * 977) | 0) % 15, 1 + (q > .7), 1, PAL.path2); }
+      if (winter) { px(g, X + (h * 9 | 0), Y + 3, 4, 1, '#eef2f3'); px(g, X + 6 + (h * 5 | 0), Y + 11, 3, 1, '#eef2f3'); }
+      break;
+    case 'road': case 'plaza':
+      px(g, X, Y, TS, TS, PAL.road);
+      if (t === 'plaza') { px(g, X, Y + 7, TS, 1, PAL.road2); px(g, X + ((ty & 1) ? 4 : 11), Y, 1, 7, PAL.road2); px(g, X + ((ty & 1) ? 11 : 4), Y + 8, 1, 8, PAL.road2); }
+      else { px(g, X + (h * 12 | 0), Y + (h * 97 | 0) % 14, 3, 1, PAL.road2); px(g, X + (h * 77 | 0) % 13, Y + (h * 37 | 0) % 14, 2, 1, '#c8c2b3'); }
+      break;
+    case 'water': {
+      px(g, X, Y, TS, TS, PAL.water);
+      if (h < .6) px(g, X + (h * 20 | 0) % 10 + 2, Y + (h * 70 | 0) % 12 + 2, 4, 1, PAL.water2);
+      break;
+    }
+    case 'soil': case 'field':
+      px(g, X, Y, TS, TS, t === 'field' ? '#a07a56' : PAL.soil);
+      for (let i = 0; i < 3; i++) { const q = hash(tx * 13 + ty * 29 + i); px(g, X + (q * 15 | 0), Y + ((q * 733) | 0) % 15, 1, 1, PAL.soil2); }
+      break;
+    case 'pad':
+      px(g, X, Y, TS, TS, '#8a8580'); px(g, X, Y, TS, 1, '#a39a8a'); px(g, X, Y, 1, TS, '#a39a8a'); px(g, X + 3, Y + 7, 10, 2, '#7a746c');
+      break;
+    case 'glasswall':
+      px(g, X, Y, TS, TS, '#cfe3e6'); px(g, X, Y, TS, 1, '#5a4636'); px(g, X, Y, 1, TS, '#5a4636'); px(g, X + 3, Y + 3, 3, 3, '#eef6f7');
+      break;
+    case 'floor':
+      px(g, X, Y, TS, TS, PAL.wood3); px(g, X, Y + ((ty & 1) ? 0 : 8), TS, 1, PAL.wood);
+      break;
+    default: px(g, X, Y, TS, TS, '#f0f');
+  }
+}
+// shoreline edge on water tiles that touch land
+function drawShore(g, m, tx, ty, x, y) {
+  const land = (a, b) => { const t = m.tile(a, b); return t && t !== 'water'; };
+  const c = '#b7a57c';
+  if (land(tx, ty - 1)) px(g, x, y, TS, 2, c);
+  if (land(tx, ty + 1)) { px(g, x, y + TS - 2, TS, 2, PAL.water3); }
+  if (land(tx - 1, ty)) px(g, x, y, 2, TS, c);
+  if (land(tx + 1, ty)) px(g, x + TS - 2, y, 2, TS, c);
+}
+
+// ---- crops ----
+// spec: {shape, col, col2, leaf}; stage 0..3 (3 = ripe), plus 'dead'
+function drawCrop(g, x, y, sp, stage, winter) {
+  const L = sp.leaf || PAL.leaf, L2 = PAL.leaf2, C = sp.col, C2 = sp.col2 || sp.col, O = PAL.ol2;
+  if (stage === 'dead') { px(g, x + 6, y + 8, 1, 6, '#8a7a5a'); px(g, x + 9, y + 9, 1, 5, '#8a7a5a'); px(g, x + 5, y + 8, 2, 1, '#9b8b6a'); px(g, x + 9, y + 9, 2, 1, '#9b8b6a'); return; }
+  if (stage === 0) { px(g, x + 5, y + 10, 2, 1, '#5d4330'); px(g, x + 9, y + 8, 2, 1, '#5d4330'); px(g, x + 7, y + 12, 2, 1, '#5d4330'); return; }
+  if (stage === 1) { px(g, x + 7, y + 9, 1, 4, L2); px(g, x + 5, y + 8, 2, 2, L); px(g, x + 8, y + 7, 2, 2, L); return; }
+  const ripe = stage >= 3;
+  switch (sp.shape) {
+    case 'grain': {   // wheat / barley / oats: dense stalks
+      const top = ripe ? C : (stage === 2 ? '#9fbf6a' : L);
+      for (let i = 0; i < 5; i++) { const sx = x + 2 + i * 3, h = 9 + ((i * 7) % 3); px(g, sx, y + 15 - h, 1, h, ripe ? C2 : L2); px(g, sx - (i & 1), y + 15 - h - 3, 2, 4, top); }
+      break;
+    }
+    case 'tall': {    // corn, sunflower
+      px(g, x + 7, y + 2, 2, 13, L2); px(g, x + 3, y + 6, 4, 2, L); px(g, x + 9, y + 9, 4, 2, L); px(g, x + 4, y + 11, 3, 2, L);
+      if (ripe) { if (sp.head) { px(g, x + 5, y, 6, 5, C); px(g, x + 7, y + 1, 2, 3, C2); } else { px(g, x + 9, y + 5, 3, 5, C); px(g, x + 10, y + 4, 1, 1, L); } }
+      break;
+    }
+    case 'bush': {    // canola, soy, beans, berries, peppers
+      px(g, x + 3, y + 6, 10, 8, L2); px(g, x + 4, y + 5, 8, 7, L); px(g, x + 5, y + 4, 4, 2, PAL.leaf3);
+      if (ripe) { for (const [a, b] of [[4, 6], [9, 5], [7, 9], [11, 9], [5, 11]]) px(g, x + a, y + b, 2, 2, C); }
+      else if (stage === 2) px(g, x + 7, y + 6, 2, 2, PAL.leaf3);
+      break;
+    }
+    case 'root': {    // carrots, radish, potato, turnip
+      px(g, x + 4, y + 5, 2, 6, L); px(g, x + 7, y + 3, 2, 8, L); px(g, x + 10, y + 5, 2, 6, L);
+      if (ripe) { px(g, x + 5, y + 11, 6, 3, C); px(g, x + 6, y + 10, 4, 1, C2); }
+      break;
+    }
+    case 'round': {   // pumpkin, melon, cabbage
+      px(g, x + 2, y + 7, 4, 2, L); px(g, x + 10, y + 6, 4, 2, L); px(g, x + 7, y + 4, 2, 4, L2);
+      if (ripe) { px(g, x + 3, y + 8, 10, 6, C); px(g, x + 4, y + 7, 8, 1, C); px(g, x + 5, y + 8, 1, 6, C2); px(g, x + 10, y + 8, 1, 6, C2); px(g, x + 7, y + 6, 2, 2, '#7a5636'); }
+      else px(g, x + 6, y + 9, 4, 3, PAL.leaf3);
+      break;
+    }
+    case 'vine': {    // tomato, peas: staked
+      px(g, x + 7, y + 1, 1, 14, PAL.wood2); px(g, x + 4, y + 4, 7, 9, L); px(g, x + 5, y + 3, 4, 3, PAL.leaf3);
+      if (ripe) for (const [a, b] of [[4, 6], [9, 8], [5, 10], [9, 4]]) px(g, x + a, y + b, 2, 2, C);
+      break;
+    }
+    case 'flower': {
+      px(g, x + 7, y + 6, 1, 9, L2); px(g, x + 4, y + 10, 3, 2, L); px(g, x + 8, y + 8, 3, 2, L);
+      if (ripe) { px(g, x + 5, y + 2, 5, 5, C); px(g, x + 6, y + 3, 3, 3, C2); }
+      break;
+    }
+  }
+}
+
+// ---- characters (3/4 view, about 2.5 heads tall: head 8px, body 10px) ----
+const charCache = new Map();
+function charSprite(spec, dir, frame) {
+  const key = spec.id + dir + frame;
+  if (charCache.has(key)) return charCache.get(key);
+  const [c, g] = mkCanvas(16, 24);
+  const O = PAL.ol, sk = spec.skin, hair = spec.hair, sh = spec.shirt, pa = spec.pants;
+  const step = frame === 1 ? 1 : frame === 3 ? -1 : 0;
+  // legs
+  if (dir === 'l' || dir === 'r') {
+    px(g, 6 + step, 18, 2, 4, pa); px(g, 8 - step, 18, 2, 4, pa); px(g, 6 + step, 22, 2, 1, O); px(g, 8 - step, 22, 2, 1, O);
+  } else {
+    px(g, 5, 18, 2, 4 - (step > 0), pa); px(g, 9, 18, 2, 4 - (step < 0), pa); px(g, 5, 22 - (step > 0), 2, 1, O); px(g, 9, 22 - (step < 0), 2, 1, O);
+  }
+  // body
+  px(g, 4, 11, 8, 8, O); px(g, 5, 11, 6, 7, sh);
+  if (spec.apron) px(g, 5, 14, 6, 4, spec.apron);
+  if (spec.overalls) { px(g, 5, 14, 6, 4, pa); px(g, 6, 11, 1, 3, pa); px(g, 9, 11, 1, 3, pa); }
+  // arms
+  const sw = frame === 1 ? 1 : frame === 3 ? -1 : 0;
+  if (dir === 'd' || dir === 'u') { px(g, 3, 12 + sw, 2, 5, sh); px(g, 11, 12 - sw, 2, 5, sh); px(g, 3, 17 + sw, 2, 1, sk); px(g, 11, 17 - sw, 2, 1, sk); }
+  else { const ax = dir === 'l' ? 7 + sw : 7 - sw; px(g, ax, 12, 2, 5, sh); px(g, ax, 17, 2, 1, sk); }
+  // head
+  px(g, 3, 2, 10, 10, O); px(g, 4, 3, 8, 8, sk);
+  // hair by style
+  const hs = spec.hs || 0;
+  if (dir === 'u') { px(g, 4, 3, 8, 8, hair); if (hs === 2) px(g, 5, 11, 6, 3, hair); }
+  else {
+    px(g, 4, 3, 8, 3, hair);
+    if (dir === 'd') { px(g, 4, 6, 1, 3 + (hs === 2) * 4, hair); px(g, 11, 6, 1, 3 + (hs === 2) * 4, hair); if (hs === 1) px(g, 5, 6, 3, 1, hair); }
+    if (dir === 'l') { px(g, 8, 6, 4, 3 + (hs === 2) * 4, hair); }
+    if (dir === 'r') { px(g, 4, 6, 4, 3 + (hs === 2) * 4, hair); }
+    // eyes (small, simple; no huge shiny eyes)
+    if (dir === 'd') { px(g, 6, 7, 1, 2, O); px(g, 9, 7, 1, 2, O);  }
+    if (dir === 'l') { px(g, 5, 7, 1, 2, O); }
+    if (dir === 'r') { px(g, 10, 7, 1, 2, O); }
+    if (spec.beard && dir !== 'u') { if (dir === 'd') px(g, 5, 9, 6, 2, spec.beard); else px(g, dir === 'l' ? 4 : 7, 9, 5, 2, spec.beard); }
+    if (spec.glasses && dir === 'd') { px(g, 5, 7, 3, 1, O); px(g, 8, 7, 3, 1, O); }
+  }
+  if (spec.hat) { px(g, 2, 2, 12, 2, spec.hat); px(g, 4, 0, 8, 3, spec.hat); px(g, 4, 2, 8, 1, spec.hatBand || PAL.ol2); }
+  if (spec.bun && dir !== 'd') px(g, 6, 0, 4, 3, hair);
+  if (spec.bun && dir === 'd') px(g, 6, 0, 4, 2, hair);
+  charCache.set(key, c); return c;
+}
+
+// ---- static object sprites ----
+function treeSprite(kind, season, var_) {
+  const [c, g] = mkCanvas(32, 40);
+  const O = PAL.ol2;
+  if (kind === 'pine') {
+    px(g, 14, 32, 4, 7, PAL.trunk);
+    const L = season === 3 ? '#557a5a' : '#4f7a4a', L2 = '#3f6440';
+    for (let i = 0; i < 4; i++) { const w = 8 + i * 5, y = 4 + i * 7; px(g, 16 - w / 2 - 1, y, w + 2, 9, O); px(g, 16 - w / 2, y + 1, w, 7, L); px(g, 16 - w / 2, y + 6, w, 2, L2); }
+    if (season === 3) for (let i = 0; i < 4; i++) { const w = 8 + i * 5; px(g, 16 - w / 2, 5 + i * 7, w, 2, '#eef2f3'); }
+    return c;
+  }
+  px(g, 13, 26, 6, 13, O); px(g, 14, 26, 4, 13, PAL.trunk); px(g, 14, 30, 1, 6, '#8e6a48');
+  if (season === 3) { // bare winter branches with snow caps
+    px(g, 10, 18, 2, 9, PAL.trunk); px(g, 20, 16, 2, 11, PAL.trunk); px(g, 6, 14, 5, 2, PAL.trunk); px(g, 21, 12, 5, 2, PAL.trunk);
+    px(g, 6, 13, 5, 1, '#eef2f3'); px(g, 21, 11, 5, 1, '#eef2f3'); return c;
+  }
+  const L = [PAL.leaf3, PAL.leaf, '#c98a45', PAL.leaf][season], L2 = [PAL.leaf, PAL.leaf2, '#a96a37', PAL.leaf2][season], L3 = ['#97c278', PAL.leaf3, '#e0ab5c', PAL.leaf3][season];
+  const blob = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  blob(16, 16, 14, O); blob(9, 20, 9, O); blob(23, 20, 9, O);
+  blob(16, 16, 13, L2); blob(9, 20, 8, L2); blob(23, 20, 8, L2);
+  blob(15, 14, 11, L); blob(10, 18, 6, L); blob(22, 18, 6, L);
+  blob(12, 10, 4, L3); blob(19, 8, 3, L3);
+  if (season === 0 && var_ > .6) for (const [a, b] of [[8, 14], [20, 12], [14, 21], [24, 19]]) px(g, a, b, 2, 2, '#f1cfd4');
+  if (season === 1 && var_ > .7) for (const [a, b] of [[9, 16], [20, 14], [15, 21]]) px(g, a, b, 2, 2, '#c2584a');
+  g.imageSmoothingEnabled = false;
+  return c;
+}
+function bushSprite(season) {
+  const [c, g] = mkCanvas(16, 16);
+  const blob = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const L = season === 3 ? '#8a9a86' : season === 2 ? '#b48a4a' : PAL.leaf;
+  blob(8, 9, 7, PAL.ol2); blob(8, 9, 6, PAL.leaf2); blob(7, 8, 5, L); px(g, 5, 5, 2, 2, season === 3 ? '#eef2f3' : PAL.leaf3);
+  return c;
+}
+function rockSprite() { const [c, g] = mkCanvas(16, 16); px(g, 3, 7, 10, 7, PAL.ol2); px(g, 4, 6, 8, 7, PAL.stone); px(g, 5, 6, 4, 2, '#cdc7ba'); px(g, 4, 11, 8, 2, PAL.stone2); return c; }
+function fenceSprite(conn) { // conn: bitmask l=1 r=2 u=4 d=8
+  const [c, g] = mkCanvas(16, 16);
+  px(g, 6, 2, 4, 12, PAL.ol2); px(g, 7, 3, 2, 10, PAL.wood3);
+  if (conn & 1) { px(g, 0, 5, 7, 2, PAL.wood); px(g, 0, 10, 7, 2, PAL.wood); }
+  if (conn & 2) { px(g, 9, 5, 7, 2, PAL.wood); px(g, 9, 10, 7, 2, PAL.wood); }
+  if (conn & 4) px(g, 7, 0, 2, 3, PAL.wood);
+  if (conn & 8) px(g, 7, 13, 2, 3, PAL.wood);
+  return c;
+}
+
+// building: w,h tiles footprint; roof color key; returns canvas of size w*TS x (h*TS + roofExtra)
+function glassSprite(b, ruined) {
+  const W = b.w * TS, H = b.h * TS; const [c, g] = mkCanvas(W, H + 10); const top = 10;
+  px(g, 0, top, W, H, '#5a4636');
+  for (let y = 0; y < 4; y++) for (let x = 0; x < b.w * 2; x++) {
+    const X = 1 + x * 8, Y = top + 1 + y * (H / 4 | 0), hole = ruined && hash(x * 13 + y * 7) < .35;
+    px(g, X, Y, 7, (H / 4 | 0) - 1, hole ? '#3a3330' : (y < 2 ? '#bcd9de' : '#a9cbd6'));
+    if (!hole) px(g, X + 1, Y + 1, 2, 2, '#eef6f7');
+    if (ruined && hash(x * 5 + y * 3) > .75) px(g, X, Y + 3, 6, 3, '#5f8d48');
+  }
+  const dX = (b.door || 2) * TS + 3; px(g, dX - 1, top + H - 17, 12, 17, '#5a4636'); px(g, dX, top + H - 16, 10, 16, ruined ? '#6e4e35' : '#8fb9c2');
+  if (ruined) { px(g, 4, top + H - 6, 20, 6, '#6e9a45'); px(g, W - 20, top + 4, 10, 5, '#6e9a45'); }
+  return c;
+}
+function buildingSprite(b) {
+  if (b.kind === 'glass') return glassSprite(b, b.ruined);
+  const W = b.w * TS, H = b.h * TS, R = Math.round(H * 0.55);
+  const [c, g] = mkCanvas(W, H + 10);
+  const O = PAL.ol, roof = PAL['roof' + (b.roof || 'R')], roof2 = PAL['roof' + (b.roof || 'R') + '2'];
+  const wall = b.wall || PAL.wall, wall2 = b.wall2 || PAL.wall2;
+  const top = 10, wallTop = top + R;
+  // walls
+  px(g, 1, wallTop - 2, W - 2, H + top - wallTop + 1, O); px(g, 2, wallTop, W - 4, H + top - wallTop - 2, wall);
+  px(g, 2, H + top - 5, W - 4, 3, wall2);
+  if (b.kind === 'barn') { for (let x = 4; x < W - 4; x += 4) px(g, x, wallTop, 1, H + top - wallTop - 3, wall2); }
+  // roof
+  px(g, 0, top - 2, W, R + 2, O); px(g, 1, top - 1, W - 2, R, roof);
+  for (let y = top + 3; y < top + R - 1; y += 4) px(g, 1, y, W - 2, 1, roof2);
+  px(g, 1, top + R - 3, W - 2, 2, roof2);
+  if (b.chimney) { px(g, W - 22, 0, 8, 12, O); px(g, W - 21, 1, 6, 10, '#a27d6a'); }
+  // door
+  const dx = (b.door != null ? b.door : (b.w >> 1)) * TS, dw = b.kind === 'barn' || b.kind === 'shed' ? 26 : 10;
+  const dX = dx + 8 - dw / 2;
+  px(g, dX - 1, H + top - 20, dw + 2, 18, O); px(g, dX, H + top - 19, dw, 17, b.kind === 'barn' || b.kind === 'shed' ? '#8a5a3c' : PAL.wood2);
+  if (b.kind === 'barn' || b.kind === 'shed') { g.strokeStyle = '#b98a62'; g.lineWidth = 1; g.beginPath(); g.moveTo(dX, H + top - 19); g.lineTo(dX + dw, H + top - 2); g.moveTo(dX + dw, H + top - 19); g.lineTo(dX, H + top - 2); g.stroke(); }
+  else px(g, dX + dw - 3, H + top - 11, 1, 2, PAL.gold);
+  // windows
+  if (b.kind !== 'shed') {
+    const wy = wallTop + 3;
+    for (let x = 8; x < W - 12; x += 22) {
+      if (Math.abs(x + 4 - (dX + dw / 2)) < dw / 2 + 8) continue;
+      px(g, x - 1, wy - 1, 12, 10, O); px(g, x, wy, 10, 8, '#9cc3cf'); px(g, x + 4, wy, 2, 8, wall2); px(g, x, wy + 3, 10, 1, wall2); px(g, x + 1, wy + 1, 2, 2, '#d9eef2');
+      if (b.flowers) { px(g, x - 1, wy + 9, 12, 3, PAL.wood2); px(g, x + 1, wy + 8, 2, 2, '#e8b4b8'); px(g, x + 6, wy + 8, 2, 2, '#f2e6a6'); }
+    }
+  }
+  // sign
+  if (b.sign) { const sx = W / 2 - 18; px(g, sx - 1, wallTop - 9, 38, 10, O); px(g, sx, wallTop - 8, 36, 8, PAL.wood3); px(g, sx + 4, wallTop - 5, 28, 2, PAL.wood2); if (b.signIcon) b.signIcon(g, sx + 15, wallTop - 8); }
+  if (b.awning) { for (let x = 2; x < W - 2; x += 6) { px(g, x, wallTop - 1, 6, 5, (x / 6 & 1) ? b.awning : PAL.white); } px(g, 2, wallTop + 4, W - 4, 1, O); }
+  return c;
+}
+function siloSprite(big) {
+  const W = big ? 48 : 40, H = big ? 80 : 64;
+  const [c, g] = mkCanvas(W, H);
+  const O = PAL.ol;
+  px(g, 2, 14, W - 4, H - 16, O); px(g, 3, 15, W - 6, H - 18, '#c9cbc6');
+  for (let y = 20; y < H - 4; y += 6) px(g, 3, y, W - 6, 1, '#adb0aa');
+  px(g, 3, 15, 6, H - 18, '#dfe1dc'); px(g, W - 9, 15, 6, H - 18, '#a8aba5');
+  g.fillStyle = O; g.beginPath(); g.ellipse(W / 2, 15, W / 2 - 2, 13, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#9fb2b8'; g.beginPath(); g.ellipse(W / 2, 15, W / 2 - 3, 12, 0, Math.PI, 0); g.fill();
+  px(g, W / 2 - 3, 1, 6, 4, '#7d8f95');
+  px(g, W - 12, 26, 2, H - 30, '#7d7f7a'); for (let y = 28; y < H - 4; y += 4) px(g, W - 14, y, 6, 1, '#7d7f7a');
+  return c;
+}
+function propSprite(kind) {
+  const [c, g] = mkCanvas(32, 32); const O = PAL.ol;
+  if (kind === 'crate') { px(g, 1, 10, 30, 21, O); px(g, 2, 11, 28, 19, PAL.wood3); for (let y = 15; y < 30; y += 5) px(g, 2, y, 28, 1, PAL.wood); px(g, 2, 11, 28, 3, PAL.wood2); px(g, 0, 8, 32, 4, O); px(g, 1, 8, 30, 3, PAL.wood2); }
+  if (kind === 'fuel') { px(g, 2, 8, 28, 18, O); px(g, 3, 9, 26, 16, '#c2584a'); px(g, 3, 9, 26, 3, '#d8756a'); px(g, 5, 25, 3, 6, O); px(g, 24, 25, 3, 6, O); px(g, 13, 4, 6, 5, O); px(g, 12, 14, 8, 6, PAL.white); px(g, 14, 15, 4, 4, '#c2584a'); }
+  if (kind === 'mail') { px(g, 15, 14, 2, 18, PAL.wood2); px(g, 9, 6, 14, 10, O); px(g, 10, 7, 12, 8, '#5f8099'); px(g, 22, 4, 2, 6, '#c2584a'); }
+  if (kind === 'well') { px(g, 3, 14, 26, 16, O); px(g, 4, 15, 24, 14, PAL.stone); px(g, 4, 15, 24, 3, PAL.water); px(g, 4, 2, 2, 14, PAL.wood2); px(g, 26, 2, 2, 14, PAL.wood2); px(g, 2, 0, 28, 4, PAL.roofR); for (let x = 6; x < 28; x += 5) px(g, x, 20, 1, 9, PAL.stone2); }
+  if (kind === 'lamp') { px(g, 15, 8, 2, 23, '#4a4440'); px(g, 12, 2, 8, 8, '#4a4440'); px(g, 13, 3, 6, 6, '#f2dc9a'); px(g, 13, 30, 6, 2, '#4a4440'); }
+  if (kind === 'board') { px(g, 6, 18, 2, 14, PAL.wood2); px(g, 24, 18, 2, 14, PAL.wood2); px(g, 2, 4, 28, 18, O); px(g, 3, 5, 26, 16, PAL.wood3); px(g, 6, 8, 8, 6, PAL.white); px(g, 17, 7, 9, 8, '#f2e6a6'); px(g, 8, 15, 7, 4, '#e8b4b8'); }
+  if (kind === 'bench') { px(g, 2, 16, 28, 4, PAL.wood2); px(g, 2, 10, 28, 4, PAL.wood); px(g, 4, 20, 2, 8, PAL.ol2); px(g, 26, 20, 2, 8, PAL.ol2); }
+  if (kind === 'stall') { px(g, 1, 4, 30, 8, O); for (let x = 2; x < 30; x += 4) px(g, x, 5, 4, 6, (x / 4 & 1) ? '#c2584a' : PAL.white); px(g, 2, 12, 2, 18, PAL.wood2); px(g, 28, 12, 2, 18, PAL.wood2); px(g, 1, 20, 30, 6, PAL.wood); px(g, 5, 17, 4, 3, '#d9a441'); px(g, 12, 17, 4, 3, '#c2584a'); px(g, 20, 17, 4, 3, '#77a55a'); }
+  if (kind === 'flag') { px(g, 15, 0, 2, 32, '#7a6a5a'); px(g, 17, 1, 12, 8, '#d9a441'); px(g, 17, 5, 12, 2, '#c2584a'); }
+  if (kind === 'pallet') { px(g, 2, 22, 28, 9, O); px(g, 3, 23, 26, 7, PAL.wood); for (let i = 0; i < 3; i++) { px(g, 4 + i * 8, 10 + (i & 1) * 2, 8, 12 - (i & 1) * 2, O); px(g, 5 + i * 8, 11 + (i & 1) * 2, 6, 10 - (i & 1) * 2, '#e3d3a8'); px(g, 6 + i * 8, 14 + (i & 1) * 2, 4, 3, ['#c99a3a', '#6e9a45', '#a8503c'][i]); } }
+  if (kind === 'pump') { px(g, 9, 6, 14, 25, O); px(g, 10, 7, 12, 23, '#5f9187'); px(g, 12, 10, 8, 6, '#f3e6c4'); px(g, 22, 14, 4, 2, O); px(g, 25, 14, 2, 10, O); px(g, 9, 29, 14, 2, '#2f5552'); }
+  if (kind === 'bell') { px(g, 14, 10, 4, 22, PAL.wood2); px(g, 6, 4, 20, 3, PAL.wood2); px(g, 10, 7, 12, 10, O); px(g, 11, 8, 10, 8, '#c99a3a'); px(g, 9, 16, 14, 2, O); px(g, 15, 17, 2, 2, O); px(g, 12, 9, 2, 5, '#e6c870'); }
+  if (kind === 'easel') { px(g, 10, 12, 2, 20, PAL.wood2); px(g, 20, 12, 2, 20, PAL.wood2); px(g, 15, 8, 2, 24, PAL.wood2); px(g, 8, 4, 16, 13, O); px(g, 9, 5, 14, 11, PAL.white); px(g, 10, 10, 12, 2, '#6e9a45'); px(g, 10, 12, 12, 2, '#e6c870'); px(g, 15, 6, 4, 3, '#a9cbd6'); }
+  if (kind === 'trough') { px(g, 2, 16, 28, 10, O); px(g, 3, 17, 26, 8, PAL.wood); px(g, 4, 18, 24, 3, PAL.water); }
+  if (kind === 'hay') { px(g, 3, 12, 26, 18, O); px(g, 4, 13, 24, 16, '#e3c56c'); px(g, 4, 17, 24, 1, '#c9a852'); px(g, 4, 23, 24, 1, '#c9a852'); }
+  if (kind === 'sign') { px(g, 15, 14, 2, 18, PAL.wood2); px(g, 4, 4, 24, 12, O); px(g, 5, 5, 22, 10, PAL.wood3); px(g, 8, 8, 16, 2, PAL.wood2); px(g, 8, 11, 10, 2, PAL.wood2); }
+  return c;
+}
+
+// ---- vehicles: top-down, drawn facing +x (right), rotated at draw time ----
+function vehicleSprite(v) {
+  const k = v.kind, col = v.col || '#c2584a', col2 = v.col2 || '#9b4337';
+  const S = 2; // draw at 2x for smoother rotation
+  const [c, g] = mkCanvas(64 * S, 48 * S); g.scale(S, S);
+  const O = PAL.ol, cx = 32, cy = 24;
+  const wheel = (x, y, w, h) => { px(g, x, y, w, h, '#2f2a27'); for (let i = 1; i < w; i += 2) px(g, x + i, y, 1, h, '#4a4440'); };
+  if (k === 'tractor') {
+    const big = v.size || 1;
+    const L = 22 + 6 * big, W = 14 + 2 * big;
+    wheel(cx - L / 2 + 1, cy - W / 2 - 5, 9 + big * 2, 5); wheel(cx - L / 2 + 1, cy + W / 2, 9 + big * 2, 5);   // rear big wheels
+    wheel(cx + L / 2 - 8, cy - W / 2 - 2, 6, 3); wheel(cx + L / 2 - 8, cy + W / 2 - 1, 6, 3);                 // front
+    px(g, cx - L / 2 - 1, cy - W / 2 + 2, L + 2, W - 4, O);
+    px(g, cx - L / 2, cy - W / 2 + 3, L, W - 6, col);
+    px(g, cx, cy - W / 2 + 4, L / 2 - 1, W - 8, col2); px(g, cx + 2, cy - 1, L / 2 - 4, 2, '#3a3a3a');           // hood + grille line
+    px(g, cx - L / 2 + 2, cy - W / 2 + 1, 12, W - 2, O); px(g, cx - L / 2 + 3, cy - W / 2 + 2, 10, W - 4, '#e9e4d8'); // cab roof
+    px(g, cx - L / 2 + 4, cy - W / 2 + 3, 3, W - 6, '#f7f2e6');
+    px(g, cx + L / 2 - 2, cy - W / 2 + 4, 2, 2, '#f2dc9a'); px(g, cx + L / 2 - 2, cy + W / 2 - 6, 2, 2, '#f2dc9a');
+    px(g, cx + 2, cy - W / 2 + 3, 2, 3, '#4a4440');
+  } else if (k === 'combine') {
+    wheel(cx - 14, cy - 12, 7, 4); wheel(cx - 14, cy + 8, 7, 4); wheel(cx + 4, cy - 14, 10, 5); wheel(cx + 4, cy + 9, 10, 5);
+    px(g, cx - 18, cy - 10, 30, 20, O); px(g, cx - 17, cy - 9, 28, 18, col);
+    px(g, cx - 14, cy - 7, 14, 14, col2);                       // grain tank
+    const fill = v.load / (v.cap || 1); px(g, cx - 13, cy - 6, 12, 12, '#7a5d3e'); if (fill > 0) px(g, cx - 13, cy - 6 + 12 * (1 - fill), 12, 12 * fill, '#e3c56c');
+    px(g, cx + 2, cy - 6, 9, 12, O); px(g, cx + 3, cy - 5, 7, 10, '#e9e4d8');  // cab
+    px(g, cx + 12, cy - 22, 6, 44, O); px(g, cx + 13, cy - 21, 4, 42, '#d9a441');   // header
+    for (let y = -20; y < 20; y += 3) px(g, cx + 17, cy + y, 2, 1, '#8a7a5a');
+    px(g, cx - 10, cy - 14, 2, 6, '#7a7d78'); // unloading auger
+  } else if (k === 'truck') {
+    wheel(cx - 14, cy - 11, 6, 3); wheel(cx - 14, cy + 8, 6, 3); wheel(cx + 8, cy - 11, 6, 3); wheel(cx + 8, cy + 8, 6, 3);
+    px(g, cx - 18, cy - 9, 38, 18, O); px(g, cx - 17, cy - 8, 23, 16, '#8a7a62'); px(g, cx + 7, cy - 8, 12, 16, col);
+    px(g, cx + 9, cy - 7, 5, 14, '#e9e4d8');
+  }
+  return c;
+}
+// implements & trailers: drawn facing +x, hitch point at right edge
+function implSprite(im) {
+  const S = 2, w = im.width || 3; const span = w * TS + 4;
+  const [c, g] = mkCanvas(40 * S, (span + 8) * S); g.scale(S, S);
+  const O = PAL.ol, cy = (span + 8) / 2, col = im.col || '#5f8099';
+  const top = cy - span / 2, k = im.kind;
+  px(g, 26, cy - 1, 14, 2, '#4a4440');                       // drawbar
+  if (k === 'plough') { px(g, 12, top, 14, span, O); px(g, 13, top + 1, 12, span - 2, col); for (let y = top + 3; y < top + span - 2; y += 6) { px(g, 6, y, 8, 4, '#9a9a94'); px(g, 5, y + 1, 2, 2, O); } }
+  else if (k === 'cultivator') { px(g, 16, top, 10, span, O); px(g, 17, top + 1, 8, span - 2, col); for (let y = top + 2; y < top + span - 1; y += 4) px(g, 8, y, 9, 2, '#9a9a94'); }
+  else if (k === 'seeder') { px(g, 6, top, 20, span, O); px(g, 7, top + 1, 18, span - 2, col); px(g, 10, top + 3, 12, span - 6, '#e9e4d8'); for (let y = top + 4; y < top + span - 3; y += 5) px(g, 3, y, 4, 2, '#4a4440'); }
+  else if (k === 'sprayer') { px(g, 12, cy - 8, 14, 16, O); px(g, 13, cy - 7, 12, 14, '#e9e4d8'); px(g, 14, cy - 5, 10, 10, col); px(g, 8, top, 2, span, '#4a4440'); for (let y = top + 2; y < top + span; y += 5) px(g, 6, y, 3, 1, '#9cc3cf'); }
+  else if (k === 'trailer') { px(g, 2, top + 2, 26, span - 4, O); px(g, 3, top + 3, 24, span - 6, col); px(g, 5, top + 5, 20, span - 10, '#7a5d3e'); const f = (im.load || 0) / (im.cap || 1); if (f > 0) px(g, 5, top + 5, 20 * f, span - 10, im.loadCol || '#e3c56c'); px(g, 10, top, 8, 3, '#2f2a27'); px(g, 10, top + span - 3, 8, 3, '#2f2a27'); }
+  else if (k === 'harvester') { px(g, 2, top, 24, span, O); px(g, 3, top + 1, 22, span - 2, col); px(g, 3, top + span / 2 - 2, 22, 4, '#7d5170'); px(g, 0, top - 2, 4, span + 4, O); px(g, 1, top - 1, 2, span + 2, '#c99a3a'); const f = (im.load || 0) / (im.cap || 1); px(g, 8, top + 3, 12, 6, '#6e4e35'); if (f > 0) px(g, 8, top + 3, 12 * f, 6, im.loadCol || '#e6c870'); }
+  else if (k === 'mower') { px(g, 14, top, 10, span, O); px(g, 15, top + 1, 8, span - 2, col); for (let y = top + 2; y < top + span - 2; y += 5) px(g, 10, y, 5, 3, '#9a9a94'); }
+  return [c, span + 8];
+}
+
+// ---- item icons (16x16) ----
+const iconCache = new Map();
+function itemIcon(id) {
+  if (iconCache.has(id)) return iconCache.get(id);
+  const [c, g] = mkCanvas(16, 16); const O = PAL.ol;
+  const it = ITEMS[id] || {};
+  if (it.tool) drawToolIcon(g, it.tool);
+  else if (it.seedOf) {
+    const cp = CROPS[it.seedOf]; px(g, 3, 3, 10, 12, O); px(g, 4, 4, 8, 10, '#e9dcc0'); px(g, 4, 4, 8, 2, '#c9b893'); px(g, 6, 8, 4, 4, cp ? cp.col : '#777'); px(g, 7, 9, 2, 2, cp ? (cp.col2 || cp.col) : '#999');
+  } else if (it.crop) {
+    const cp = CROPS[it.crop]; const C = cp.col, C2 = cp.col2 || C;
+    switch (cp.shape) {
+      case 'grain': for (let i = 0; i < 3; i++) { px(g, 5 + i * 3, 6, 1, 9, '#b0904a'); px(g, 4 + i * 3, 2, 3, 6, C); } break;
+      case 'root': px(g, 6, 2, 1, 4, PAL.leaf); px(g, 9, 2, 1, 4, PAL.leaf); px(g, 4, 6, 8, 5, O); px(g, 5, 6, 6, 4, C); px(g, 6, 11, 4, 2, C); px(g, 7, 13, 2, 2, C2); break;
+      case 'round': px(g, 2, 5, 12, 10, O); px(g, 3, 6, 10, 8, C); px(g, 5, 6, 1, 8, C2); px(g, 10, 6, 1, 8, C2); px(g, 7, 3, 2, 3, PAL.trunk); break;
+      case 'tall': if (cp.head) { px(g, 3, 3, 10, 10, O); px(g, 4, 4, 8, 8, C); px(g, 6, 6, 4, 4, C2); } else { px(g, 5, 2, 6, 12, O); px(g, 6, 3, 4, 10, C); px(g, 9, 4, 2, 10, PAL.leaf); } break;
+      case 'vine': case 'bush': px(g, 3, 5, 10, 9, O); px(g, 4, 6, 8, 7, C); px(g, 5, 7, 2, 2, '#fff8'); px(g, 7, 3, 2, 3, PAL.leaf); break;
+      case 'flower': px(g, 7, 8, 2, 7, PAL.leaf); px(g, 3, 2, 10, 8, O); px(g, 4, 3, 8, 6, C); px(g, 6, 4, 4, 4, C2); break;
+    }
+  } else if (it.icon) it.icon(g);
+  else { px(g, 4, 4, 8, 8, O); px(g, 5, 5, 6, 6, it.col || '#bbb'); }
+  iconCache.set(id, c); return c;
+}
+function drawToolIcon(g, t) {
+  const O = PAL.ol, W = PAL.wood2;
+  if (t === 'hoe') { px(g, 7, 4, 2, 11, W); px(g, 3, 2, 8, 3, O); px(g, 4, 3, 6, 1, '#b7b0a2'); }
+  if (t === 'can') { px(g, 3, 6, 9, 8, O); px(g, 4, 7, 7, 6, '#5f8099'); px(g, 11, 6, 4, 2, '#5f8099'); px(g, 5, 4, 5, 2, O); px(g, 4, 8, 7, 1, '#8fb0c4'); }
+  if (t === 'hand') { px(g, 4, 5, 8, 9, O); px(g, 5, 6, 6, 7, '#e0b48f'); px(g, 5, 3, 2, 4, '#e0b48f'); px(g, 8, 3, 2, 4, '#e0b48f'); px(g, 11, 7, 2, 3, '#e0b48f'); }
+  if (t === 'sickle') { g.strokeStyle = '#b7b0a2'; g.lineWidth = 2; g.beginPath(); g.arc(8, 7, 5, Math.PI * 1.1, Math.PI * 0.2); g.stroke(); px(g, 11, 9, 2, 6, W); }
+  if (t === 'seeds') { px(g, 3, 3, 10, 12, O); px(g, 4, 4, 8, 10, '#e9dcc0'); px(g, 6, 8, 4, 4, '#8a6a4a'); }
+}
+
+/* ===== audio.js ===== */
+// ---------- audio: soft generative music + small sfx, all Web Audio ----------
+const Audio2 = {
+  ac: null, master: null, music: null, muted: Store.get('tillwick.mute') === true, nextBar: 0, bar: 0, eng: null,
+  unlock() {
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC();
+      this.master = this.ac.createGain(); this.master.gain.value = this.muted ? 0 : .8; this.master.connect(this.ac.destination);
+      this.music = this.ac.createGain(); this.music.gain.value = .32; this.music.connect(this.master);
+      this.nextBar = this.ac.currentTime + .2;
+    } catch (e) { this.ac = null; }
+  },
+  toggle() { this.muted = !this.muted; Store.set('tillwick.mute', this.muted); if (this.master) this.master.gain.value = this.muted ? 0 : .8; },
+  tone(f, t, dur, type, vol, dest, glide) {
+    const ac = this.ac, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    o.connect(g); g.connect(dest || this.master); o.start(t); o.stop(t + dur + .05);
+  },
+  noise(t, dur, vol, freq, q, type) {
+    const ac = this.ac, n = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1;
+    const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    s.connect(f); f.connect(g); g.connect(this.master); s.start(t);
+  },
+  sfx(k) {
+    if (!this.ac || this.muted) return; const t = this.ac.currentTime;
+    switch (k) {
+      case 'hoe': this.noise(t, .12, .5, 300, 1.5); this.tone(110, t, .1, 'triangle', .25); break;
+      case 'water': this.noise(t, .3, .25, 2500, .8, 'highpass'); break;
+      case 'splash': this.noise(t, .45, .35, 1200, .6); break;
+      case 'plant': this.tone(520, t, .08, 'sine', .2, null, 700); break;
+      case 'pick': this.tone(660, t, .1, 'triangle', .22); this.tone(990, t + .07, .14, 'triangle', .18); break;
+      case 'coins': this.tone(1320, t, .12, 'square', .07); this.tone(1760, t + .08, .2, 'square', .07); break;
+      case 'ui': this.tone(880, t, .05, 'sine', .12); break;
+      case 'bump': this.tone(90, t, .15, 'triangle', .3); break;
+      case 'clunk': this.noise(t, .1, .5, 500, 3); this.tone(140, t, .12, 'square', .1); break;
+      case 'engine': this.tone(55, t, .6, 'sawtooth', .12, null, 90); break;
+      case 'pour': this.noise(t, .7, .2, 800, .5, 'lowpass'); break;
+      case 'fuel': this.noise(t, .5, .15, 600, .7, 'lowpass'); this.tone(300, t + .45, .1, 'sine', .1); break;
+      case 'eat': this.noise(t, .08, .25, 1500, 2); this.noise(t + .15, .08, .25, 1500, 2); break;
+      case 'talk': this.tone(rnd(420, 560), t, .06, 'triangle', .08); break;
+      case 'heart': [523, 659, 784].forEach((f, i) => this.tone(f, t + i * .09, .25, 'sine', .15)); break;
+      case 'day': [392, 494, 587, 784].forEach((f, i) => this.tone(f, t + i * .13, .5, 'triangle', .1)); break;
+      case 'buy': this.tone(700, t, .08, 'square', .06); this.tone(1050, t + .06, .12, 'square', .06); break;
+    }
+  },
+  // engine hum while driving
+  engine(on, speed) {
+    if (!this.ac || this.muted) { if (this.eng) { this.eng.g.gain.value = 0; } return; }
+    if (!this.eng) {
+      const o = this.ac.createOscillator(), f = this.ac.createBiquadFilter(), g = this.ac.createGain();
+      o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 260; g.gain.value = 0; o.connect(f); f.connect(g); g.connect(this.master); o.start(); this.eng = { o, g };
+    }
+    const t = this.ac.currentTime;
+    this.eng.g.gain.setTargetAtTime(on ? .05 : 0, t, .15);
+    this.eng.o.frequency.setTargetAtTime(38 + speed * 30, t, .2);
+  },
+  // gentle generative music: 4-chord loops, plucked arpeggio + soft pad, varies by season and time of day
+  tickMusic() {
+    if (!this.ac || this.muted || !G.started) return;
+    const ac = this.ac; if (this.nextBar < ac.currentTime) this.nextBar = ac.currentTime + .05;
+    if (this.nextBar > ac.currentTime + .6) return;
+    const night = G.time > 20 * 60, bpm = night ? 62 : [84, 78, 72, 64][G.season], beat = 60 / bpm, t0 = this.nextBar;
+    const keys = [[0, 9, 5, 7], [0, 4, 9, 7], [2, 7, 0, 5], [9, 5, 0, 7]][G.season];
+    const root = [261.6, 246.9, 233.1, 220][G.season] * (night ? .75 : 1);
+    const deg = keys[this.bar % 4], semis = [0, 2, 4, 5, 7, 9, 11];
+    const note = (i, oct) => root * Math.pow(2, (semis[((deg + i) % 7 + 7) % 7] + 12 * (Math.floor((deg + i) / 7) + (oct || 0)) + (deg > 6 ? 0 : 0)) / 12) * 1;
+    const chord = [0, 2, 4].map(i => root * Math.pow(2, (deg + [0, 4, 7][i % 3] * (i ? 1 : 0)) / 12));
+    const maj = [0, 4, 7], minor = [9, 2, 4].includes(deg) ? [0, 3, 7] : maj;
+    const base = root * Math.pow(2, deg / 12);
+    // pad
+    minor.forEach(s => this.tone(base * Math.pow(2, s / 12) / 2, t0, beat * 4, 'sine', .05, this.music));
+    // pluck arpeggio, sparse at night
+    const pat = night ? [0, -1, 2, -1, 1, -1, -1, -1] : [0, 1, 2, 1, 2, -1, 1, 2];
+    pat.forEach((p, i) => { if (p < 0 || (Math.random() < .2)) return; const f = base * Math.pow(2, minor[p] / 12) * (i > 3 && Math.random() < .3 ? 2 : 1); this.tone(f, t0 + i * beat / 2, beat * 1.2, 'triangle', .07, this.music); });
+    // little melody note now and then
+    if (Math.random() < .55) { const f = base * 2 * Math.pow(2, pick([0, 2, 4, 7, 9]) / 12); this.tone(f, t0 + beat * irnd(0, 3), beat * 1.6, 'sine', .045, this.music); }
+    this.bar++; this.nextBar += beat * 4;
+  },
+};
+
+/* ===== world.js ===== */
+// ---------- world: maps, tiles, soil, crops, day cycle ----------
+const SOLID = new Set(['water', 'tree', 'pine', 'bush', 'rock', 'fence', 'bld', 'deco', 'glasswall']);
+class GameMap {
+  constructor(id, w, h) {
+    this.id = id; this.w = w; this.h = h;
+    this.t = new Array(w * h).fill('grass');
+    this.obj = [];            // drawn y-sorted objects {kind,x,y,w,h,spr,ox,oy,act}
+    this.soil = new Array(w * h).fill(null);
+    this.fieldId = new Int8Array(w * h).fill(-1);
+    this.base = null; this.baseSeason = -1;
+  }
+  i(x, y) { return y * this.w + x; }
+  in(x, y) { return x >= 0 && y >= 0 && x < this.w && y < this.h; }
+  tile(x, y) { return this.in(x, y) ? this.t[this.i(x, y)] : null; }
+  set(x, y, t) { if (this.in(x, y)) this.t[this.i(x, y)] = t; }
+  rect(x, y, w, h, t) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, t); }
+  solidAt(x, y) { if (!this.in(x, y)) return !this.openEdge(x, y); return SOLID.has(this.t[this.i(x, y)]); }
+  openEdge(x, y) { return (this.exits || []).some(e => e.test(x, y)); }
+}
+
+function parseMap(m, rows, R, legend) {
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const ch = rows[y][x]; let t = legend[ch] || 'grass';
+    if (t === 'border') t = R() < .45 ? 'pine' : 'tree';
+    if (t === 'grass' && R() < .04) t = 'flowers';
+    m.set(x, y, t);
+  }
+}
+function buildFarm() {
+  const m = new GameMap('farm', 60, 45), R = srng(1234);
+  parseMap(m, FARM_MAP, R, { T: 'border', '.': 'grass', '~': 'water', '=': 'road', '>': 'road', ':': 'yard', '#': 'fence', g: 'soil', '1': 'field', '2': 'field', '3': 'field', '4': 'field' });
+  m.fields = FIELD_INFO.map((f, i) => ({ id: i, x: f.x, y: f.y, w: f.w, h: f.h }));
+  for (const f of m.fields) for (let y = f.y; y < f.y + f.h; y++) for (let x = f.x; x < f.x + f.w; x++) {
+    m.fieldId[m.i(x, y)] = f.id;
+    if (FIELD_INFO[f.id].start === 'GRASS') m.soil[m.i(x, y)] = { t: 0, w: 0, g: 1 }; else m.soil[m.i(x, y)] = { t: 0, w: 0, stub: 1 };
+  }
+  addBld(m, { key: 'house', x: 3, y: 3, w: 6, h: 5, roof: 'R', chimney: true, flowers: true, act: 'house', door: 2 });
+  addBld(m, { key: 'shed', kind: 'shed', x: 16, y: 3, w: 7, h: 6, roof: 'S', act: 'shed', door: 3, wall: '#a39a8a', wall2: '#8a8580' });
+  addBld(m, { key: 'gh', kind: 'glass', x: 25, y: 3, w: 6, h: 4, act: 'gh', door: 2 });
+  addObj(m, { kind: 'silo', x: 33, y: 4, w: 3, h: 3, spr: siloSprite(false), act: 'silo', solid: true });
+  addObj(m, { kind: 'fuel', x: 23, y: 7, w: 1, h: 1, spr: propSprite('fuel'), act: 'fuel', solid: true, ox: -8 });
+  addObj(m, { kind: 'crate', x: 10, y: 6, w: 1, h: 1, spr: propSprite('crate'), act: 'crate', solid: true, ox: -8 });
+  addObj(m, { kind: 'well', x: 11, y: 6, w: 1, h: 1, spr: propSprite('well'), act: 'well', solid: true, ox: -8 });
+  addObj(m, { kind: 'pallet', x: 16, y: 9, w: 1, h: 1, spr: propSprite('pallet'), act: 'pallet', solid: true, ox: -8 });
+  addObj(m, { kind: 'mail', x: 9, y: 7, w: 1, h: 1, spr: propSprite('mail'), act: 'mail', solid: true, ox: -8 });
+  for (const f of m.fields) addObj(m, { kind: 'sign', x: f.x - 1 < 1 ? f.x : f.x - 1, y: f.y - 1, w: 1, h: 1, spr: propSprite('sign'), act: 'field' + f.id, solid: true, ox: -8 });
+  m.exits = [{ test: (x, y) => x >= m.w && y >= 20 && y <= 21, to: 'town', tx: 1, dy: -6 }];
+  m.spawn = [6, 8];
+  finishMap(m, R);
+  return m;
+}
+function buildTown() {
+  const m = new GameMap('town', 40, 30), R = srng(777);
+  parseMap(m, TOWN_MAP, R, { T: 'border', '.': 'grass', '~': 'water', '=': 'road', '<': 'road', ':': 'plaza', '*': 'plaza', y: 'yard', W: 'pad', P: 'yard', b: 'grass' });
+  addBld(m, { key: 'yard', kind: 'shed', x: 3, y: 3, w: 8, h: 5, roof: 'S', act: 'dealer', sign: true, door: 3, wall: '#d9d4c8', wall2: '#b9b4a8' });
+  addBld(m, { key: 'reeds', x: 13, y: 7, w: 5, h: 4, roof: 'G', act: 'store', sign: true, awning: '#6e9a45', door: 2, flowers: true });
+  addBld(m, { key: 'cafe', x: 23, y: 7, w: 5, h: 4, roof: 'R', act: 'cafe', sign: true, awning: '#a8503c', door: 2, chimney: true });
+  addBld(m, { key: 'hall', x: 26, y: 12, w: 6, h: 5, roof: 'S', act: 'hall', sign: true, door: 2, wall: '#e3d6bd' });
+  addBld(m, { key: 'coop', x: 3, y: 17, w: 8, h: 5, roof: 'R', act: 'coop', sign: true, door: 3, wall: '#b0573f', wall2: '#8f4532' });
+  addBld(m, { key: 'bram', x: 14, y: 22, w: 4, h: 3, roof: 'S', door: 1, act: 'homeBram' });
+  addBld(m, { key: 'ellis', x: 31, y: 22, w: 4, h: 3, roof: 'R', door: 1, flowers: true, act: 'homeEllis' });
+  addObj(m, { kind: 'silo', x: 3, y: 23, w: 3, h: 3, spr: siloSprite(true), act: 'coopSilo', solid: true });
+  addObj(m, { kind: 'silo', x: 7, y: 23, w: 3, h: 3, spr: siloSprite(true), act: 'coopSilo', solid: true });
+  addObj(m, { kind: 'fuel', x: 6, y: 16, w: 1, h: 1, spr: propSprite('pump'), act: 'pump', solid: true, ox: -8 });
+  addObj(m, { kind: 'board', x: 12, y: 16, w: 1, h: 1, spr: propSprite('board'), act: 'board', solid: true, ox: -8 });
+  addObj(m, { kind: 'bell', x: 22, y: 13, w: 1, h: 1, spr: propSprite('bell'), act: 'bell', solid: true, ox: -8 });
+  addObj(m, { kind: 'bench', x: 19, y: 16, w: 2, h: 1, spr: propSprite('bench'), solid: false });
+  addObj(m, { kind: 'easel', x: 30, y: 25, w: 1, h: 1, spr: propSprite('easel'), solid: true, ox: -8 });
+  for (const [x, y] of [[12, 13], [24, 13], [15, 18], [33, 13], [2, 16]]) if (m.tile(x, y) === 'grass' || m.tile(x, y) === 'flowers') addObj(m, { kind: 'lamp', x, y, w: 1, h: 1, spr: propSprite('lamp'), solid: true, ox: -8, light: true });
+  addObj(m, { kind: 'stall', x: 17, y: 11, w: 2, h: 1, spr: propSprite('stall'), solid: false, festival: true });
+  addObj(m, { kind: 'stall', x: 21, y: 18, w: 2, h: 1, spr: propSprite('stall'), solid: false, festival: true });
+  m.exits = [{ test: (x, y) => x < 0 && y >= 14 && y <= 15, to: 'farm', tx: 58, dy: 6 }];
+  m.spawn = [1, 14];
+  finishMap(m, R);
+  return m;
+}
+function buildGreenhouse() {
+  const m = new GameMap('gh', 10, 8), R = srng(55);
+  m.rect(0, 0, 10, 8, 'glasswall'); m.rect(1, 1, 8, 6, 'floor'); m.rect(2, 2, 6, 4, 'soil');
+  m.set(5, 7, 'floor'); m.set(4, 7, 'floor');
+  m.exits = [{ test: (x, y) => y >= m.h, to: 'farm', door: [27, 8] }];
+  m.spawn = [5, 6];
+  finishMap(m, R);
+  return m;
+}
+function addBld(m, b) {
+  b.kind = b.kind || 'house';
+  const spr = buildingSprite(b);
+  for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) m.set(x, y, 'bld');
+  b.doorX = b.x + (b.door != null ? b.door : b.w >> 1); b.doorY = b.y + b.h;  // tile in front of the door
+  m.set(b.doorX, b.doorY, m.tile(b.doorX, b.doorY) === 'grass' ? 'path' : m.tile(b.doorX, b.doorY));
+  m.obj.push({ kind: 'bld', b, x: b.x * TS, y: (b.y + b.h) * TS, spr, ox: 0, oy: -spr.height, act: b.act, ax: b.doorX, ay: b.doorY - 1 });
+}
+function addObj(m, o) {
+  if (o.solid) for (let y = o.y; y < o.y + o.h; y++) for (let x = o.x; x < o.x + o.w; x++) m.set(x, y, 'deco');
+  m.obj.push({ kind: o.kind, x: o.x * TS + (o.ox || 0), y: (o.y + o.h) * TS, spr: o.spr, ox: 0, oy: -o.spr.height + (o.sy ? 0 : 0), act: o.act, tx: o.x, ty: o.y, tw: o.w, th: o.h, light: o.light, festival: o.festival, small: o.small });
+}
+function finishMap(m, R) {
+  m.var = new Float32Array(m.w * m.h); for (let i = 0; i < m.var.length; i++) m.var[i] = R();
+}
+// tile-based nature objects are drawn from the tile array (tree/pine/bush/rock/fence)
+function natureSprite(m, x, y, season) {
+  const t = m.tile(x, y), v = m.var[m.i(x, y)];
+  const key = t + season + (t === 'tree' ? (v > .6 ? 'b' : 'a') : '');
+  if (t === 'fence') {
+    const f = (a, b) => m.tile(a, b) === 'fence';
+    const k = 'fence' + (f(x - 1, y) | f(x + 1, y) << 1 | f(x, y - 1) << 2 | f(x, y + 1) << 3);
+    return SPR(k, () => fenceSprite(f(x - 1, y) | f(x + 1, y) << 1 | f(x, y - 1) << 2 | f(x, y + 1) << 3));
+  }
+  if (t === 'tree') return SPR(key, () => treeSprite('tree', season, v));
+  if (t === 'pine') return SPR(key, () => treeSprite('pine', season, v));
+  if (t === 'bush') return SPR(key, () => bushSprite(season));
+  if (t === 'rock') return SPR('rock', rockSprite);
+  return null;
+}
+const sprCache = new Map();
+function SPR(k, f) { let s = sprCache.get(k); if (!s) { s = f(); sprCache.set(k, s); } return s; }
+
+function renderBase(m, season) {
+  const [c, g] = mkCanvas(m.w * TS, m.h * TS);
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const t = m.t[m.i(x, y)];
+    drawGround(g, t, x * TS, y * TS, x, y, season === 3 && t !== 'field' && t !== 'soil');
+    if (t === 'water') drawShore(g, m, x, y, x * TS, y * TS);
+  }
+  m.base = c; m.baseSeason = season;
+}
+
+// ---------- soil ----------
+// soil cell: {t:1 tilled, w:watered, c:crop key, d:days grown, f:fertilized, dead}
+function soilAt(m, x, y) { return m.in(x, y) ? m.soil[m.i(x, y)] : null; }
+function canTill(m, x, y) { const t = m.tile(x, y); return t === 'soil'; }
+function cropStage(s) {
+  if (!s || !s.c) return -1; if (s.dead) return 'dead';
+  const cp = CROPS[s.c]; const r = s.d / cp.days;
+  return r >= 1 ? 3 : r >= .55 ? 2 : r >= .18 ? 1 : 0;
+}
+function cropRipe(s) { return s && s.c && !s.dead && s.d >= CROPS[s.c].days; }
+
+// ---------- daily tick ----------
+// hand crops: grow 1 day per watered day, pause when dry, wither if the new season doesn't suit them.
+// field crops: grow every night; at a season change they keep going if the season suits them or they are
+// at least half grown, else they turn to stubble. Ripe field crops wait until Winter 1. Winter Wheat sleeps in winter.
+function growDay(m, newSeason, seasonChanged) {
+  for (let i = 0; i < m.soil.length; i++) {
+    const s = m.soil[i]; if (!s) continue;
+    const isField = m.fieldId[i] >= 0;
+    if (s.c && !s.dead) {
+      const cp = CROPS[s.c];
+      if (isField) {
+        if (seasonChanged) {
+          const ok = cp.seasons.includes(newSeason) || s.d >= cp.days / 2 || (cp.dormant && newSeason === 3);
+          if (!ok || (newSeason === 3 && !cp.dormant)) { m.soil[i] = { t: 0, w: 0, stub: 1 }; continue; }
+        }
+        if (!(cp.dormant && newSeason === 3) && s.d < cp.days) s.d++;
+      } else {
+        const inSeason = m.id === 'gh' || cp.seasons.includes(newSeason);
+        if (seasonChanged && !inSeason) s.dead = true;
+        else if (s.w && s.d < cp.days) s.d++;
+      }
+    } else if (!s.c && s.t && !isField && !s.w && m.id !== 'gh' && Math.random() < .08) { m.soil[i] = null; continue; }
+    s.w = 0;
+  }
+}
+function rainWater(m) { for (let i = 0; i < m.soil.length; i++) { const s = m.soil[i]; if (s && s.t && m.fieldId[i] < 0) s.w = 1; } }
+
+/* ===== actors.js ===== */
+// ---------- player on foot ----------
+const DIRV = { d: [0, 1], u: [0, -1], l: [-1, 0], r: [1, 0] };
+function boxHit(m, x, y, hw, hh) {
+  const x0 = Math.floor((x - hw) / TS), x1 = Math.floor((x + hw) / TS), y0 = Math.floor((y - hh) / TS), y1 = Math.floor((y + hh) / TS);
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (m.solidAt(tx, ty)) return true;
+  return false;
+}
+function moveBox(m, o, dx, dy, hw, hh) {
+  if (dx && !boxHit(m, o.x + dx, o.y, hw, hh)) o.x += dx;
+  else if (dx) { // slide around corners a little
+    for (const n of [3, -3]) if (!boxHit(m, o.x + dx, o.y + n, hw, hh) && !dy) { o.y += Math.sign(n) * Math.min(Math.abs(dx), 1); break; }
+  }
+  if (dy && !boxHit(m, o.x, o.y + dy, hw, hh)) o.y += dy;
+  else if (dy) {
+    for (const n of [3, -3]) if (!boxHit(m, o.x + n, o.y + dy, hw, hh) && !dx) { o.x += Math.sign(n) * Math.min(Math.abs(dy), 1); break; }
+  }
+}
+function updatePlayer(dt) {
+  const p = G.p; if (p.veh) return;
+  const m = curMap(), d = Input.dir();
+  const tired = G.energy <= 0 ? .55 : 1;
+  const sp = 4.6 * TS * tired * (G.cafeBoost > G.time ? 1.15 : 1);
+  if (d.m > 0) {
+    if (Math.abs(d.x) > Math.abs(d.y) * 1.05) p.dir = d.x < 0 ? 'l' : 'r'; else p.dir = d.y < 0 ? 'u' : 'd';
+    moveBox(m, p, d.x * sp * d.m * dt, d.y * sp * d.m * dt, 5, 3);
+    p.anim += dt * 8 * d.m; p.frame = 1 + (Math.floor(p.anim) % 4); if (p.frame === 2 || p.frame === 4) p.frame = p.frame === 2 ? 0 : 2;
+  } else { p.frame = 0; }
+  if (p.toolT > 0) p.toolT -= dt;
+  checkExit(p, null);
+}
+// tile the player is facing
+function facingTile() {
+  const p = G.p, v = DIRV[p.dir];
+  return { x: Math.floor((p.x + v[0] * 11) / TS), y: Math.floor((p.y - 2 + v[1] * 11) / TS) };
+}
+function checkExit(p, veh) {
+  const o = veh || p, m = curMap();
+  const out = o.x < 2 ? -1 : o.x > m.w * TS - 2 ? m.w : null, outY = o.y > m.h * TS - 2 ? m.h : null;
+  if (out == null && outY == null) return;
+  const ex = m.exits.find(e => e.test(out != null ? out : Math.floor(o.x / TS), outY != null ? outY : Math.floor(o.y / TS)));
+  if (!ex) return;
+  if (ex.door) { if (veh) return; changeMap(ex.to, ex.door[0] * TS + 8, ex.door[1] * TS + 10); p.dir = 'd'; return; }
+  const nx = ex.tx * TS + 8, ny = o.y + ex.dy * TS;
+  if (veh) { veh.map = ex.to; veh.x = nx + (ex.tx > 2 ? -6 : 6); veh.y = ny; if (veh.imp) { const im = impById(veh.imp); im.map = ex.to; attachImpl(veh, im, true); } }
+  changeMap(ex.to, veh ? veh.x : nx, ny);
+}
+function changeMap(to, x, y) {
+  const fade = $('fade'); fade.classList.add('on');
+  G.p.x = x; G.p.y = y; G.mapId = to; onMapEnter(to);
+  setTimeout(() => fade.classList.remove('on'), 180);
+}
+// ---------- tools ----------
+function useTool() {
+  const p = G.p, m = curMap(); const f = facingTile();
+  const tool = TOOLBAR[G.tool]; const s = soilAt(m, f.x, f.y);
+  const fid = m.fieldId ? m.fieldId[m.i(f.x, f.y)] : -1;
+  if (fid >= 0) { toast('Fields are too big for hand tools. Use a tractor!'); return; }
+  p.toolT = .25; p.toolAnim = tool;
+  const v = DIRV[p.dir], row3 = [0, 1, 2].map(k => ({ x: f.x + v[0] * k, y: f.y + v[1] * k }));
+  if (tool === 'hoe') {
+    if (sprinklerAt(m, f.x, f.y)) { pickSprinkler(m, f.x, f.y); return; }
+    if (!canTill(m, f.x, f.y)) { Audio2.sfx('bump'); return; }
+    if (s && s.c) { if (s.dead) { if (!spend(1)) return; m.soil[m.i(f.x, f.y)] = { t: 1, w: 0 }; Audio2.sfx('hoe'); } return; }
+    const tiles = (G.flags.steelHoe ? row3 : [f]).filter(t => canTill(m, t.x, t.y) && !soilAt(m, t.x, t.y) && !sprinklerAt(m, t.x, t.y));
+    if (!tiles.length) return;
+    if (!spend(G.flags.steelHoe ? 4 : 2)) return;
+    for (const t of tiles) { m.soil[m.i(t.x, t.y)] = { t: 1, w: 0 }; dust(t.x, t.y, '#6b4a35'); }
+    Audio2.sfx('hoe'); G.stats.hoed = (G.stats.hoed || 0) + tiles.length; tutDone('till', G.stats.hoed >= 3);
+  } else if (tool === 'can') {
+    const wt = m.tile(f.x, f.y);
+    if (wt === 'water' || nearObj('well', 30)) { G.water = G.waterMax; Audio2.sfx('splash'); toast('Can refilled'); UI.hud(); return; }
+    if (G.water <= 0) { toast('The can is empty. Refill it at the well or a pond.'); return; }
+    const tiles = (G.flags.bigCan ? row3 : [f]).map(t => soilAt(m, t.x, t.y)).filter(q => q && q.t && !q.w);
+    if (!tiles.length) return;
+    if (!spend(G.flags.bigCan ? 2 : 1)) return;
+    for (const q of tiles) q.w = 1; G.water--; Audio2.sfx('water'); dust(f.x, f.y, '#a9cbd6');
+    if (tiles.some(q => q.c)) tutDone('water', true);
+  } else if (tool === 'seeds') {
+    const sid = G.seed; if (!sid || !(G.inv[sid] > 0)) { openSeedPicker(); return; }
+    if (!s || !s.t || s.c) { Audio2.sfx('bump'); return; }
+    const cp = CROPS[ITEMS[sid].seedOf];
+    if (!cp.seasons.includes(G.season) && m.id !== 'gh') { toast(cp.name + ' won\'t grow in ' + SEASONS[G.season] + '.'); return; }
+    s.c = ITEMS[sid].seedOf; s.d = 0; s.dead = false; G.inv[sid]--; if (!G.inv[sid]) delete G.inv[sid];
+    Audio2.sfx('plant'); tutDone('plant', true);
+  } else if (tool === 'hand') {
+    harvestHand(m, f.x, f.y);
+  }
+  UI.hud();
+}
+function harvestHand(m, x, y) {
+  const s = soilAt(m, x, y);
+  if (!s || !s.c) return false;
+  if (s.dead) { m.soil[m.i(x, y)] = { t: 1, w: s.w }; Audio2.sfx('hoe'); return true; }
+  if (!cropRipe(s)) { toast(CROPS[s.c].name + ': ' + (CROPS[s.c].days - s.d) + ' more day' + (CROPS[s.c].days - s.d === 1 ? '' : 's')); return true; }
+  const cp = CROPS[s.c]; const n = cp.yield || 1;
+  addItem(s.c, n); Audio2.sfx('pick'); popItem(x, y, s.c, n);
+  G.stats.harvested = (G.stats.harvested || 0) + n;
+  if (cp.regrow) s.d = cp.days - cp.regrow; else m.soil[m.i(x, y)] = { t: 1, w: s.w };
+  return true;
+}
+function spend(e) {
+  if (G.energy <= 0) { toast('Too tired. A scone would help.'); return false; }
+  G.energy = Math.max(0, G.energy - e); return true;
+}
+function addItem(id, n) { G.inv[id] = (G.inv[id] || 0) + n; }
+function takeItem(id, n) { if ((G.inv[id] || 0) < n) return false; G.inv[id] -= n; if (!G.inv[id]) delete G.inv[id]; return true; }
+
+// ---------- particles / popups ----------
+const FX = [];
+function dust(tx, ty, col) { for (let i = 0; i < 6; i++) FX.push({ x: tx * TS + 8 + rnd(-5, 5), y: ty * TS + 10 + rnd(-3, 3), vx: rnd(-20, 20), vy: rnd(-40, -10), t: .5, col, s: 2, map: G.mapId }); }
+function popItem(tx, ty, id, n) { FX.push({ x: tx * TS + 8, y: ty * TS, vx: 0, vy: -22, t: .9, icon: id, n, map: G.mapId }); }
+function updateFX(dt) { for (let i = FX.length - 1; i >= 0; i--) { const f = FX[i]; f.t -= dt; f.x += f.vx * dt; f.y += f.vy * dt; if (!f.icon) f.vy += 120 * dt; if (f.t <= 0) FX.splice(i, 1); } }
+
+// ---------- sprinklers & forage ----------
+function sprinklerAt(m, x, y) { return G.spr.find(q => q.map === m.id && q.x === x && q.y === y); }
+function placeSprinkler(k) {
+  const m = curMap(), f = facingTile();
+  if (m.tile(f.x, f.y) !== 'soil' || sprinklerAt(m, f.x, f.y) || (soilAt(m, f.x, f.y) && soilAt(m, f.x, f.y).c)) { toast('Face an empty garden tile to place it.'); return; }
+  takeItem(k, 1); m.soil[m.i(f.x, f.y)] = null; G.spr.push({ map: m.id, x: f.x, y: f.y, k: ITEMS[k].place }); Audio2.sfx('clunk'); toast(ITEMS[k].name + ' placed. Hoe it to pick it up again.');
+}
+function pickSprinkler(m, x, y) { const q = sprinklerAt(m, x, y); G.spr = G.spr.filter(z => z !== q); addItem(q.k, 1); Audio2.sfx('clunk'); }
+function runSprinklers() {
+  for (const q of G.spr) { const m = G.maps[q.map];
+    const ns = q.k === 'ring' ? [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]] : [[0, -1], [-1, 0], [1, 0], [0, 1]];
+    for (const [dx, dy] of ns) { const s = soilAt(m, q.x + dx, q.y + dy); if (s && s.t) s.w = 1; } }
+}
+function spawnForage() {
+  G.forage = G.forage.filter(f => FORAGE[f.id].season === G.season).slice(0, 6);
+  const ks = Object.keys(FORAGE).filter(k => FORAGE[k].season === G.season || (k === 'posy' && G.season === 0 && G.day > 7));
+  let n = irnd(3, 5);
+  for (let i = 0; i < 100 && n > 0; i++) {
+    const town = Math.random() < .35, m = G.maps[town ? 'town' : 'farm'];
+    const x = town ? irnd(20, 34) : (Math.random() < .5 ? irnd(2, 6) : irnd(50, 57)), y = town ? irnd(20, 28) : irnd(2, 42);
+    if (m.tile(x, y) !== 'grass' && m.tile(x, y) !== 'flowers') continue;
+    if (G.forage.some(f => f.map === m.id && f.x === x && f.y === y)) continue;
+    G.forage.push({ map: m.id, x, y, id: pick(ks) });
+    if (G.forage.length >= 8 || --n <= 0) break;
+  }
+}
+function forageInFront() { const f = facingTile(), p = G.p, tx = Math.floor(p.x / TS), ty = Math.floor((p.y - 2) / TS); return G.forage.find(q => q.map === G.mapId && ((q.x === f.x && q.y === f.y) || (q.x === tx && q.y === ty))); }
+function pickForage(q) { G.forage = G.forage.filter(z => z !== q); addItem(q.id, 1); popItem(q.x, q.y, q.id, 1); Audio2.sfx('pick'); }
+
+/* ===== vehicles.js ===== */
+// ---------- machinery: tractors, combine, implements, trailers ----------
+const vehById = id => G.vehs.find(v => v.id === id);
+const impById = id => G.imps.find(v => v.id === id);
+const isVeh = k => k === 'tractor' || k === 'combine';
+function vehDef(v) { return MACHINES[v.model]; }
+function newVehicle(model, map, x, y, a) {
+  const d = MACHINES[model];
+  const v = { id: 'v' + (G.nextId++), model, map, x, y, a: a || 0, sp: 0, load: 0, crop: null };
+  if (isVeh(d.kind)) { v.fuel = d.fuel; v.imp = null; v.work = true; G.vehs.push(v); }
+  else { v.hitched = null; if (d.hopper) { v.fill = 0; v.seed = null; } if (d.tank) v.fill = 0; G.imps.push(v); }
+  return v;
+}
+const vSprCache = new Map();
+function vehSprite(v) {
+  const d = vehDef(v);
+  if (d.kind === 'combine') { const f = Math.round(v.load / d.cap * 10), k = v.model + '|' + f; if (!vSprCache.has(k)) vSprCache.set(k, vehicleSprite({ kind: 'combine', col: d.col, col2: d.col2, load: f, cap: 10 })); return vSprCache.get(k); }
+  if (!vSprCache.has(v.model)) vSprCache.set(v.model, vehicleSprite({ kind: d.kind, col: d.col, col2: d.col2, size: d.size }));
+  return vSprCache.get(v.model);
+}
+function impSprite(im) {
+  const d = MACHINES[im.model];
+  const f = d.cap ? Math.round(im.load / d.cap * 8) : d.hopper ? Math.round(im.fill / d.hopper * 4) : 0;
+  const k = im.model + '|' + f + (im.crop || '');
+  if (!vSprCache.has(k)) vSprCache.set(k, implSprite({ kind: d.kind, width: d.width || 2, col: d.col, load: f, cap: 8, loadCol: im.crop ? CROPS[im.crop].col : null, fill: f }));
+  return vSprCache.get(k);
+}
+const hitchLen = d => d.kind === 'trailer' || d.kind === 'harvester' ? 22 : 13;
+function rearOf(v) { const L = vehDef(v).len || 14; return { x: v.x - Math.cos(v.a) * L, y: v.y - Math.sin(v.a) * L }; }
+function attachImpl(v, im, snap) {
+  const d = MACHINES[im.model], h = rearOf(v), L = hitchLen(d);
+  if (snap || (d.kind !== 'trailer' && d.kind !== 'harvester')) im.a = v.a;
+  im.x = h.x - Math.cos(im.a) * L; im.y = h.y - Math.sin(im.a) * L; im.map = v.map;
+}
+function vehBlocked(m, x, y, r) {
+  for (const [ox, oy] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) if (m.solidAt(Math.floor((x + ox) / TS), Math.floor((y + oy) / TS))) return true;
+  return false;
+}
+function updateVehicles(dt) {
+  const p = G.p;
+  for (const v of G.vehs) {
+    if (v.map !== G.mapId) continue;
+    const d = vehDef(v), m = G.maps[v.map], driving = p.veh === v.id;
+    const im = v.imp && impById(v.imp), idf = im && MACHINES[im.model];
+    const working = v.work && ((im && idf.kind !== 'trailer' && onField(im)) || (d.kind === 'combine' && onField(v)));
+    let target = 0, turn = 0;
+    if (driving && !UI.open) {
+      const inp = Input.dir();
+      if (inp.m > 0) {
+        const want = Math.atan2(inp.y, inp.x); let diff = angDiff(v.a, want);
+        if (Math.abs(diff) > 2.3 || (v.sp < -4 && Math.abs(diff) > 1.3)) { diff = angDiff(v.a, want + Math.PI); target = -d.speed * TS * .5 * inp.m; turn = diff; }
+        else { target = d.speed * TS * inp.m * (Math.abs(diff) > 1.2 ? .5 : 1); turn = diff; }
+        let cap = working ? (d.workSpeed || d.speed) * TS : d.speed * TS;
+        const t = m.tile(Math.floor(v.x / TS), Math.floor(v.y / TS));
+        if (!working && (t === 'grass' || t === 'flowers')) cap *= .8;
+        if (v.fuel <= 0) cap = TS;
+        target = clamp(target, -cap, cap);
+      }
+    }
+    const acc = (target === 0 ? 9 : 5) * TS;
+    v.sp += clamp(target - v.sp, -acc * dt, acc * dt);
+    if (Math.abs(v.sp) > 1) {
+      const tr = 3.1 * clamp(Math.abs(v.sp) / (TS * 1.5), .35, 1);   // about 180 deg/s at speed
+      v.a += clamp(turn, -tr * dt, tr * dt);
+    }
+    const nx = v.x + Math.cos(v.a) * v.sp * dt, ny = v.y + Math.sin(v.a) * v.sp * dt, r = d.r || 8;
+    if (!vehBlocked(m, nx, ny, r)) { v.x = nx; v.y = ny; }
+    else if (!vehBlocked(m, nx, v.y, r)) { v.x = nx; v.sp *= .8; }
+    else if (!vehBlocked(m, v.x, ny, r)) { v.y = ny; v.sp *= .8; }
+    else { if (Math.abs(v.sp) > TS * 2) Audio2.sfx('bump'); v.sp = 0; }
+    if (Math.abs(v.sp) > 2 && v.fuel > 0) { v.fuel = Math.max(0, v.fuel - (working ? d.burnWork : d.burn) * dt); if (v.fuel <= 0) toast('Running on fumes. Refuel at the farm tank or the co-op pump.'); }
+    if (im) {
+      if (idf.kind === 'trailer' || idf.kind === 'harvester') {
+        const h = rearOf(v), L = hitchLen(idf); im.a = Math.atan2(h.y - im.y, h.x - im.x); im.x = h.x - Math.cos(im.a) * L; im.y = h.y - Math.sin(im.a) * L; im.map = v.map;
+        if (idf.kind === 'harvester' && v.work && v.sp > 2) harvestAt(im, im.x + Math.cos(im.a) * 6, im.y + Math.sin(im.a) * 6, im.a, idf.width, idf.cap);
+      } else { attachImpl(v, im); if (v.work && v.sp > 2) workImplement(v, im); }
+    }
+    if (d.kind === 'combine' && v.work && v.sp > 2) harvestAt(v, v.x + Math.cos(v.a) * 17, v.y + Math.sin(v.a) * 17, v.a, d.width, d.cap);
+    if (driving) { p.x = v.x; p.y = v.y; checkExit(p, v); }
+  }
+  if (p.veh) { const v = vehById(p.veh); Audio2.engine(true, Math.abs(v.sp) / (vehDef(v).speed * TS)); } else Audio2.engine(false, 0);
+}
+function onField(o) {
+  const m = G.maps[o.map]; if (m.id !== 'farm') return false;
+  const tx = Math.floor(o.x / TS), ty = Math.floor(o.y / TS);
+  return m.in(tx, ty) && m.fieldId[m.i(tx, ty)] >= 0;
+}
+function workPoints(cx, cy, a, width) {
+  const pts = [], pxv = -Math.sin(a), pyv = Math.cos(a);
+  for (let k = 0; k < width; k++) { const o = (k - (width - 1) / 2) * TS; pts.push([Math.floor((cx + pxv * o) / TS), Math.floor((cy + pyv * o) / TS)]); }
+  return pts;
+}
+const fieldMine = i => G.fields[i] || G.rent[i] === seasonKey();
+function warn(key, msg, gap) { if (!G._w[key] || G.time - G._w[key] > (gap || 30) || G.time < G._w[key]) { G._w[key] = G.time; toast(msg); } }
+function fieldTileOK(m, x, y) {
+  if (!m.in(x, y)) return -1; const f = m.fieldId[m.i(x, y)];
+  if (f < 0) return -1; if (!fieldMine(f)) { warn('own', 'Not your field yet. Buy or rent it at the co-op.'); return -1; }
+  return f;
+}
+function workImplement(v, im) {
+  const m = G.maps[v.map]; if (m.id !== 'farm') return;
+  const d = MACHINES[im.model]; let did = 0;
+  for (const [x, y] of workPoints(im.x, im.y, im.a, d.width)) {
+    if (fieldTileOK(m, x, y) < 0) continue;
+    const i = m.i(x, y), s = m.soil[i];
+    if (d.kind === 'cultivator') {
+      if (s && s.c && !s.dead) continue;
+      if (!s || !s.t) { m.soil[i] = { t: 1, w: 0 }; workFx(x, y, '#6b4a35'); did++; G.stats.tilled = (G.stats.tilled || 0) + 1; }
+    } else if (d.kind === 'seeder') {
+      if (!s || !s.t || s.c) continue;
+      if (!im.fill || !im.seed) { warn('hop', 'The drill is empty. Fill it at the seed pallet by the shed.'); return; }
+      const cp = CROPS[im.seed];
+      if (!cp.seasons.includes(G.season)) { warn('ssn', cp.name + " can't be sown in " + SEASONS[G.season] + '. Refill the drill at the seed pallet.'); return; }
+      s.c = im.seed; s.d = 0; s.dead = false; s.f = 0; im.fill--; did++; workFx(x, y, '#4f3628');
+    } else if (d.kind === 'sprayer') {
+      if (!s || !s.c || s.f || s.dead || s.d >= CROPS[s.c].days / 2) continue;
+      if (!im.fill) { warn('tank', 'The sprayer is empty. Fill it at the seed pallet by the shed.'); return; }
+      s.f = 1; im.fill--; did++; workFx(x, y, '#cfe3e6');
+    }
+  }
+  if (did) { tutDone('field', G.stats.tilled >= 12); UI.hudSoon(); }
+}
+function harvestAt(o, fx, fy, a, width, cap) {
+  const m = G.maps[o.map]; if (m.id !== 'farm') return;
+  for (const [x, y] of workPoints(fx, fy, a, width)) {
+    if (fieldTileOK(m, x, y) < 0) continue;
+    const i = m.i(x, y), s = m.soil[i];
+    if (!s || !s.c) continue;
+    if (s.dead) { m.soil[i] = { t: 0, w: 0, stub: 1 }; continue; }
+    if (!cropRipe(s)) continue;
+    const cp = CROPS[s.c];
+    if (o.load > 0 && o.crop !== s.c) { warn('mix', 'The tank holds ' + CROPS[o.crop].name + '. Unload it before harvesting ' + cp.name + '.'); continue; }
+    const amt = cp.yieldTile * (s.f ? 1 + FERT_BONUS : 1);
+    if (o.load + amt > cap) { warn('full', 'Grain tank full! Unload at the grain bin, into a trailer, or sell on the co-op weigh pad.', 20); Audio2.sfx('bump'); return; }
+    o.load = Math.round((o.load + amt) * 10) / 10; o.crop = s.c; m.soil[i] = { t: 0, w: 0, stub: 1 };
+    G.stats.fieldHarvest = (G.stats.fieldHarvest || 0) + amt;
+    workFx(x, y, cp.col); workFx(x, y, '#c8a96a');
+  }
+  UI.hudSoon();
+}
+function workFx(x, y, col) { FX.push({ x: x * TS + 8 + rnd(-5, 5), y: y * TS + 8, vx: rnd(-15, 15), vy: rnd(-30, -10), t: .45, col, s: 2, map: G.mapId }); }
+
+// ---------- vehicle context actions ----------
+function objCenter(o) { return o.tx != null ? [(o.tx + o.tw / 2) * TS, (o.ty + o.th / 2) * TS] : [o.x + o.spr.width / 2, o.y - 8]; }
+function nearObj(act, dist) {
+  const p = G.p, m = curMap(); let best = null, bd = dist;
+  for (const o of m.obj) if (o.act === act || o.kind === act) { const [cx, cy] = objCenter(o); const dd = Math.hypot(cx - p.x, cy - p.y); if (dd < bd) { bd = dd; best = o; } }
+  return best;
+}
+const onPad = () => G.mapId === 'town' && Math.hypot(G.p.x - 12.5 * TS, G.p.y - 23 * TS) < 3 * TS;
+function loadHolder(v) { // what carries grain: the combine itself, or a hitched trailer/reaper
+  if (vehDef(v).kind === 'combine') return v;
+  const im = v.imp && impById(v.imp); return im && MACHINES[im.model].cap ? im : null;
+}
+function vehicleActions(v) {
+  const acts = [], d = vehDef(v), im = v.imp && impById(v.imp), idf = im && MACHINES[im.model], slow = Math.abs(v.sp) < TS * 1.5;
+  const atBin = G.mapId === 'farm' && nearObj('silo', 64), atTank = G.mapId === 'farm' && nearObj('fuel', 44), atPump = G.mapId === 'town' && nearObj('pump', 44), atPallet = G.mapId === 'farm' && nearObj('pallet', 48);
+  const h = loadHolder(v);
+  if (h && h.load > 0 && slow) {
+    const tr = G.imps.find(t => t !== h && MACHINES[t.model].kind === 'trailer' && t.map === v.map && Math.hypot(t.x - v.x, t.y - v.y) < 2.5 * TS && (!t.load || t.crop === h.crop) && t.load < MACHINES[t.model].cap);
+    if (onPad()) acts.push(['Sell', () => sellLoad(h)]);
+    else if (tr && MACHINES[h.model].kind !== 'trailer') acts.push(['Unload', () => unloadInto(h, tr)]);
+    else if (atBin) acts.push(['Unload', () => unloadSilo(h)]);
+  }
+  if (h && atBin && slow && MACHINES[h.model].kind === 'trailer' && h.load < MACHINES[h.model].cap && siloTotal() > 0) acts.push(['Load', () => loadFromSilo(h)]);
+  if ((atTank || atPump) && v.fuel < d.fuel - .5 && slow) acts.push(['Refuel', () => refuel(v, atPump ? FUEL_PUMP : FUEL_FARM)]);
+  if (atPallet && im && slow && idf.hopper) acts.push(['Fill seed', () => fillSeeder(im)]);
+  if (atPallet && im && slow && idf.tank) acts.push(['Fill', () => fillSprayer(im)]);
+  if (d.kind === 'tractor' && slow) {
+    if (im) acts.push(['Unhitch', () => detach(v)]);
+    else { const near = hitchable(v); if (near) acts.push(['Hitch', () => hitch(v, near)]); }
+  }
+  return acts;
+}
+function hitchable(v) {
+  const h = rearOf(v); let best = null, bd = 2.6 * TS;
+  for (const im of G.imps) { if (im.hitched || im.map !== v.map) continue; const dd = Math.min(Math.hypot(im.x - h.x, im.y - h.y), Math.hypot(im.x - v.x, im.y - v.y)); if (dd < bd) { bd = dd; best = im; } }
+  return best;
+}
+function hitch(v, im) {
+  const d = MACHINES[im.model], vd = vehDef(v);
+  if ((d.width || 1) > vd.maxWidth && d.kind !== 'trailer') { toast('Too wide for the ' + vd.name.replace('Morrow ', '')); return; }
+  if (d.needCls && d.needCls > vd.cls) { toast('Too heavy for the ' + vd.name.replace('Morrow ', '') + '. Needs a Cob 75 or bigger.'); return; }
+  v.imp = im.id; im.hitched = v.id; attachImpl(v, im, true); Audio2.sfx('clunk'); toast(d.name + ' hitched');
+  tutDone('hitch', d.kind === 'cultivator');
+  if (d.hopper) toast(im.fill ? 'Drill: ' + Math.floor(im.fill) + ' tiles of ' + CROPS[im.seed].name : 'Drill is empty: fill it at the seed pallet');
+  UI.layout();
+}
+function detach(v) { const im = impById(v.imp); im.hitched = null; v.imp = null; Audio2.sfx('clunk'); toast('Unhitched'); UI.layout(); }
+function refuel(v, price) {
+  const d = vehDef(v), need = d.fuel - v.fuel; let litres = need;
+  if (G.money < need * price) litres = Math.floor(G.money / price);
+  if (litres <= 0) { toast('No coins for fuel'); return; }
+  const cost = Math.ceil(litres * price); v.fuel += litres; G.money -= cost; G.stats.spent = (G.stats.spent || 0) + cost;
+  Audio2.sfx('fuel'); toast('Refueled ' + Math.round(litres) + ' L for ' + money(cost)); UI.hud();
+}
+function fillSeeder(im) {
+  const d = MACHINES[im.model], ks = Object.keys(CROPS).filter(k => CROPS[k].field && CROPS[k].seasons.includes(G.season));
+  if (!ks.length) { toast('Nothing can be sown in ' + SEASONS[G.season] + '.'); return; }
+  const disc = G.flags.seedDisc ? .9 : 1;
+  const go = k => {
+    if (im.seed && im.seed !== k) im.fill = 0;           // changing crop empties the hopper
+    const n = Math.floor(d.hopper - (im.fill || 0)), cost = Math.ceil(n * CROPS[k].seedTile * disc);
+    if (n <= 0) { toast('Hopper is full'); return; }
+    if (G.money < cost) { const can = Math.floor(G.money / (CROPS[k].seedTile * disc)); if (can <= 0) { toast('Not enough coins for seed'); return; } im.fill = (im.fill || 0) + can; G.money -= Math.ceil(can * CROPS[k].seedTile * disc); }
+    else { im.fill = d.hopper; G.money -= cost; }
+    im.seed = k; Audio2.sfx('pour'); toast('Drill filled with ' + CROPS[k].name + ' (' + Math.floor(im.fill) + ' tiles)'); UI.hud();
+  };
+  UI.choose('Fill the drill with which seed? (' + d.hopper + ' tiles' + (G.flags.seedDisc ? ', 10% off' : '') + ')', ks.map(k => [CROPS[k].name + ' · ' + cpb(CROPS[k].seedTile * disc) + '/tile', () => go(k)]));
+}
+function fillSprayer(im) {
+  const d = MACHINES[im.model], n = d.tank - (im.fill || 0), cost = Math.ceil(n * FERT_TILE);
+  if (n <= 0) { toast('Tank is full'); return; }
+  UI.choose('Fill the sprayer with fertilizer for ' + n + ' tiles: ' + money(cost) + '?', [['Fill', () => buy(cost, () => { im.fill = d.tank; Audio2.sfx('pour'); toast('Sprayer filled'); })]]);
+}
+function siloTotal() { let n = 0; for (const k in G.silo) n += G.silo[k]; return Math.round(n * 10) / 10; }
+function unloadSilo(src) {
+  const room = SILO_CAP - siloTotal(); if (room <= 0) { toast('The grain bin is full. Sell some grain first.'); return; }
+  const n = Math.min(room, src.load); G.silo[src.crop] = Math.round(((G.silo[src.crop] || 0) + n) * 10) / 10; src.load = Math.round((src.load - n) * 10) / 10;
+  toast('Stored ' + fmt(n) + ' ' + UNIT + ' of ' + CROPS[src.crop].name + ' in the grain bin'); if (!src.load) src.crop = null; Audio2.sfx('pour'); UI.hud();
+}
+function unloadInto(v, tr) {
+  const cap = MACHINES[tr.model].cap, n = Math.min(cap - tr.load, v.load); tr.load = Math.round((tr.load + n) * 10) / 10; tr.crop = v.crop; v.load = Math.round((v.load - n) * 10) / 10; if (!v.load) v.crop = null;
+  toast('Moved ' + fmt(n) + ' ' + UNIT + ' into the trailer'); Audio2.sfx('pour'); UI.hud();
+}
+function loadFromSilo(tr) {
+  const opts = Object.keys(G.silo).filter(k => G.silo[k] > 0 && (!tr.load || k === tr.crop));
+  if (!opts.length) { toast('Nothing in the bin that fits this trailer.'); return; }
+  const go = k => { const cap = MACHINES[tr.model].cap, n = Math.min(cap - tr.load, G.silo[k]); tr.load = Math.round((tr.load + n) * 10) / 10; tr.crop = k; G.silo[k] = Math.round((G.silo[k] - n) * 10) / 10; if (G.silo[k] <= 0) delete G.silo[k]; toast('Loaded ' + fmt(n) + ' ' + UNIT + ' of ' + CROPS[k].name); Audio2.sfx('pour'); UI.hud(); };
+  if (opts.length === 1) go(opts[0]); else UI.choose('Load which crop?', opts.map(k => [CROPS[k].name + ' (' + fmt(G.silo[k]) + ' ' + UNIT + ')', () => go(k)]));
+}
+function sellLoad(src) {
+  const k = src.crop; let amt = src.load, got = 0, msg = '';
+  const c = G.contracts.find(c => c.crop === k);
+  if (c) { const n = Math.min(amt, c.amt - c.got); c.got += n; got += n * c.pay; amt -= n; msg = ' (' + fmt(n) + ' on contract)';
+    if (c.got >= c.amt) { got += c.bonus; G.contracts = G.contracts.filter(x => x !== c); setTimeout(() => toast('Contract complete! Bonus ' + money(c.bonus)), 700); } }
+  got += amt * priceOf(k); got = Math.round(got);
+  earn(got); G.stats.grainSold = (G.stats.grainSold || 0) + src.load;
+  toast('Sold ' + fmt(src.load) + ' ' + UNIT + ' ' + CROPS[k].name + ' for ' + money(got) + msg); Audio2.sfx('pour'); setTimeout(() => Audio2.sfx('coins'), 500);
+  src.load = 0; src.crop = null; UI.hud();
+}
+function enterVehicle(v) { G.p.veh = v.id; Audio2.sfx('engine'); tutDone('drive', true); UI.layout(); }
+function exitVehicle() {
+  const v = vehById(G.p.veh), m = curMap(); if (!v) return;
+  if (Math.abs(v.sp) > TS * 1.5) { toast('Slow down first'); return; }
+  v.sp = 0;
+  for (const ang of [Math.PI / 2, -Math.PI / 2, Math.PI, 0, Math.PI / 4, -Math.PI / 4]) {
+    const x = v.x + Math.cos(v.a + ang) * 18, y = v.y + Math.sin(v.a + ang) * 18;
+    if (!boxHit(m, x, y, 5, 3)) { G.p.x = x; G.p.y = y; break; }
+  }
+  G.p.veh = null; G.p.dir = 'd'; UI.layout();
+}
+
+/* ===== town.js ===== */
+// ---------- villagers, dialogue, gifts, shops, festivals, prices, contracts ----------
+const npcState = id => G.npc[id];
+function initNPCs() {
+  G.npc = G.npc || {};
+  for (const n of VILLAGERS) G.npc[n.id] = Object.assign({ pts: 0, talk: 0, gift: 0, ev: 0, met: false }, G.npc[n.id] || {});
+  NPCS.length = 0;
+  for (const n of VILLAGERS) { const s = schedTarget(n); NPCS.push({ def: n, map: s.map, x: s.x, y: s.y, dir: 'd', frame: 0, anim: 0, hidden: !s.map }); }
+}
+const NPCS = [];
+function festActive() { const f = festivalToday(); return f && G.time >= f.start * 60 && G.time < f.end * 60 ? f : null; }
+function todaySched(n) { return n.sched[DAYNAMES[(G.day - 1) % 7]] || n.sched.def; }
+function schedTarget(n) {
+  if (festActive()) { const i = VILLAGERS.indexOf(n), spot = FEST_SPOTS[i % FEST_SPOTS.length]; return { map: 'town', x: spot[0] * TS + 8, y: spot[1] * TS + 12 }; }
+  if (G.weather !== 'sun' && G.weather !== 'snow' && G.time > 9 * 60) { // rain: outdoor spots -> indoors, shop counters stay
+    const sc = todaySched(n); let cur = sc[0]; for (const w of sc) if (G.time >= w[0] * 60) cur = w;
+    if (cur[1] === 'farm' || (n.shop && !shopOpen(n.shop))) return { map: null, x: 0, y: 0 };
+  }
+  const sc = todaySched(n); let cur = sc[0];
+  for (const w of sc) if (G.time >= w[0] * 60) cur = w;
+  return { map: cur[1], x: cur[2] * TS + 8, y: cur[3] * TS + 12 };
+}
+function updateNPCs(dt) {
+  for (const a of NPCS) {
+    const t = schedTarget(a.def);
+    if (t.map !== a.map) { a.map = t.map; a.x = t.x; a.y = t.y; a.hidden = !t.map; continue; }
+    a.hidden = !t.map; if (a.hidden) continue;
+    if (a.talking > 0) { a.talking -= dt; continue; }
+    const dx = t.x - a.x, dy = t.y - a.y, d = Math.hypot(dx, dy);
+    if (d > 1.5) {
+      const sp = Math.min(d, 2.6 * TS * dt);
+      // walk in L-shapes (horizontal first) so villagers follow streets more than lawns
+      if (Math.abs(dx) > 1) { a.x += Math.sign(dx) * Math.min(Math.abs(dx), sp); a.dir = dx < 0 ? 'l' : 'r'; }
+      else { a.y += Math.sign(dy) * Math.min(Math.abs(dy), sp); a.dir = dy < 0 ? 'u' : 'd'; }
+      a.anim += dt * 7; a.frame = [1, 0, 3, 0][Math.floor(a.anim) % 4];
+    } else { a.frame = 0; if (a.dir !== 'd' && Math.random() < dt * .3) a.dir = 'd'; }
+  }
+}
+function npcInFront() {
+  const p = G.p, v = DIRV[p.dir]; const fx = p.x + v[0] * 12, fy = p.y + v[1] * 12;
+  let best = null, bd = 16;
+  for (const a of NPCS) { if (a.hidden || a.map !== G.mapId) continue; const d = Math.hypot(a.x - fx, a.y - fy); if (d < bd) { bd = d; best = a; } }
+  return best;
+}
+function hearts(id) { return Math.floor(G.npc[id].pts / HEART); }
+function addPts(id, n) { const st = G.npc[id], before = hearts(id); st.pts = clamp(st.pts + n, 0, HEART * MAX_HEARTS); if (hearts(id) > before) { toast('♥ ' + VILLAGERS.find(v => v.id === id).name.split(' ')[0] + ': ' + hearts(id) + ' heart' + (hearts(id) > 1 ? 's' : '')); Audio2.sfx('heart'); } }
+function playEvent(n, ev, done) {
+  let i = 0;
+  const say = ln => ln[0] === '*' ? ['', '<i>' + fill(ln.slice(1)) + '</i>'] : [n.name, fill(ln)];
+  const next = () => {
+    if (i < ev.lines.length) { const [nm, tx] = say(ev.lines[i++]); UI.say(nm, tx, [['…', next]]); return; }
+    if (ev.choice && !ev._asked) { ev._asked = 1; UI.say('', '<i>What do you say?</i>', [[ev.choice[0], () => { addPts(n.id, 40); after(); }], [ev.choice[1], after, true]]); return; }
+    after();
+  };
+  const after = () => {
+    ev._asked = 0;
+    const fin = () => { if (ev.reward) giveReward(ev.reward, ev.rewardText); done && done(); };
+    if (ev.after) UI.say(n.name, fill(ev.after), [['…', fin]]); else fin();
+  };
+  next();
+}
+function giveReward(r, text) {
+  if (ITEMS[r]) addItem(r, 1); else G.flags[r] = true;
+  if (text) toast(text);
+}
+function talkTo(a) {
+  const n = a.def, st = npcState(n.id);
+  a.talking = 3; a.dir = { l: 'r', r: 'l', u: 'd', d: 'u' }[G.p.dir];
+  Audio2.sfx('talk');
+  if (!st.met) { st.met = true; st.talk = absDay(); st.pts += TALK_PTS; tutDone('odile', n.id === 'odile'); UI.say(n.name, fill(n.intro), talkBtns(a)); if (n.id === 'odile' && !G.flags.odileTea) { G.flags.odileTea = 1; addItem('tea', 3); toast('Odile gives you 3 Tea'); } return; }
+  for (const lv of [3, 6]) if (hearts(n.id) >= lv && st.ev < lv && n.events && n.events[lv]) {
+    if (lv === 6 && n.id === 'hester' && !G.flags.greenhouse) continue;
+    st.ev = lv; playEvent(n, n.events[lv], () => toast('♥ A quiet moment with ' + n.name.split(' ')[0])); return;
+  }
+  let line; const f = festActive();
+  if (f && G.mapId === 'town') { line = FEST_LINES[f.id][VILLAGERS.indexOf(n)]; if (!st.fest || st.fest !== f.id + G.year) { st.fest = f.id + G.year; addPts(n.id, FEST_TALK_PTS); } }
+  else if (st.talk === absDay()) line = pick(['Back again? Good.', 'Mm, still here.', 'Twice in a day! Careful, people will talk.']);
+  else { const pool = [...n.lines]; if (Math.random() < .4) pool.length = 0; pool.push(n.season[G.season]); line = pick(pool); }
+  if (st.talk !== absDay()) { st.talk = absDay(); addPts(n.id, TALK_PTS); }
+  UI.say(n.name, fill(line), talkBtns(a));
+}
+function talkBtns(a) {
+  const n = a.def, st = npcState(n.id), btns = [['Bye', null, true]];
+  if (st.gift !== absDay()) btns.unshift(['Give a gift', () => giftMenu(a)]);
+  if (n.shop && shopOpen(n.shop)) btns.unshift(['Shop', () => openShop(n.shop)]);
+  return btns;
+}
+const fill = s => s.replace(/\{name\}/g, G.name || 'friend').replace(/\{farm\}/g, FARM_NAME);
+function giftMenu(a) {
+  const n = a.def, keys = Object.keys(G.inv).filter(k => G.inv[k] > 0 && !ITEMS[k].tool);
+  if (!keys.length) { UI.say(n.name, 'You have nothing to give right now.'); return; }
+  UI.panel('Gift for ' + n.name, body => {
+    body.appendChild(el('div', 'note', 'Pick one item. Everyone appreciates something from your own farm.'));
+    const grid = el('div', 'grid');
+    keys.forEach(k => { const c = el('div', 'cell'); c.appendChild(iconCanvas(k)); c.appendChild(el('div', null, ITEMS[k].name)); c.appendChild(el('span', 'n', G.inv[k])); c.onclick = () => { UI.close(); giveGift(a, k); }; grid.appendChild(c); });
+    body.appendChild(grid);
+  });
+}
+function giveGift(a, k) {
+  const n = a.def, st = npcState(n.id); takeItem(k, 1); st.gift = absDay();
+  let pts = GIFT_PTS.neutral, txt = n.gNeutral || 'Oh, thank you.', tag = '';
+  if (n.likes.includes(k)) tag = 'like';
+  if (n.loves.includes(k)) { pts = GIFT_PTS.love; txt = n.gLove; tag = 'love'; }
+  else if (n.likes.includes(k)) { pts = GIFT_PTS.like; txt = n.gLike; tag = 'like'; }
+  else if (n.dislikes.includes(k)) { pts = GIFT_PTS.dislike; txt = n.gDislike; }
+  addPts(n.id, pts); if (tag !== 'love') Audio2.sfx('talk');
+  UI.say(n.name, fill(txt).split('{item}').join(ITEMS[k].name.toLowerCase()));
+  if (tag === 'love') FX.push({ x: a.x, y: a.y - 26, vx: 0, vy: -14, t: 1.2, heart: true, map: G.mapId });
+}
+
+// ---------- calendar ----------
+const absDay = () => ((G.year - 1) * 4 + G.season) * SEASON_DAYS + G.day;
+function festivalToday() { return FESTIVALS.find(f => f.season === G.season && f.day === G.day) || null; }
+function shopOpen(k) {
+  const s = SHOPS[k]; if (!s || !s.hours) return true;
+  const h = G.time / 60, wd = (G.day - 1) % 7;
+  if ([].concat(s.closed == null ? [] : s.closed).includes(wd)) return false;
+  if (festActive()) return false;
+  const hr = wd === 5 && s.sat ? s.sat : s.hours;
+  return h >= hr[0] && h < hr[1];
+}
+// ---------- prices (design 5.2): wobble 0.88-1.12 pulled back to 1, seasonal multiplier, Monday demand spike ----------
+function initPrices() { G.pm = G.pm || {}; for (const k in CROPS) if (CROPS[k].field && G.pm[k] == null) G.pm[k] = 1; G.pmY = G.pmY || {}; }
+function driftPrices() {
+  G.pmY = {}; for (const k in G.pm) G.pmY[k] = priceOf(k);
+  for (const k in G.pm) { let w = G.pm[k]; w += Math.random() * .08 - .04 + (1 - w) * .15; G.pm[k] = clamp(w, PRICE_WOB[0], PRICE_WOB[1]); }
+  if ((G.day - 1) % 7 === 0) { const ks = Object.keys(G.pm); G.spike = { crop: pick(ks), until: absDay() + 2 }; }
+}
+function priceOf(k) {
+  const cp = CROPS[k]; let p = cp.price * cp.seasonPrice[G.season] * (G.pm[k] || 1);
+  if (G.spike && G.spike.crop === k && absDay() <= G.spike.until) p *= SPIKE;
+  return Math.round(p * 10) / 10;
+}
+function trend(k) { const y = G.pmY && G.pmY[k]; if (!y) return ''; const p = priceOf(k); return p > y + .05 ? ' ▲' : p < y - .05 ? ' ▼' : ' ·'; }
+
+// ---------- contracts (design 8): new ones every Monday, hold 2 ----------
+function weeklyContracts() {
+  const ks = Object.keys(CROPS).filter(k => CROPS[k].field && (CROPS[k].seasons.includes(G.season) || CROPS[k].seasons.includes((G.season + 3) % 4)));
+  G.offers = [];
+  for (let i = 0; i < 3 && ks.length; i++) { const k = pick(ks), amt = pick([150, 250, 400, 600]); G.offers.push({ crop: k, amt, got: 0, pay: Math.round(CROPS[k].price * CONTRACT_MULT * 10) / 10, bonus: amt >= 400 ? 200 : 100, due: absDay() + 7 }); }
+}
+function expireContracts() {
+  const gone = G.contracts.filter(c => c.due < absDay()); G.contracts = G.contracts.filter(c => c.due >= absDay());
+  if (gone.length) toast('Odile: "No harm done. Grain grows back." (contract expired)');
+}
+const dueText = c => { const d = c.due - absDay(); return d <= 0 ? 'due today' : d + ' day' + (d > 1 ? 's' : '') + ' left'; };
+
+// ---------- shops & places ----------
+function openShop(k) {
+  const s = SHOPS[k];
+  if (!shopOpen(k)) { const f = festActive(); UI.say(s.name, f ? 'Closed for the ' + f.name + '. Everyone is at the square.' : 'Closed right now. Open ' + hrs(s.hours[0]) + ' to ' + hrs(s.hours[1]) + (s.closed != null ? ', closed ' + [].concat(s.closed).map(d => DAYNAMES[d]).join(' and ') : '') + '.'); return; }
+  ({ store: shopStore, cafe: shopCafe, dealer: shopDealer, coop: shopCoop, hall: shopHall })[k]();
+}
+const hrs = h => (h % 12 || 12) + (h < 12 || h === 24 ? 'am' : 'pm');
+function buy(price, f) { if (G.money < price) { toast('Not enough coins'); Audio2.sfx('bump'); return false; } G.money -= price; G.stats.spent = (G.stats.spent || 0) + price; f(); Audio2.sfx('buy'); UI.refresh(); return true; }
+function earn(n) { G.money += n; G.stats.earned = (G.stats.earned || 0) + n; }
+function seasonOK(it) { return it.from == null || G.year > 1 || G.season >= it.from; }
+function sellTab(body) {
+  const keys = Object.keys(G.inv).filter(k => ITEMS[k].crop || ITEMS[k].forage);
+  if (!keys.length) body.appendChild(el('div', 'note', 'Nothing to sell. Tamsin buys garden crops and forage.'));
+  keys.forEach(k => { const pr = ITEMS[k].crop ? CROPS[k].sell : ITEMS[k].sell; body.appendChild(row(k, ITEMS[k].name + ' ×' + G.inv[k], 'each ' + money(pr), null, 'Sell all', () => { const n = G.inv[k]; takeItem(k, n); earn(n * pr); Audio2.sfx('coins'); UI.refresh(); })); });
+}
+function shopStore() {
+  let tab = 'seeds';
+  UI.panel(SHOPS.store.name, body => {
+    tabs(body, [['seeds', 'Seeds'], ['goods', 'Sprinklers'], ['sell', 'Sell']], tab, t => tab = t);
+    if (tab === 'seeds') {
+      body.appendChild(el('div', 'note', SHOPS.store.blurb));
+      for (const k in ITEMS) { const it = ITEMS[k]; if (!it.seedOf) continue; const cp = CROPS[it.seedOf]; const ok = cp.seasons.includes(G.season);
+        if (!ok && !G.flags.greenhouse) continue;
+        body.appendChild(row(k, it.name, cp.days + ' days' + (cp.regrow ? ', then every ' + cp.regrow : '') + ' · sells ' + money(cp.sell) + (cp.yield > 1 ? ' ×' + cp.yield : '') + ' · ' + cp.seasons.map(s => SEASONS[s].slice(0, 3)).join('/') + (ok ? '' : ' (greenhouse)'), money(it.price), 'Buy 5', () => buy(it.price * 5, () => addItem(k, 5)), G.money < it.price * 5));
+      }
+    } else if (tab === 'goods') {
+      for (const k of SHOPS.store.goods) { const it = ITEMS[k]; const ok = seasonOK(it); body.appendChild(row(k, it.name, ok ? it.desc : 'In stock from ' + SEASONS[it.from], money(it.price), 'Buy', () => buy(it.price, () => addItem(k, 1)), !ok || G.money < it.price)); }
+    } else sellTab(body);
+  });
+}
+function shopCafe() {
+  UI.panel(SHOPS.cafe.name, body => {
+    body.appendChild(el('div', 'note', SHOPS.cafe.blurb + ' Food goes in your bag: tap it there to eat.'));
+    for (const k of SHOPS.cafe.goods) { const it = ITEMS[k]; if (it.winter && G.season !== 3) continue; body.appendChild(row(k, it.name, '+' + it.food + ' energy · ' + it.desc, money(it.price), 'Buy', () => buy(it.price, () => addItem(k, 1)), G.money < it.price)); }
+  });
+}
+function shopDealer() {
+  let tab = 'buy';
+  UI.panel(SHOPS.dealer.name, body => {
+    tabs(body, [['buy', 'Machines'], ['tools', 'Tools'], ['sell', 'Sell machines']], tab, t => tab = t);
+    if (tab === 'buy') {
+      body.appendChild(el('div', 'note', SHOPS.dealer.blurb));
+      for (const k in MACHINES) { const d = MACHINES[k];
+        body.appendChild(row(machIcon(k), d.name, d.desc, money(d.price), 'Buy', () => UI.choose('Buy the ' + d.name + ' for ' + money(d.price) + '?', [['Buy', () => buy(d.price, () => { deliverMachine(k); toast(d.name + ' is waiting in your farm yard'); })]]), G.money < d.price)); }
+    } else if (tab === 'tools') {
+      for (const k of SHOPS.dealer.goods) { const it = ITEMS[k]; if (it.once && G.flags[k]) { body.appendChild(row(k, it.name, 'Owned', null)); continue; } body.appendChild(row(k, it.name, it.desc, money(it.price), 'Buy', () => buy(it.price, () => it.once ? applyUpgrade(k) : addItem(k, 1)), G.money < it.price)); }
+    } else {
+      const all = [...G.vehs, ...G.imps].filter(v => G.p.veh !== v.id && !v.hitched && !v.imp && !v.rented);
+      if (!all.length) body.appendChild(el('div', 'note', 'Nothing to sell. (Unhitch implements first; you can\'t sell the machine you are sitting in.)'));
+      all.forEach(v => { const d = MACHINES[v.model], val = Math.round(d.price * RESALE); body.appendChild(row(machIcon(v.model), d.name, 'Bram pays half the new price', money(val), 'Sell', () => UI.choose('Sell the ' + d.name + ' for ' + money(val) + '?', [['Sell', () => { G.vehs = G.vehs.filter(x => x !== v); G.imps = G.imps.filter(x => x !== v); earn(val); Audio2.sfx('coins'); shopDealer(); }]]))); });
+    }
+  });
+}
+function machIcon(k) { const d = MACHINES[k]; const c = document.createElement('canvas'); c.width = 32; c.height = 32; const g = c.getContext('2d'); const s = (d.kind === 'tractor' || d.kind === 'combine') ? vehicleSprite({ kind: d.kind, col: d.col, col2: d.col2, size: d.size, load: 0, cap: 1 }) : implSprite({ kind: d.kind, width: Math.min(d.width || 2, 3), col: d.col })[0]; const sc = Math.min(32 / s.width, 32 / s.height); g.drawImage(s, (32 - s.width * sc) / 2, (32 - s.height * sc) / 2, s.width * sc, s.height * sc); return c; }
+function deliverMachine(k, extra) {
+  const used = [...G.vehs, ...G.imps].filter(v => v.map === 'farm');
+  const sp = YARD_SPOTS.find(s => !used.some(v => Math.hypot(v.x - (s[0] * TS + 8), v.y - (s[1] * TS + 8)) < 28)) || YARD_SPOTS[irnd(0, YARD_SPOTS.length - 1)];
+  const v = newVehicle(k, 'farm', sp[0] * TS + 8, sp[1] * TS + 8, sp[2]); Object.assign(v, extra || {}); return v;
+}
+function fieldPrice(i) { return Math.round(FIELD_INFO[i].price * (G.season === 3 ? .9 : 1)); }
+function shopCoop() {
+  let tab = 'prices';
+  UI.panel(SHOPS.coop.name, body => {
+    tabs(body, [['prices', 'Prices'], ['contracts', 'Contracts'], ['land', 'Land'], ['rent', 'Rent']], tab, t => tab = t);
+    if (tab === 'prices') {
+      body.appendChild(el('div', 'note', 'Price per ' + UNIT + ' today, arrow vs yesterday. ' + (G.spike && absDay() <= G.spike.until ? '<b>' + CROPS[G.spike.crop].name + ' is in demand: +25% until ' + DAYNAMES[(G.spike.until - 1) % 7] + '.</b> ' : '') + SHOPS.coop.blurb));
+      for (const k in CROPS) { const cp = CROPS[k]; if (!cp.field) continue; body.appendChild(row(k, cp.name, 'Sow ' + cp.seasons.map(s => SEASONS[s]).join('/') + ' · ' + cp.days + ' days · ' + cp.yieldTile + ' ' + UNIT + '/tile · seed ' + cpb(cp.seedTile) + '/tile', cpb(priceOf(k)) + trend(k))); }
+    } else if (tab === 'contracts') {
+      body.appendChild(el('div', 'note', 'Tip the crop on the weigh pad while a contract is active. Those bushels are paid at the contract price, plus a bonus when it is complete. You can hold 2. No penalty if one runs out.'));
+      G.contracts.forEach(c => body.appendChild(row(c.crop, 'Active: ' + c.amt + ' ' + UNIT + ' ' + CROPS[c.crop].name, 'Delivered ' + fmt(c.got) + ' · ' + cpb(c.pay) + '/' + UNIT + ' · ' + dueText(c), '+' + money(c.bonus))));
+      (G.offers || []).forEach((c, i) => body.appendChild(row(c.crop, c.amt + ' ' + UNIT + ' ' + CROPS[c.crop].name, cpb(c.pay) + '/' + UNIT + ' · 7 days', '+' + money(c.bonus), 'Accept', () => { if (G.contracts.length >= 2) { toast('You can hold 2 contracts at a time'); return; } c.due = absDay() + 7; G.contracts.push(c); G.offers.splice(i, 1); UI.refresh(); })));
+      if (!G.contracts.length && !(G.offers || []).length) body.appendChild(el('div', 'note', 'No new contracts until Monday.'));
+    } else if (tab === 'land') {
+      body.appendChild(el('div', 'note', 'Buy a field to keep, or rent it until the end of this season. ' + (G.season === 3 ? 'Winter: land is 10% cheaper.' : '')));
+      FIELD_INFO.forEach((f, i) => {
+        const own = G.fields[i], rented = G.rent[i] === seasonKey();
+        body.appendChild(row(null, f.name, f.desc + ' · ' + f.w * f.h + ' tiles' + (rented ? ' · rented this season' : ''), own ? 'Yours' : money(fieldPrice(i)), own ? null : 'Buy', () => UI.choose('Buy ' + f.name + ' for ' + money(fieldPrice(i)) + '?', [['Buy', () => buy(fieldPrice(i), () => { G.fields[i] = true; delete G.rent[i]; toast(f.name + ' is yours!'); shopCoop(); })]]), G.money < fieldPrice(i)));
+        if (!own && !rented) body.appendChild(row(null, '&nbsp;&nbsp;Rent ' + f.name, 'Until the end of ' + SEASONS[G.season], money(f.rent), 'Rent', () => buy(f.rent, () => { G.rent[i] = seasonKey(); toast(f.name + ' rented until the end of ' + SEASONS[G.season]); }), G.money < f.rent));
+      });
+    } else {
+      body.appendChild(el('div', 'note', 'No harvester yet? Rent a Reaper T2 for a day. It waits in your farm yard and the co-op collects it after tomorrow night. Grain left in it goes to your grain bin.'));
+      const has = G.imps.some(v => v.rented);
+      body.appendChild(row(machIcon('harvT2'), 'Rent ' + MACHINES.harvT2.name, has ? 'Already rented' : 'Today and tomorrow', money(RENT_REAPER), has ? null : 'Rent', () => buy(RENT_REAPER, () => { deliverMachine('harvT2', { rented: absDay() + 1 }); toast('The Reaper T2 is in your farm yard'); })));
+    }
+  });
+}
+const seasonKey = () => G.year * 4 + G.season;
+function shopHall() {
+  UI.panel(SHOPS.hall.name, body => {
+    body.appendChild(el('div', 'note', SHOPS.hall.blurb));
+    for (const u of UPGRADES) { const done = G.flags[u.flag] || G.flags[u.flag + 'Pending']; const ok = seasonOK(u);
+      body.appendChild(row(null, u.name, ok ? u.desc : 'Available from ' + SEASONS[u.from], done ? (G.flags[u.flag] ? 'Done' : 'Tomorrow') : money(u.price), done ? null : 'Pay', () => buy(u.price, () => { G.flags[u.flag + 'Pending'] = true; toast('Hester: "Builders start tonight."'); }), !ok || G.money < u.price)); }
+    const f = FESTIVALS.find(f => f.season === G.season);
+    body.appendChild(el('div', 'note', '<b>Notice:</b> ' + f.name + ' on ' + SEASONS[f.season] + ' ' + f.day + ', ' + hrs(f.start) + '–' + hrs(f.end) + ' in the square. ' + f.desc));
+  });
+}
+function applyUpgrade(k) { G.flags[k] = true; if (k === 'bigCan') { G.waterMax = 40; G.water = 40; } toast(ITEMS[k].name + ' ready!'); }
+function fieldSummary(i) {
+  const m = G.maps.farm, f = m.fields[i]; const c = {}; let ripe = 0, tilled = 0, n = 0;
+  for (let y = f.y; y < f.y + f.h; y++) for (let x = f.x; x < f.x + f.w; x++) { const s = m.soil[m.i(x, y)]; n++; if (!s) continue; if (s.t && !s.c) tilled++; if (s.c && !s.dead) { c[s.c] = (c[s.c] || 0) + 1; if (cropRipe(s)) ripe++; } }
+  const parts = Object.keys(c).map(k => CROPS[k].name + ' ' + Math.round(c[k] / n * 100) + '%');
+  return (parts.length ? parts.join(', ') : 'nothing growing') + (tilled ? ' · ' + Math.round(tilled / n * 100) + '% tilled' : '') + (ripe ? ' · ' + ripe + ' tiles ripe' : '');
+}
+
+/* ===== ui.js ===== */
+// ---------- UI: HUD, toolbar, touch buttons, dialogs, panels ----------
+const UI = {
+  open: null, // 'panel' | 'dlg' | null
+  _hudT: 0,
+  init() {
+    if (this._inited) { this.buildToolbar(); this.layout(); return; } this._inited = true;
+    $('menuBtn').onclick = () => { Audio2.sfx('ui'); openMenu(); };
+    $('pClose').onclick = () => { Audio2.sfx('ui'); UI.close(); };
+    const tap = (el, f) => { el.addEventListener('touchstart', e => { e.preventDefault(); Audio2.unlock(); f(); }, { passive: false }); el.addEventListener('click', e => { if (!Input.touchMode) f(); }); };
+    tap($('bAct'), () => doAction());
+    tap($('bVeh'), () => { if (G.p.veh) exitVehicle(); else { const v = nearVehicle(); if (v) enterVehicle(v); } });
+    tap($('bWork'), () => toggleWork());
+    tap($('bBag'), () => openBag());
+    this.buildToolbar(); this.layout();
+  },
+  layout() {
+    const inVeh = !!G.p.veh;
+    $('hud').classList.toggle('hide', !G.started);
+    $('toolbar').classList.toggle('hide', !G.started || inVeh);
+    $('touch').classList.toggle('hide', !G.started || !Input.touchMode);
+    $('vehud').classList.toggle('hide', !inVeh);
+    $('bWork').classList.toggle('hide', !inVeh || !workable());
+    this.hud();
+  },
+  buildToolbar() {
+    const tb = $('toolbar'); tb.innerHTML = '';
+    TOOLBAR.forEach((t, i) => {
+      const s = document.createElement('div'); s.className = 'slot'; s.dataset.i = i;
+      const ic = document.createElement('canvas'); ic.width = 16; ic.height = 16; s.appendChild(ic);
+      const k = document.createElement('span'); k.className = 'k'; k.textContent = i + 1; s.appendChild(k);
+      const n = document.createElement('span'); n.className = 'n'; s.appendChild(n);
+      const sel = e => { e && e.preventDefault(); Audio2.unlock(); if (G.tool === i && t === 'seeds') openSeedPicker(); G.tool = i; Audio2.sfx('ui'); UI.hud(); };
+      s.addEventListener('touchstart', sel, { passive: false }); s.addEventListener('click', () => { if (!Input.touchMode) sel(); });
+      tb.appendChild(s);
+    });
+  },
+  hudSoon() { this._hudT = .25; },
+  hud() {
+    if (!G.started) return;
+    const h = Math.floor(G.time / 60), mi = Math.floor(G.time % 60 / 10) * 10;
+    const hh = h % 24, ap = hh < 12 ? 'am' : 'pm', h12 = (hh % 12) || 12;
+    $('date').textContent = SEASONS[G.season] + ' ' + G.day + (G.year > 1 ? ' · Y' + G.year : '') + ' ' + WEATHER_ICON[G.weather];
+    $('time').textContent = h12 + ':' + String(mi).padStart(2, '0') + ' ' + ap + ' · ' + DAYNAMES[(G.day - 1) % 7];
+    $('money').textContent = money(G.money);
+    $('enfill').style.width = (G.energy / G.maxEnergy * 100) + '%';
+    $('enfill').style.background = G.energy < 20 ? 'linear-gradient(#e0a070,#c27a4a)' : '';
+    // toolbar
+    [...$('toolbar').children].forEach((s, i) => {
+      const t = TOOLBAR[i]; s.classList.toggle('sel', G.tool === i);
+      const c = s.querySelector('canvas'), g = c.getContext('2d'); g.clearRect(0, 0, 16, 16);
+      let icon = 'tool_' + t, n = '';
+      if (t === 'seeds') { if (G.seed && G.inv[G.seed]) { icon = G.seed; n = G.inv[G.seed]; } else n = '0'; }
+      if (t === 'can') n = G.water + '/' + G.waterMax;
+      g.drawImage(itemIcon(icon), 0, 0); s.querySelector('.n').textContent = n;
+    });
+    // vehicle hud
+    if (G.p.veh) {
+      const v = vehById(G.p.veh), d = vehDef(v), im = v.imp && impById(v.imp);
+      let h2 = `<b>${d.name}</b><br>Fuel <span class="bar"><i style="width:${v.fuel / d.fuel * 100}%"></i></span>`;
+      if (d.kind === 'combine') h2 += `<br>Tank <span class="bar"><i style="width:${v.load / d.cap * 100}%;background:#d9a441"></i></span> ${fmt(v.load)}/${fmt(d.cap)}${v.crop ? ' ' + CROPS[v.crop].name : ''}`;
+      if (im) { const id = MACHINES[im.model]; h2 += `<br>${id.name}`; if (id.kind === 'trailer') h2 += ` <span class="bar"><i style="width:${im.load / id.cap * 100}%;background:#d9a441"></i></span> ${fmt(im.load)}${im.crop ? ' ' + CROPS[im.crop].name : ''}`; if (id.hopper) h2 += ' · ' + (im.fill ? Math.floor(im.fill) + ' tiles ' + CROPS[im.seed].name : 'empty'); if (id.tank) h2 += ' · ' + Math.floor(im.fill || 0) + ' tiles'; if (id.kind === 'harvester') h2 += ' <span class="bar"><i style="width:' + (im.load / id.cap * 100) + '%;background:#d9a441"></i></span> ' + fmt(im.load); }
+      if (workable()) h2 += `<br>Work: <b>${v.work ? 'ON' : 'off'}</b>`;
+      $('vehud').innerHTML = h2;
+      $('bVeh').textContent = 'Exit'; $('bWork').classList.toggle('on', v.work);
+    }
+  },
+  updateButtons() {
+    // contextual labels for the big action button
+    const a = currentAction(); const b = $('bAct');
+    const lbl = a ? a[0] : (G.p.veh ? '·' : TOOL_LABEL[TOOLBAR[G.tool]]);
+    if (this._goalT === undefined || performance.now() - this._goalT > 500) { this._goalT = performance.now(); updateGoal(); }
+    if (b.textContent !== lbl) b.textContent = lbl;
+    b.style.opacity = a || !G.p.veh ? 1 : .5;
+    const bv = $('bVeh'), nv = !G.p.veh && nearVehicle();
+    bv.classList.toggle('hide', !G.p.veh && !nv);
+    if (!G.p.veh && nv) bv.textContent = 'Drive';
+    $('bWork').classList.toggle('hide', !G.p.veh || !workable());
+  },
+  say(name, text, btns) {
+    this.open = 'dlg'; $('dlg').classList.remove('hide');
+    $('dlgName').textContent = name || ''; $('dlgText').innerHTML = text;
+    const bb = $('dlgBtns'); bb.innerHTML = '';
+    (btns && btns.length ? btns : [['OK', null]]).forEach(([l, f, alt]) => {
+      const b = document.createElement('button'); b.className = 'pb' + (alt ? ' alt' : ''); b.textContent = l;
+      b.onclick = () => { Audio2.sfx('ui'); UI.closeDlg(); f && f(); }; bb.appendChild(b);
+    });
+  },
+  closeDlg() { $('dlg').classList.add('hide'); if (this.open === 'dlg') this.open = null; },
+  panel(title, build) {
+    this.closeDlg(); this.open = 'panel'; $('panel').classList.remove('hide'); $('pTitle').textContent = title;
+    const body = $('pBody'); body.innerHTML = ''; this._build = build; build(body); body.scrollTop = 0;
+  },
+  refresh() { if (this.open === 'panel' && this._build) { const b = $('pBody'), st = b.scrollTop; b.innerHTML = ''; this._build(b); b.scrollTop = st; } this.hud(); },
+  close() { $('panel').classList.add('hide'); this.closeDlg(); this.open = null; this._build = null; this.hud(); },
+  choose(title, opts) { this.say('', title, [...opts, ['Cancel', null, true]]); },
+};
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function iconCanvas(id) { const c = document.createElement('canvas'); c.width = 16; c.height = 16; c.getContext('2d').drawImage(itemIcon(id), 0, 0); return c; }
+function row(icon, title, sub, right, btnLabel, onBtn, disabled) {
+  const r = el('div', 'row'); if (icon) r.appendChild(typeof icon === 'string' ? iconCanvas(icon) : icon);
+  r.appendChild(el('div', 'd', `<b>${title}</b><small>${sub || ''}</small>`));
+  if (right != null) r.appendChild(el('div', 'pr', right));
+  if (btnLabel) { const b = el('button', 'pb', btnLabel); b.disabled = !!disabled; b.onclick = () => { Audio2.sfx('ui'); onBtn(); }; r.appendChild(b); }
+  return r;
+}
+function tabs(parent, list, cur, set) {
+  const t = el('div', 'tabs'); list.forEach(([k, l]) => { const b = el('button', 'tab' + (k === cur ? ' on' : ''), l); b.onclick = () => { Audio2.sfx('ui'); set(k); UI.refresh(); }; t.appendChild(b); }); parent.appendChild(t);
+}
+const toastQ = [];
+function toast(msg) {
+  const box = $('toast'); const d = el('div', null, msg); box.appendChild(d);
+  while (box.children.length > 3) box.removeChild(box.firstChild);
+  setTimeout(() => d.remove(), 2600);
+}
+
+// ---------- panels ----------
+function openBag() {
+  let tab = 'items';
+  UI.panel('Backpack', body => {
+    tabs(body, [['items', 'Items'], ['farm', 'Farm'], ['friends', 'Friends']], tab, k => tab = k);
+    if (tab === 'items') {
+      const keys = Object.keys(G.inv).filter(k => G.inv[k] > 0);
+      if (!keys.length) body.appendChild(el('div', 'note', 'Your backpack is empty.'));
+      const grid = el('div', 'grid');
+      keys.forEach(k => {
+        const it = ITEMS[k], c = el('div', 'cell'); c.appendChild(iconCanvas(k)); c.appendChild(el('div', null, it.name)); c.appendChild(el('span', 'n', G.inv[k]));
+        c.onclick = () => itemMenu(k); grid.appendChild(c);
+      });
+      body.appendChild(grid);
+      body.appendChild(el('div', 'note', 'Tap an item to eat it or set it as your seeds. Ship crops in the crate by the house; they sell overnight.'));
+    } else if (tab === 'farm') {
+      body.appendChild(el('div', 'note', `<b>Grain bin</b> ${fmt(siloTotal())} / ${fmt(SILO_CAP)} ${UNIT}` + (Object.keys(G.silo).length ? ': ' + Object.keys(G.silo).map(k => CROPS[k].name + ' ' + fmt(G.silo[k])).join(', ') : '')));
+      FIELD_INFO.forEach((f, i) => body.appendChild(row(null, f.name + (G.fields[i] ? '' : fieldMine(i) ? ' (rented)' : ' (not yours)'), fieldSummary(i), null)));
+      body.appendChild(el('div', 'note', '<b>Machines</b>'));
+      for (const v of [...G.vehs, ...G.imps]) { const d = MACHINES[v.model]; body.appendChild(row(null, d.name, d.kind + (v.fuel != null ? ' · fuel ' + Math.round(v.fuel / d.fuel * 100) + '%' : '') + ' · ' + (v.map === 'farm' ? 'on the farm' : 'in town'), null)); }
+      if (G.contracts.length) { body.appendChild(el('div', 'note', '<b>Contracts</b>')); G.contracts.forEach(c => body.appendChild(row(c.crop, c.amt + ' ' + UNIT + ' ' + CROPS[c.crop].name, 'Delivered ' + fmt(c.got) + ' · ' + dueText(c), '+' + money(c.bonus)))); }
+    } else {
+      VILLAGERS.forEach(n => { const st = G.npc[n.id], h = Math.min(MAX_HEARTS, Math.floor(st.pts / HEART)); body.appendChild(row(npcIcon(n), n.name, n.role + (st.met ? '' : ' · not met yet'), `<span class="hearts">${'♥'.repeat(h)}${'♡'.repeat(MAX_HEARTS - h)}</span>`)); });
+    }
+  });
+}
+function npcIcon(n) { const c = document.createElement('canvas'); c.width = 16; c.height = 16; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(charSprite(n.look, 'd', 0), 0, 0, 16, 16, 0, 0, 16, 16); return c; }
+function itemMenu(k) {
+  const it = ITEMS[k], opts = [];
+  if (it.food) opts.push(['Eat (+' + it.food + ' energy)', () => { takeItem(k, 1); G.energy = Math.min(G.maxEnergy, G.energy + it.food); Audio2.sfx('eat'); UI.refresh(); }]);
+  if (it.place) opts.push(['Place (facing tile)', () => { UI.close(); placeSprinkler(k); }]);
+  if (k === 'painting' || k === 'fieldBook') {}
+  if (it.seedOf) opts.push(['Use as seeds', () => { G.seed = k; G.tool = TOOLBAR.indexOf('seeds'); UI.close(); }]);
+  if (!opts.length) { toast(it.name + (it.crop ? ' · sells for ' + money(CROPS[it.crop].sell) : '')); return; }
+  UI.choose(it.name + (it.desc ? '<br><small>' + it.desc + '</small>' : ''), opts);
+}
+function openSeedPicker() {
+  const seeds = Object.keys(G.inv).filter(k => ITEMS[k] && ITEMS[k].seedOf && G.inv[k] > 0);
+  if (!seeds.length) { toast('No seeds. Buy some at ' + SHOPS.store.name + ' in Tillwick.'); return; }
+  UI.choose('Plant which seeds?', seeds.map(k => [ITEMS[k].name + ' ×' + G.inv[k], () => { G.seed = k; G.tool = TOOLBAR.indexOf('seeds'); UI.hud(); }]));
+}
+function openMenu() {
+  UI.panel('Menu', body => {
+    body.appendChild(el('div', 'note', `${SEASONS[G.season]} ${G.day}, year ${G.year}. Earned so far: ${money(G.stats.earned || 0)}. The game saves each night when you sleep.`));
+    body.appendChild(row(null, 'Sound', Audio2.muted ? 'off' : 'on', null, Audio2.muted ? 'Turn on' : 'Turn off', () => { Audio2.toggle(); UI.refresh(); }));
+    body.appendChild(row(null, 'Controls', Input.touchMode ? 'Left thumb: move. Big button: use / talk / act. Drive: get in a tractor.' : 'WASD/arrows move · Space/E use · F drive/exit · R work on/off · 1-4 tools · B bag · Esc menu', null));
+    body.appendChild(row(null, 'Quit to title', 'Progress since your last sleep is kept in a quick save', null, 'Quit', () => { quickSave(); location.reload(); }));
+  });
+}
+
+/* ===== main.js ===== */
+// ---------- game state, loop, rendering, actions, days, saves ----------
+let G = { started: false, p: { veh: null }, flags: {} };
+const curMap = () => G.maps[G.mapId];
+const PLAYER_LOOK = { id: 'player', skin: '#f1d1b5', hair: '#5a4636', shirt: '#5f9187', pants: '#4a5a72', overalls: 1 };
+
+function newState(name) {
+  return {
+    v: 1, name: name || 'Farmer', started: true, day: 1, season: 0, year: 1, time: DAY_START,
+    money: 500, energy: 100, maxEnergy: 100, water: 20, waterMax: 20,
+    inv: { radishSeed: 15, lettuceSeed: 5, scone: 2 }, tool: 0, seed: 'radishSeed',
+    mapId: 'farm', p: { x: 6 * TS + 8, y: 8 * TS + 12, dir: 'd', frame: 0, anim: 0, veh: null, toolT: 0 },
+    vehs: [], imps: [], nextId: 1, silo: {}, fields: [true, false, false, false], rent: {},
+    npc: {}, pm: null, pmY: null, spike: null, contracts: [], offers: [], crate: {}, crateDone: false, pay: 0,
+    flags: {}, stats: {}, weather: 'sun', spr: [], forage: [], tut: 0, festDone: {}, log: [],
+  };
+}
+function setupWorld() {
+  G.maps = { farm: buildFarm(), town: buildTown(), gh: buildGreenhouse() };
+  G._w = {};
+}
+function newGame(name) {
+  G = Object.assign(newState(name), {});
+  setupWorld();
+  // starting machines, parked on the yard by the shed (design: Pip 40, Tiller T2, Drill D2, Cart 200)
+  const pip = newVehicle('pip40', 'farm', 18 * TS + 8, 10 * TS + 8, 0);
+  newVehicle('tillerT2', 'farm', 21 * TS + 8, 10 * TS + 8, 0);
+  const drill = newVehicle('drillD2', 'farm', 24 * TS + 8, 10 * TS + 8, 0); drill.seed = 'barley'; drill.fill = 140;
+  newVehicle('cart200', 'farm', 27 * TS + 8, 10 * TS + 8, 0);
+  initNPCs(); initPrices(); driftPrices(); weeklyContracts(); spawnForage();
+  startPlay();
+  setTimeout(() => {
+    const h = VILLAGERS.find(v => v.id === 'hester'); G.npc.hester.met = true;
+    UI.say(h.name, fill("So you're the one the co-op picked. Keys. Hoe. Don't lose either."), [['…', () => UI.say(h.name, "Garden's by the house. The old tractor's by the shed. Go on.", [['…', () => UI.say('', Input.touchMode ? 'Move with the left thumb. The big button does whatever you are facing: hoe, water, talk, drive.' : 'WASD or arrows to move. Space or E to act. F to drive or get out. 1-4 pick tools. B opens your bag.')]])]]);
+  }, 400);
+}
+function startPlay() {
+  G.started = true; $('title').classList.add('hide');
+  onMapEnter(G.mapId); UI.init(); UI.layout(); Audio2.unlock();
+}
+function onMapEnter(id) {
+  const m = G.maps[id], season = G.season;
+  if (m.baseSeason !== season) renderBase(m, season);
+  if (id === 'farm') { const gh = m.obj.find(o => o.b && o.b.key === 'gh'); const ruined = !G.flags.greenhouse; if (gh.b.ruined !== ruined) { gh.b.ruined = ruined; gh.spr = buildingSprite(gh.b); } }
+  UI.layout();
+}
+
+// ---------- save / load ----------
+function packSoil(m) { const out = []; m.soil.forEach((s, i) => { if (s) out.push([i, s]); }); return out; }
+function serialize() {
+  const o = {}; for (const k in G) if (!['maps', '_w', 'started'].includes(k) && !k.startsWith('_')) o[k] = G[k];
+  o.soil = { farm: packSoil(G.maps.farm), gh: packSoil(G.maps.gh) };
+  return o;
+}
+function saveGame() { if (!G.started) return; Store.set(SAVE_KEY, serialize()); }
+function quickSave() { saveGame(); }
+function loadGame() {
+  const o = Store.get(SAVE_KEY); if (!o) return false;
+  G = Object.assign(newState(o.name), o); setupWorld();
+  for (const id of ['farm', 'gh']) { const m = G.maps[id]; m.soil.fill(null); for (const [i, s] of (o.soil && o.soil[id]) || []) m.soil[i] = s; }
+  delete G.soil;
+  if (G.p.veh && !vehById(G.p.veh)) G.p.veh = null;
+  initNPCs(); initPrices(); startPlay(); return true;
+}
+
+// ---------- actions ----------
+function nearVehicle() {
+  const p = G.p; let best = null, bd = 22;
+  for (const v of G.vehs) if (v.map === G.mapId) { const d = Math.hypot(v.x - p.x, v.y - p.y); if (d < bd) { bd = d; best = v; } }
+  return best;
+}
+function workable() { const v = G.p.veh && vehById(G.p.veh); if (!v) return false; const im = v.imp && impById(v.imp); return vehDef(v).kind === 'combine' || (im && MACHINES[im.model].kind !== 'trailer'); }
+function toggleWork() { const v = vehById(G.p.veh); if (!v) return; v.work = !v.work; Audio2.sfx('clunk'); toast(v.work ? 'Implement lowered: working' : 'Implement raised: just driving'); UI.hud(); }
+function objInFront() {
+  const m = curMap(), f = facingTile(), p = G.p;
+  for (const o of m.obj) {
+    if (!o.act) continue;
+    if (o.b) { if (f.x === o.b.doorX && f.y === o.b.doorY - 1) return o; if (Math.floor(p.x / TS) === o.b.doorX && Math.floor((p.y - 2) / TS) === o.b.doorY - 1) return o; continue; }
+    if (f.x >= o.tx && f.x < o.tx + o.tw && f.y >= o.ty && f.y < o.ty + o.th) return o;
+  }
+  return null;
+}
+function currentAction() {
+  if (!G.started || UI.open) return null;
+  if (G.p.veh) { const a = vehicleActions(vehById(G.p.veh)); return a[0] || null; }
+  const a = npcInFront(); if (a) return ['Talk', () => talkTo(a)];
+  const o = objInFront(); if (o) { const r = objAction(o); if (r) return r; }
+  const fq = forageInFront(); if (fq) return ['Pick', () => pickForage(fq)];
+  const m = curMap(), f = facingTile(), s = soilAt(m, f.x, f.y);
+  if (s && cropRipe(s) && m.fieldId[m.i(f.x, f.y)] < 0) return ['Pick', () => { harvestHand(m, f.x, f.y); UI.hud(); }];
+  return null;
+}
+function doAction() {
+  if (UI.open === 'dlg') { const b = $('dlgBtns').querySelector('button'); if (b && $('dlgBtns').children.length === 1) b.click(); return; }
+  if (UI.open) return;
+  const a = currentAction(); if (a) { a[1](); return; }
+  if (G.p.veh) return;
+  useTool();
+}
+function objAction(o) {
+  const k = o.act, f = festActive();
+  if (k === 'house') return ['Sleep', askSleep];
+  if (k === 'crate') return ['Crate', openCrate];
+  if (k === 'well') return ['Refill', () => { G.water = G.waterMax; Audio2.sfx('splash'); toast('Watering can full (' + G.waterMax + ')'); UI.hud(); }];
+  if (k === 'mail') return ['Read', readMail];
+  if (k === 'silo') return ['Bin', () => openBin()];
+  if (k === 'fuel') return ['Fuel', () => UI.say('Farm fuel tank', 'Diesel at ' + money(FUEL_FARM) + ' a litre. Park a tractor next to it and press Refuel.')];
+  if (k === 'pump') return ['Pump', () => UI.say('Co-op pump', 'Diesel at ' + money(FUEL_PUMP) + ' a litre, any hour. Drive up and press Refuel.')];
+  if (k === 'pallet') return ['Seeds', () => UI.say('Seed pallet', 'Bring a drill or sprayer here on a tractor to fill it. Seed and fertilizer are billed to you by the co-op.')];
+  if (k === 'shed') return ['Shed', openShed];
+  if (k === 'gh') return [G.flags.greenhouse ? 'Enter' : 'Look', () => { if (!G.flags.greenhouse) { UI.say('Greenhouse', 'Broken panes and brambles. Hester at the Town Hall can arrange a restoration' + (G.season < 1 && G.year === 1 ? ' from summer.' : '.')); return; } changeMap('gh', 5 * TS + 8, 6 * TS + 10); G.p.dir = 'u'; }];
+  if (k && k.startsWith('field')) { const i = +k.slice(5), fi = FIELD_INFO[i]; return ['Sign', () => UI.say(fi.name, (fieldMine(i) ? (G.fields[i] ? 'Your field. ' : 'Rented this season. ') : 'For sale: ' + money(fieldPrice(i)) + ', or rent for ' + money(fi.rent) + ' a season. Ask Odile at the co-op. ') + fi.w * fi.h + ' tiles. ' + fieldSummary(i) + '.')]; }
+  if (['store', 'cafe', 'dealer', 'coop', 'hall'].includes(k)) return [SHOPS[k].name.split(' ')[0].replace("'s", ''), () => openShop(k)];
+  if (k === 'board') return ['Board', () => openBoard()];
+  if (k === 'bell') return ['Bell', () => f ? festivalActivity(f) : UI.say('The old bell', 'Tillwick\'s old bell. ' + FESTIVALS.find(x => x.season === G.season).name + ' is on ' + SEASONS[G.season] + ' ' + FEST_DAY + '.')];
+  if (k === 'coopSilo') return ['Silo', () => UI.say('Co-op silos', 'Tip grain on the weigh pad next to the silos to sell it.')];
+  if (k && k.startsWith('home')) return ['Knock', () => UI.say('', 'Nobody answers. ' + (G.time > 19 * 60 ? 'It is late.' : 'They must be out.'))];
+  return null;
+}
+function readMail() {
+  const tips = ['Market crate: anything you put in by 6pm, Tamsin collects and pays overnight.', 'Field work: hitch the Tiller to the Pip 40 and drive over Home Strip. Then swap to the Drill (it is full of barley).', 'Barley takes 8 days. When it turns gold, rent a Reaper at the co-op for 250c.', 'Grain sells on the co-op weigh pad. Prices drift daily; winter pays best if you can store it in the grain bin.', 'Garden crops need water every day. If you forget, they just wait.'];
+  UI.say('Letter from the co-op', tips[(absDay() - 1) % tips.length]);
+}
+function askSleep() {
+  if (G.time < 18 * 60) UI.say('', 'Sleep this early? The day will end.', [['Sleep', () => endDay(false)], ['Not yet', null, true]]);
+  else UI.say('', 'Go to bed?', [['Sleep', () => endDay(false)], ['Not yet', null, true]]);
+}
+function openCrate() {
+  UI.panel('Market crate', body => {
+    body.appendChild(el('div', 'note', G.time < 18 * 60 ? 'Tamsin collects at 6pm and pays you overnight.' : 'Already collected today. Anything in here goes tomorrow at 6pm.'));
+    const keys = Object.keys(G.inv).filter(k => ITEMS[k].crop || ITEMS[k].forage);
+    keys.forEach(k => { const pr = ITEMS[k].crop ? CROPS[k].sell : ITEMS[k].sell; body.appendChild(row(k, ITEMS[k].name + ' ×' + G.inv[k], money(pr) + ' each', null, 'Put all in', () => { G.crate[k] = (G.crate[k] || 0) + G.inv[k]; takeItem(k, G.inv[k]); Audio2.sfx('pick'); UI.refresh(); })); });
+    const ck = Object.keys(G.crate);
+    if (ck.length) { body.appendChild(el('div', 'note', '<b>In the crate</b> (worth ' + money(crateValue()) + ')')); ck.forEach(k => body.appendChild(row(k, ITEMS[k].name + ' ×' + G.crate[k], '', null, 'Take back', () => { addItem(k, G.crate[k]); delete G.crate[k]; UI.refresh(); }))); }
+    if (!keys.length && !ck.length) body.appendChild(el('div', 'note', 'Harvest something from the garden first.'));
+  });
+}
+function crateValue() { let n = 0; for (const k in G.crate) n += G.crate[k] * (ITEMS[k].crop ? CROPS[k].sell : ITEMS[k].sell); return n; }
+function openBin() {
+  UI.panel('Grain bin', body => {
+    body.appendChild(el('div', 'note', 'Holds ' + fmt(SILO_CAP) + ' ' + UNIT + '. Unload a harvester here, or bring a trailer and press Load to haul grain to the co-op. Storing grain for winter usually pays.'));
+    const ks = Object.keys(G.silo); if (!ks.length) body.appendChild(el('div', 'note', 'Empty.'));
+    ks.forEach(k => body.appendChild(row(k, CROPS[k].name, fmt(G.silo[k]) + ' ' + UNIT + ' · co-op pays ' + money(priceOf(k)) + '/' + UNIT + ' today', money(G.silo[k] * priceOf(k)))));
+  });
+}
+function openShed() {
+  UI.panel('Machine shed', body => {
+    body.appendChild(el('div', 'note', 'Your machines. If one ever gets stuck, call it back here.'));
+    for (const v of [...G.vehs, ...G.imps]) { const d = MACHINES[v.model];
+      let sub = (v.fuel != null ? 'Fuel ' + Math.round(v.fuel) + '/' + d.fuel + ' L · ' : '') + (d.hopper ? (v.fill ? Math.floor(v.fill) + ' tiles of ' + CROPS[v.seed].name + ' · ' : 'empty · ') : '') + (d.tank ? Math.floor(v.fill || 0) + '/' + d.tank + ' fertilizer · ' : '') + (d.cap ? fmt(v.load) + '/' + d.cap + ' ' + UNIT + (v.crop ? ' ' + CROPS[v.crop].name : '') + ' · ' : '') + (v.map === 'farm' ? 'on the farm' : 'in town') + (v.rented ? ' · rented' : '');
+      body.appendChild(row(machIcon(v.model), d.name, sub, null, G.p.veh === v.id || v.hitched ? null : 'Recall', () => { recall(v); UI.refresh(); })); }
+  });
+}
+function recall(v) {
+  if (v.imp) { const im = impById(v.imp); im.hitched = null; v.imp = null; recall(im); }
+  if (v.hitched) { const t = vehById(v.hitched); if (t) t.imp = null; v.hitched = null; }
+  const used = [...G.vehs, ...G.imps].filter(o => o !== v && o.map === 'farm');
+  const sp = YARD_SPOTS.find(s => !used.some(o => Math.hypot(o.x - (s[0] * TS + 8), o.y - (s[1] * TS + 8)) < 28)) || YARD_SPOTS[0];
+  v.map = 'farm'; v.x = sp[0] * TS + 8; v.y = sp[1] * TS + 8; v.a = sp[2]; v.sp = 0; toast(MACHINES[v.model].name + ' is back by the shed');
+}
+function openBoard() {
+  UI.panel('Co-op board', body => {
+    body.appendChild(el('div', 'note', (G.spike && absDay() <= G.spike.until ? '<b>' + CROPS[G.spike.crop].name + ' in demand: +25% till ' + DAYNAMES[(G.spike.until - 1) % 7] + '.</b> ' : '') + 'Prices per ' + UNIT + ' today:'));
+    for (const k in CROPS) if (CROPS[k].field) body.appendChild(row(k, CROPS[k].name, '', cpb(priceOf(k)) + trend(k)));
+    body.appendChild(el('div', 'note', 'Contracts and land are at the co-op counter (8am–6pm, not Sundays).'));
+  });
+}
+
+// ---------- festivals ----------
+const FEST_LINES = {
+  bell: ['A good turnout. I counted.', 'Isn\'t this the best? I knew it would be.', 'Mm. Nice bell.', 'I brought seed buns. Have one.', 'Ring it properly this year, {name}.', 'The square looks like a painting today.'],
+  pull: ['I\'ll be keeping score. Officially.', 'Go on, {name}! Pull!', 'Easy on the clutch. Steady.', 'I made sled-shaped biscuits. Sorry.', 'In my day we pulled with horses. And won.', 'All that dust in the light. Lovely.'],
+  supper: ['One plate each. I wrote it down.', 'Pass the gravy! Who made the gravy?', 'Good table. Good people.', 'I baked the long loaf. It\'s very long.', 'Forty-one suppers. This is a good one.', 'Lanterns and faces. My favourite colours.'],
+  frost: ['Switch is ready. Ledger says so.', 'Cocoa for everyone! Wynn made it.', 'Wiring\'s mine. It\'ll hold.', 'I made cocoa. Too much cocoa.', 'Light it, Odile. Before my feet freeze.', 'The silos look like candles.'],
+};
+function festivalActivity(f) {
+  const key = f.id + G.year;
+  if (G.festDone[key]) { UI.say(f.name, 'You have done your part today. Chat with everyone, or head home when you like.'); return; }
+  if (f.id === 'bell') UI.say('Sowing Bell', 'Hester rings the bell. Everyone plants a seed in the big planter. Plant yours?', [['Plant the bell seed', () => { G.festDone[key] = 1; ['radishSeed', 'lettuceSeed', 'peasSeed', 'strawberrySeed'].forEach(k => addItem(k, 1)); addItem('bellSeed', 1); Audio2.sfx('heart'); UI.say('Hester Quill', 'There. Now it\'s your square too. Take these, one of each spring seed.'); }], ['Later', null, true]]);
+  else if (f.id === 'pull') tractorPull(key);
+  else if (f.id === 'supper') {
+    const keys = Object.keys(G.inv).filter(k => ITEMS[k].crop || ITEMS[k].forage || ITEMS[k].food);
+    if (!keys.length) { UI.say('Long Table Supper', 'Bring something from your farm or the café to put on the table.'); return; }
+    UI.panel('Put one thing on the table', body => { const grid = el('div', 'grid'); keys.forEach(k => { const c = el('div', 'cell'); c.appendChild(iconCanvas(k)); c.appendChild(el('div', null, ITEMS[k].name)); c.onclick = () => { UI.close(); takeItem(k, 1); G.festDone[key] = 1; let love = 0; for (const n of VILLAGERS) { const pts = n.loves.includes(k) ? GIFT_PTS.love : n.likes.includes(k) ? GIFT_PTS.like : n.dislikes.includes(k) ? 0 : GIFT_PTS.neutral; if (pts >= GIFT_PTS.love) love++; addPts(n.id, pts); } Audio2.sfx('heart'); UI.say('', '<i>The ' + ITEMS[k].name.toLowerCase() + ' goes round the table. ' + (love ? love + ' of your neighbours clearly love it.' : 'Everyone takes a little.') + ' Lanterns come on, and there are six short toasts: to the co-op, the bakery, the machines, the painters, Hester\'s forty-one years, and to Bellbrook\'s new farmer.</i>'); }; grid.appendChild(c); }); body.appendChild(grid); });
+  } else if (f.id === 'frost') UI.say('Frost Lights', 'The square is deep in snow. Grab a shovel and help clear it?', [['Help clear the square', () => { G.festDone[key] = 1; G.flags.frostLights = 1; addItem('lantern', 1); earn(300); Audio2.sfx('heart'); UI.say('Odile Brackwater', 'Three, two, one... <i>The co-op silos blaze with little lights.</i> Hester presses 300c and a Frost Lantern into your hands.'); }], ['Later', null, true]]);
+}
+function tractorPull(key) {
+  const best = Math.max(...G.vehs.filter(v => vehDef(v).kind === 'tractor').map(v => vehDef(v).cls), 1), bonus = [1, 1, 1.1, 1.2][best];
+  let pulls = [], t = 0, raf = 0, holding = false;
+  UI.panel('Tractor Pull', body => {
+    body.appendChild(el('div', 'note', 'Press and hold the button: the power needle swings. Let go in the green zone. Three pulls. Your best tractor gives ×' + bonus + '.'));
+    const c = document.createElement('canvas'); c.width = 300; c.height = 70; c.style.cssText = 'width:100%;max-width:420px;display:block;margin:0 auto;image-rendering:auto'; body.appendChild(c);
+    const info = el('div', 'note', 'Pull 1 of 3'); body.appendChild(info);
+    const btn = el('button', 'pb', 'Hold to pull'); btn.style.cssText = 'display:block;margin:6px auto;min-width:200px;padding:14px'; body.appendChild(btn);
+    const g = c.getContext('2d');
+    const draw = () => { g.clearRect(0, 0, 300, 70); g.fillStyle = '#e6d6ae'; g.fillRect(10, 20, 280, 26); g.fillStyle = '#5f9187'; g.fillRect(10 + 280 * .72, 20, 280 * .16, 26); const v = (Math.sin(t * 3.2) + 1) / 2; g.fillStyle = '#2e2a2b'; g.fillRect(10 + 280 * v - 2, 12, 4, 42); };
+    const loop = () => { if (holding) t += 1 / 60; draw(); raf = requestAnimationFrame(loop); };
+    const release = () => { if (!holding) return; holding = false; const v = (Math.sin(t * 3.2) + 1) / 2; const dist = Math.round((v >= .72 && v <= .88 ? 32 + (1 - Math.abs(v - .8) / .08) * 6 : 8 + v * 24) * bonus); pulls.push(dist); Audio2.sfx('engine'); info.textContent = 'Pulls: ' + pulls.map(d => d + ' m').join(', ');
+      if (pulls.length >= 3) { cancelAnimationFrame(raf); btn.disabled = true; const sum = pulls.reduce((a, b) => a + b, 0); const prize = sum >= 90 ? [800, '1st place! A blue ribbon'] : sum >= 70 ? [400, '2nd place'] : [150, '3rd place']; G.festDone[key] = 1; earn(prize[0]); Audio2.sfx('coins'); setTimeout(() => { UI.close(); UI.say('Odile Brackwater', 'Total ' + sum + ' m. ' + prize[1] + ': ' + money(prize[0]) + '. Officially recorded.'); }, 600); } };
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); if (pulls.length < 3) { holding = true; t = Math.random() * 2; } });
+    btn.addEventListener('pointerup', release); btn.addEventListener('pointerleave', release);
+    loop();
+  });
+}
+
+// ---------- tutorial ----------
+function tutDone(k, cond) {
+  if (!cond || !G.started || G.tut >= TUTORIAL.length) return;
+  if (TUTORIAL[G.tut].k !== k) { if (k === 'odile' && TUTORIAL.findIndex(t => t.k === 'odile') > G.tut) { /* met Odile early: fine */ } return; }
+  G.tut++; Audio2.sfx('pick');
+  while (G.tut < TUTORIAL.length && TUTORIAL[G.tut].k === 'odile' && G.npc.odile.met) G.tut++;
+  if (G.tut < TUTORIAL.length) toast('Next: ' + TUTORIAL[G.tut].text); else toast('You have the hang of it. Enjoy Tillwick!');
+  updateGoal();
+}
+function updateGoal() { const g = $('goal'); if (!g) return; const t = G.tut < TUTORIAL.length ? TUTORIAL[G.tut] : null; g.classList.toggle('hide', !t || G.p.veh && t.k !== 'hitch' && t.k !== 'field'); if (t) g.textContent = '› ' + t.text; }
+
+// ---------- time & days ----------
+function tickTime(dt) {
+  const before = G.time; G.time += dt / SEC_PER_MIN;
+  if (before < 18 * 60 && G.time >= 18 * 60) collectCrate();
+  if (before < 20 * 60 && G.time >= 20 * 60 && !G.p.veh) toast('Getting late. Head home to bed when you are ready.');
+  if (before < 24 * 60 && G.time >= 24 * 60) toast("It's midnight. You'll pass out at 2am.");
+  if (G.time >= DAY_END) endDay(true);
+  if (Math.floor(before / 10) !== Math.floor(G.time / 10)) UI.hud();
+}
+function collectCrate() {
+  if (G.flags.mondayScone && (G.day - 1) % 7 === 0) {}
+  const v = crateValue(); if (v > 0) { G.pay += v; G.crate = {}; toast('Tamsin collected the market crate (' + money(v) + ', paid overnight)'); }
+}
+function endDay(passOut) {
+  if (G._ending) return; G._ending = true;
+  UI.close(); Input.keys = {}; Input.stick.on = false;
+  if (G.time < 18 * 60) collectCrate(); else { const v = crateValue(); if (v > 0) { G.pay += v; G.crate = {}; } }
+  const fade = $('fade'); fade.classList.add('on');
+  const lateSleep = G.time >= 24 * 60;
+  setTimeout(() => {
+    const pay = G.pay; G.pay = 0; earn(pay);
+    // rented reaper goes back
+    for (const im of G.imps.filter(v => v.rented && v.rented <= absDay())) { if (im.load) { G.silo[im.crop] = Math.round(((G.silo[im.crop] || 0) + im.load) * 10) / 10; } const t = im.hitched && vehById(im.hitched); if (t) t.imp = null; G.imps = G.imps.filter(v => v !== im); toast('The co-op collected the rented Reaper'); }
+    // advance the calendar
+    const oldSeason = G.season; G.day++;
+    if (G.day > SEASON_DAYS) { G.day = 1; G.season = (G.season + 1) % 4; if (G.season === 0) G.year++; }
+    const seasonChanged = G.season !== oldSeason;
+    if (seasonChanged) for (const i in G.rent) if (G.rent[i] < seasonKey()) { delete G.rent[i]; }
+    growDay(G.maps.farm, G.season, seasonChanged); growDay(G.maps.gh, G.season, false);
+    if (G.flags.greenhousePending) { G.flags.greenhouse = 1; delete G.flags.greenhousePending; toast('The greenhouse is restored!'); }
+    // weather for the new day (day 1 of a season is always sunny)
+    const w = RAIN[G.season], r = Math.random();
+    G.weather = G.day === 1 ? 'sun' : w.snow && r < w.snow ? 'snow' : w.storm && r < w.storm ? 'storm' : w.rain && r < (w.storm || 0) + w.rain ? 'rain' : 'sun';
+    if (G.weather === 'rain' || G.weather === 'storm') rainWater(G.maps.farm);
+    runSprinklers();
+    driftPrices(); if ((G.day - 1) % 7 === 0) { weeklyContracts(); if (G.flags.mondaySeeds) { const s = Object.keys(ITEMS).filter(k => ITEMS[k].seedOf && CROPS[ITEMS[k].seedOf].seasons.includes(G.season)).sort((a, b) => CROPS[ITEMS[b].seedOf].sell - CROPS[ITEMS[a].seedOf].sell)[0]; if (s) { addItem(s, 5); toast('Tamsin left you 5 ' + ITEMS[s].name); } } if (G.flags.mondayScone) { G.crate.scone = (G.crate.scone || 0); addItem('scone', 1); toast('Wynn left a scone for you'); } }
+    expireContracts(); spawnForage();
+    G.time = DAY_START; G.energy = passOut ? 50 : lateSleep ? Math.min(G.maxEnergy, 70) : G.maxEnergy; G.water = G.waterMax;
+    if (G.p.veh) { const v = vehById(G.p.veh); v.sp = 0; G.p.veh = null; }
+    G.mapId = 'farm'; G.p.x = 6 * TS + 8; G.p.y = 8 * TS + 12; G.p.dir = 'd';
+    tutDone('sleep', true);
+    initNPCs(); onMapEnter('farm'); saveGame();
+    fade.classList.remove('on'); G._ending = false;
+    const f = festivalToday();
+    const lines = [(passOut ? 'You passed out and woke up at home. No harm done.<br>' : '') + (pay ? 'Market crate: <b>+' + money(pay) + '</b><br>' : '') + SEASONS[G.season] + ' ' + G.day + ', ' + DAYNAMES[(G.day - 1) % 7] + '. ' + { sun: 'Clear skies.', rain: 'Rain today: the garden is watered.', storm: 'Storm today: the garden is watered.', snow: 'Snow on the ground.' }[G.weather] + (seasonChanged ? '<br><b>' + SEASONS[G.season] + ' has arrived.</b>' : '') + (f ? '<br>Today: <b>' + f.name + '</b> in the square, ' + hrs(f.start) + '–' + hrs(f.end) + '.' : '') + (G.spike && G.spike.until === absDay() + 2 ? '<br>Co-op: ' + CROPS[G.spike.crop].name + ' in demand, +25% till Wed.' : '')];
+    UI.say('Good morning', lines[0]); Audio2.sfx('day'); UI.hud(); updateGoal();
+  }, 600);
+}
+
+// ---------- rendering ----------
+const cam = { x: 0, y: 0 };
+const tileCache = new Map();
+function soilTile(s, isField) {
+  const stage = cropStage(s);
+  const key = (s.g ? 'g' : s.stub ? 's' : s.t ? (s.w ? 'w' : 't') : 'n') + (isField ? 'F' : '') + '|' + (s.c || '') + '|' + stage + '|' + (s.f ? 1 : 0) + (G.season === 3 ? 'W' : '');
+  let c = tileCache.get(key); if (c) return c;
+  let g; [c, g] = mkCanvas(TS, TS);
+  if (s.g) { drawGround(g, 'grass', 0, 0, 3, 7, G.season === 3); px(g, 3, 5, 1, 2, PAL.g4); px(g, 11, 10, 1, 2, PAL.g4); }
+  else if (s.stub) { px(g, 0, 0, TS, TS, '#b8995c'); for (let y = 1; y < TS; y += 4) for (let x = (y >> 2 & 1) * 2; x < TS; x += 4) px(g, x, y, 1, 2, '#d9bf80'); }
+  else if (s.t) { px(g, 0, 0, TS, TS, s.w ? '#4f3628' : '#6b4a35'); for (let y = 2; y < TS; y += 4) px(g, 0, y, TS, 1, s.w ? '#3e2a1f' : '#5a3d2b'); }
+  if (s.c) { if (s.f && !s.dead && cropStage(s) < 3) { g.fillStyle = 'rgba(40,70,30,.18)'; g.fillRect(0, 0, TS, TS); } drawCrop(g, 0, 0, CROPS[s.c], stage, false); }
+  tileCache.set(key, c); return c;
+}
+function render() {
+  const W = cv.width, H = cv.height; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#1d2620'; ctx.fillRect(0, 0, W, H);
+  if (!G.started) return;
+  const m = curMap(), Z = ZOOM * DPR, vw = W / Z, vh = H / Z;
+  const tx = G.p.x, ty = G.p.y - 8;
+  cam.x = clamp(tx - vw / 2, 0, Math.max(0, m.w * TS - vw)); cam.y = clamp(ty - vh / 2, 0, Math.max(0, m.h * TS - vh));
+  if (m.w * TS < vw) cam.x = (m.w * TS - vw) / 2; if (m.h * TS < vh) cam.y = (m.h * TS - vh) / 2;
+  cam.x = Math.round(cam.x * Z) / Z; cam.y = Math.round(cam.y * Z) / Z;
+  ctx.imageSmoothingEnabled = false;
+  ctx.setTransform(Z, 0, 0, Z, -cam.x * Z, -cam.y * Z);
+  ctx.drawImage(m.base, 0, 0);
+  const x0 = Math.max(0, Math.floor(cam.x / TS) - 1), y0 = Math.max(0, Math.floor(cam.y / TS) - 1), x1 = Math.min(m.w - 1, Math.ceil((cam.x + vw) / TS) + 1), y1 = Math.min(m.h - 1, Math.ceil((cam.y + vh) / TS) + 3);
+  // soil & crops
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const s = m.soil[m.i(x, y)]; if (s) ctx.drawImage(soilTile(s, m.fieldId[m.i(x, y)] >= 0), x * TS, y * TS); }
+  // field borders for fields you don't have
+  if (m.id === 'farm') for (const f of m.fields) if (!fieldMine(f.id)) { ctx.strokeStyle = 'rgba(110,78,53,.8)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.strokeRect(f.x * TS + .5, f.y * TS + .5, f.w * TS - 1, f.h * TS - 1); ctx.setLineDash([]); }
+  // sprinklers, forage
+  for (const q of G.spr) if (q.map === m.id) ctx.drawImage(itemIcon(q.k), q.x * TS, q.y * TS);
+  for (const q of G.forage) if (q.map === m.id && q.x >= x0 && q.x <= x1 && q.y >= y0 && q.y <= y1) ctx.drawImage(itemIcon(q.id), q.x * TS, q.y * TS + Math.sin(performance.now() / 400 + q.x) * 1);
+  // facing-tile hint
+  if (!G.p.veh && !UI.open) { const f = facingTile(); const s = soilAt(m, f.x, f.y); if (canTill(m, f.x, f.y) || s) { ctx.strokeStyle = 'rgba(251,246,234,.7)'; ctx.lineWidth = 1; ctx.strokeRect(f.x * TS + .5, f.y * TS + .5, TS - 1, TS - 1); } }
+  // y-sorted drawables
+  const list = [];
+  const season = G.season;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const t = m.t[m.i(x, y)]; if (t === 'tree' || t === 'pine' || t === 'bush' || t === 'fence' || t === 'rock') { const spr = natureSprite(m, x, y, season); if (spr) list.push([(y + 1) * TS - (t === 'fence' ? 2 : 0), spr, x * TS + (TS - spr.width) / 2, (y + 1) * TS - spr.height, t === 'tree' || t === 'pine']); } }
+  for (const o of m.obj) { if (o.festival && !festActive()) continue; if (o.x + o.spr.width < cam.x - 40 || o.x > cam.x + vw + 40) continue; list.push([o.y, o.spr, o.x, o.y + o.oy, false]); }
+  for (const a of NPCS) if (!a.hidden && a.map === m.id) list.push([a.y, charSprite(a.def.look, a.dir, a.frame), Math.round(a.x - 8), Math.round(a.y - 24), true]);
+  if (!G.p.veh) list.push([G.p.y, charSprite(PLAYER_LOOK, G.p.dir, G.p.frame), Math.round(G.p.x - 8), Math.round(G.p.y - 24), true]);
+  for (const v of G.vehs) if (v.map === m.id) list.push([v.y + 4, null, 0, 0, false, v]);
+  for (const im of G.imps) if (im.map === m.id) list.push([im.y + 2, null, 0, 0, false, im]);
+  list.sort((a, b) => a[0] - b[0]);
+  for (const it of list) {
+    if (it[5]) { drawMachine(it[5]); continue; }
+    if (it[4]) { ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(it[2] + it[1].width / 2, it[0] - 1, it[1].width > 20 ? 9 : 5, 2.5, 0, 0, 7); ctx.fill(); }
+    ctx.drawImage(it[1], it[2], it[3]);
+  }
+  // tool swing
+  if (G.p.toolT > 0 && !G.p.veh) { const f = facingTile(); ctx.globalAlpha = Math.min(1, G.p.toolT * 4); ctx.drawImage(itemIcon('tool_' + G.p.toolAnim), f.x * TS, f.y * TS - 6); ctx.globalAlpha = 1; }
+  // particles
+  for (const f of FX) { if (f.map !== m.id) continue; if (f.icon) { ctx.globalAlpha = Math.min(1, f.t * 2); ctx.drawImage(itemIcon(f.icon), Math.round(f.x - 8), Math.round(f.y - 16)); ctx.globalAlpha = 1; } else if (f.heart) { ctx.fillStyle = '#9c4a3a'; ctx.font = '10px sans-serif'; ctx.fillText('♥', f.x - 4, f.y); } else { ctx.fillStyle = f.col; ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s); } }
+  // weather + night
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  drawWeather(W, H, m);
+  drawNight(W, H, Z, m);
+}
+function drawMachine(v) {
+  const d = MACHINES[v.model], isV = isVeh(d.kind);
+  ctx.save(); ctx.translate(Math.round(v.x), Math.round(v.y)); ctx.rotate(v.a); ctx.imageSmoothingEnabled = true;
+  if (isV) { const s = vehSprite(v); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(-15, -9, 32, 20); ctx.drawImage(s, -32, -24, 64, 48); }
+  else { const [s, h] = impSprite(v); const L = hitchLen(d); ctx.drawImage(s, -(40 - L), -h / 2, 40, h); }
+  ctx.restore(); ctx.imageSmoothingEnabled = false;
+}
+const rainDrops = [];
+function drawWeather(W, H, m) {
+  if (m.id === 'gh') return;
+  const w = G.weather; if (w === 'sun') return;
+  const snow = w === 'snow', n = snow ? 70 : w === 'storm' ? 140 : 90;
+  while (rainDrops.length < n) rainDrops.push({ x: Math.random(), y: Math.random(), s: rnd(.6, 1.2) });
+  const t = performance.now() / 1000;
+  ctx.fillStyle = snow ? 'rgba(251,246,234,.85)' : 'rgba(200,220,235,.55)';
+  for (let i = 0; i < n; i++) { const d = rainDrops[i]; const y = ((d.y + t * (snow ? .08 : .9) * d.s) % 1) * H, x = ((d.x + (snow ? Math.sin(t + i) * .01 : t * .1)) % 1) * W; if (snow) ctx.fillRect(x, y, 2 * DPR, 2 * DPR); else ctx.fillRect(x, y, 1 * DPR, 7 * DPR); }
+  if (!snow) { ctx.fillStyle = w === 'storm' ? 'rgba(29,33,64,.22)' : 'rgba(29,33,64,.1)'; ctx.fillRect(0, 0, W, H); }
+}
+let nightC = null, nightG = null;
+function nightAlpha() { const t = G.time; if (t >= 18 * 60 && t < 21 * 60) return (t - 18 * 60) / 180 * .55; if (t >= 21 * 60) return .55 + Math.min(.1, (t - 21 * 60) / 600); if (t < 6.5 * 60) return (6.5 * 60 - t) / 30 * .2; return 0; }
+function drawNight(W, H, Z, m) {
+  const a = nightAlpha(); if (a <= 0 || m.id === 'gh') return;
+  if (!nightC || nightC.width !== W || nightC.height !== H) { [nightC, nightG] = mkCanvas(W, H); }
+  const g = nightG; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  g.fillStyle = `rgba(29,33,64,${a})`; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'destination-out';
+  const hole = (wx, wy, r) => { const x = (wx - cam.x) * Z, y = (wy - cam.y) * Z, R = r * Z; if (x < -R || y < -R || x > W + R || y > H + R) return; const gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2); };
+  for (const o of m.obj) { if (o.light) hole(o.x + 16, o.y - 26, 40); if (o.b && o.b.kind !== 'shed' && o.b.kind !== 'glass') hole(o.x + o.spr.width / 2, o.y - 14, 34); if (o.b && o.b.kind === 'glass' && G.flags.greenhouse) hole(o.x + o.spr.width / 2, o.y - 20, 44); if (o.kind === 'silo' && m.id === 'town' && G.flags.frostLights) hole(o.x + 24, o.y - 40, 50); }
+  for (const v of G.vehs) if (v.map === m.id && G.p.veh === v.id) hole(v.x + Math.cos(v.a) * 30, v.y + Math.sin(v.a) * 30, 40);
+  hole(G.p.x, G.p.y - 8, 26);
+  ctx.drawImage(nightC, 0, 0);
+  // warm glow on lights
+  ctx.globalCompositeOperation = 'lighter';
+  for (const o of m.obj) if (o.light) { const x = (o.x + 16 - cam.x) * Z, y = (o.y - 26 - cam.y) * Z; const gr = ctx.createRadialGradient(x, y, 0, x, y, 18 * Z); gr.addColorStop(0, `rgba(255,217,138,${a * .5})`); gr.addColorStop(1, 'rgba(255,217,138,0)'); ctx.fillStyle = gr; ctx.fillRect(x - 18 * Z, y - 18 * Z, 36 * Z, 36 * Z); }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+// ---------- main loop ----------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (G.started) {
+    handleKeys();
+    if (!UI.open && !G._ending) {
+      tickTime(dt); updatePlayer(dt); updateVehicles(dt); updateNPCs(dt);
+    } else if (G.p.veh) { const v = vehById(G.p.veh); if (v) v.sp *= .8; Audio2.engine(false, 0); }
+    updateFX(dt);
+    if (UI._hudT > 0 && (UI._hudT -= dt) <= 0) UI.hud();
+    UI.updateButtons(); Audio2.tickMusic();
+    if (G.p.veh) { const v = vehById(G.p.veh); if (v && (now / 250 | 0) !== (G._vh | 0)) { G._vh = now / 250 | 0; UI.hud(); } }
+  }
+  render();
+  requestAnimationFrame(frame);
+}
+function handleKeys() {
+  if (Input.take('Escape')) { if (UI.open) UI.close(); else openMenu(); }
+  if (UI.open === 'dlg' && (Input.take('Space') || Input.take('KeyE') || Input.take('Enter'))) { doAction(); return; }
+  if (UI.open) return;
+  if (Input.take('Space') || Input.take('KeyE') || Input.take('Enter')) { Audio2.unlock(); doAction(); }
+  if (Input.take('KeyF')) { if (G.p.veh) exitVehicle(); else { const v = nearVehicle(); if (v) enterVehicle(v); } }
+  if (Input.take('KeyR')) toggleWork();
+  if (Input.take('KeyB') || Input.take('KeyI')) openBag();
+  if (Input.take('KeyQ')) openSeedPicker();
+  for (let i = 0; i < TOOLBAR.length; i++) if (Input.take('Digit' + (i + 1))) { G.tool = i; UI.hud(); }
+  for (const k in Input.pressed) Input.pressed[k] = false;
+}
+// Android back button + pause (MainActivity calls these)
+window.sbBack = () => { if (!G.started) return 'quit'; if (UI.open) { UI.close(); return 'ok'; } openMenu(); return 'ok'; };
+window.sbPause = () => { if (G.started && !G._ending) saveGame(); };
+window.addEventListener('pagehide', () => window.sbPause());
+document.addEventListener('visibilitychange', () => { if (document.hidden) window.sbPause(); });
+
+// ---------- title ----------
+function showTitle() {
+  const t = $('title'), has = !!Store.get(SAVE_KEY);
+  t.innerHTML = '';
+  const c = document.createElement('canvas'); c.width = 160; c.height = 72; c.style.width = 'min(70vw,360px)';
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.fillStyle = '#a9cbd6'; g.fillRect(0, 0, 160, 72);
+  g.fillStyle = '#6e9a45'; g.fillRect(0, 40, 160, 32);
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#e6c870' : '#d9b45a'; g.fillRect(0, 44 + i * 3.5, 160, 3); }
+  const s1 = siloSprite(false); g.drawImage(s1, 116, -2, 30, 48);
+  const tr = vehicleSprite({ kind: 'tractor', col: '#4f8c86', col2: '#3f7570', size: 1 }); g.drawImage(tr, 30, 26, 64, 48);
+  const h = el('h1', null, TITLE); const sub = el('div', 'sub', 'Bellbrook Farm · a small town · big fields');
+  t.appendChild(c); t.appendChild(h); t.appendChild(sub);
+  if (has) { const b = el('button', 'pb', 'Continue'); b.onclick = () => { Audio2.unlock(); loadGame(); }; t.appendChild(b); }
+  const nb = el('button', 'pb' + (has ? ' alt' : ''), 'New farm');
+  nb.onclick = () => {
+    Audio2.unlock();
+    t.innerHTML = ''; t.appendChild(el('div', 'sub', 'What should the town call you?'));
+    const inp = document.createElement('input'); inp.maxLength = 14; inp.value = 'Sam'; inp.style.cssText = 'font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:2px solid #2f5552;text-align:center;width:220px;user-select:text;-webkit-user-select:text';
+    t.appendChild(inp);
+    const go = el('button', 'pb', 'Start'); go.onclick = () => { if (has) Store.del(SAVE_KEY); newGame(inp.value.trim().slice(0, 14) || 'Farmer'); };
+    t.appendChild(go); const back = el('button', 'pb alt', 'Back'); back.onclick = showTitle; t.appendChild(back);
+  };
+  t.appendChild(nb);
+  t.appendChild(el('div', 'sub', 'Best played with the phone turned sideways.'));
+}
+showTitle();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
