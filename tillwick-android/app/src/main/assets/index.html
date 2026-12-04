@@ -18,7 +18,7 @@ button{font-family:inherit;color:var(--ink);border:none;cursor:pointer}
 #hudr{display:flex;gap:8px;align-items:center;pointer-events:auto}
 #energy{width:110px;height:14px;border-radius:7px;background:rgba(59,47,42,.55);overflow:hidden;border:2px solid var(--paper)}
 #enfill{height:100%;background:#5f9187;width:100%}
-#vehud{position:fixed;top:calc(64px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));background:rgba(243,230,196,.9);border-radius:10px;padding:4px 8px;font-size:12px;line-height:1.35;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#vehud{background:rgba(243,230,196,.9);border-radius:10px;padding:4px 8px;font-size:12px;line-height:1.35;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 #vehud .bar{display:inline-block;width:60px;height:7px;background:#cdbf9f;border-radius:4px;vertical-align:middle;overflow:hidden}
 #vehud .bar i{display:block;height:100%;background:var(--clay)}
 #toolbar{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(59,47,42,.55);padding:4px;border-radius:12px}
@@ -28,8 +28,8 @@ button{font-family:inherit;color:var(--ink);border:none;cursor:pointer}
 .slot .n{position:absolute;right:3px;bottom:1px;font-size:10px;font-weight:700}
 .slot .k{position:absolute;left:3px;top:1px;font-size:9px;color:var(--ink2)}
 #touch{position:fixed;inset:0;pointer-events:none}
-#stickZone{position:absolute;left:0;bottom:0;width:45%;height:70%;pointer-events:auto}
-#stickBase{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(243,230,196,.18);border:2px solid rgba(243,230,196,.4);left:calc(30px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom))}
+#stickZone{position:absolute;left:0;bottom:calc(60px + env(safe-area-inset-bottom));width:42%;height:62%;pointer-events:auto}
+#stickBase{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(243,230,196,.18);border:2px solid rgba(243,230,196,.4);left:calc(30px + env(safe-area-inset-left));bottom:0}
 #stickKnob{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(243,230,196,.75);left:31px;top:31px}
 #btns{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:170px;height:170px;pointer-events:none}
 .rb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(243,230,196,.9);font-weight:700;font-size:12px;box-shadow:0 3px 0 rgba(0,0,0,.3);width:54px;height:54px;padding:0;line-height:1.05}
@@ -41,7 +41,7 @@ button{font-family:inherit;color:var(--ink);border:none;cursor:pointer}
 #toast{position:fixed;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:5}
 #toast div{background:rgba(59,47,42,.85);color:var(--paper);padding:5px 12px;border-radius:10px;font-size:13px;animation:tin .25s ease-out}
 @keyframes tin{from{opacity:0;transform:translateY(-6px)}}
-#dlg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(640px,94vw);background:var(--paper);border-radius:14px;padding:10px 14px 10px;box-shadow:0 4px 0 rgba(0,0,0,.3);z-index:8;border:2px solid var(--moss2)}
+#dlg{z-index:12!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(640px,94vw);background:var(--paper);border-radius:14px;padding:10px 14px 10px;box-shadow:0 4px 0 rgba(0,0,0,.3);z-index:8;border:2px solid var(--moss2)}
 #dlgName{font-weight:800;color:var(--clay);font-size:14px;margin-bottom:3px}
 #dlgText{font-size:15px;line-height:1.4;min-height:40px}
 #dlgBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
@@ -68,7 +68,7 @@ button{font-family:inherit;color:var(--ink);border:none;cursor:pointer}
 .note{color:var(--ink2);font-size:12.5px;margin:4px 2px 8px;line-height:1.35}
 .hearts{color:var(--red);letter-spacing:1px;font-size:13px}
 #fade{position:fixed;inset:0;background:#141a16;opacity:0;pointer-events:none;transition:opacity .5s;z-index:20}
-#fade.on{opacity:1;pointer-events:auto}
+#fade.on{opacity:1}
 #title{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#a9cbd6}
 #title.hide{display:none}
 #title h1{margin:0;font-size:clamp(34px,8vw,60px);color:#3b2f2a;letter-spacing:1px;text-shadow:0 3px 0 rgba(255,255,255,.5)}
@@ -77,14 +77,15 @@ button{font-family:inherit;color:var(--ink);border:none;cursor:pointer}
 #title canvas{image-rendering:pixelated}
 #hudl{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
 #goal{background:rgba(47,85,82,.88);color:#fbf6ea;border-radius:10px;padding:4px 9px;font-size:12px;max-width:min(330px,46vw);line-height:1.3}
+#bHitch{right:150px;bottom:4px;width:50px;height:50px;font-size:11px}
+@media (orientation:portrait){#toast{top:calc(150px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide">
-  <div id="hudl"><div id="clock"><div id="date"></div><div id="time"></div><div id="money"></div></div><div id="goal" class="hide"></div></div>
+  <div id="hudl"><div id="clock"><div id="date"></div><div id="time"></div><div id="money"></div></div><div id="goal" class="hide"></div><div id="vehud" class="hide"></div></div>
   <div id="hudr"><div id="energy"><div id="enfill"></div></div><button id="menuBtn" class="ib">&#9776;</button></div>
-  <div id="vehud" class="hide"></div>
 </div>
 <div id="toolbar" class="hide"></div>
 <div id="touch" class="hide">
@@ -93,6 +94,7 @@ button{font-family:inherit;color:var(--ink);border:none;cursor:pointer}
     <button id="bAct" class="rb big">Use</button>
     <button id="bVeh" class="rb hide">Exit</button>
     <button id="bWork" class="rb hide">Work</button>
+    <button id="bHitch" class="rb hide">Unhitch</button>
     <button id="bBag" class="rb sm">Bag</button>
   </div>
 </div>
@@ -170,7 +172,7 @@ for (const k in CROPS) if (!CROPS[k].field) {
   ITEMS[k] = { name: CROPS[k].name, crop: k };
   ITEMS[k + 'Seed'] = { name: CROPS[k].name + ' seeds', seedOf: k, price: CROPS[k].seed };
 }
-for (const k in CROPS) if (CROPS[k].field) ITEMS[k] = { name: CROPS[k].name, crop: k, fieldCrop: 1 };
+for (const k in CROPS) if (CROPS[k].field) { ITEMS[k] = { name: CROPS[k].name + ' sheaf', crop: k, fieldCrop: 1 }; ITEMS[k + 'Sample'] = { name: CROPS[k].name + ' sample seeds', seedOf: k, price: 12 }; }
 for (const k in FORAGE) ITEMS[k] = { name: FORAGE[k].name, sell: FORAGE[k].sell, col: FORAGE[k].col, forage: 1 };
 ITEMS.tea.icon = g => { px(g, 3, 6, 9, 8, PAL.ol); px(g, 4, 7, 7, 6, '#fbf6ea'); px(g, 5, 8, 5, 2, '#a5774f'); px(g, 11, 8, 3, 3, PAL.ol); };
 ITEMS.cocoa.icon = g => { px(g, 3, 6, 9, 8, PAL.ol); px(g, 4, 7, 7, 6, '#a8503c'); px(g, 5, 8, 5, 2, '#5a4636'); px(g, 11, 8, 3, 3, PAL.ol); px(g, 6, 3, 1, 3, '#c9c3b6'); };
@@ -226,6 +228,7 @@ const SHOPS = {
   cafe: { name: 'Crumb & Kettle', who: 'wynn', hours: [7, 14], blurb: 'Bread, tea and a seat by the window.', goods: ['tea', 'scone', 'hotPie', 'cocoa'] },
   dealer: { name: 'Holloway Machine Yard', who: 'bram', hours: [8, 17], sat: [9, 13], closed: 6, blurb: 'Every machine is in stock. New machines are delivered to your farm yard right away. Bram buys machines back at half price.', goods: ['machineOil', 'steelHoe', 'bigCan'] },
   coop: { name: 'Tillwick Co-op', who: 'odile', hours: [8, 18], closed: 6, blurb: 'Drive a loaded harvester or trailer onto the weigh pad (south of the co-op, by the silos) and press Sell. The pad, the pump and the board work all day and night.' },
+  library: { name: 'Old Mill Seed Library', who: 'pell', hours: [8, 18], blurb: 'Pell keeps a seed of everything.' },
   hall: { name: 'Town Hall', who: 'hester', hours: [9, 16], closed: [5, 6], blurb: 'Hester keeps the land book and the town projects.' },
 };
 const UPGRADES = [
@@ -317,10 +320,10 @@ const P = {
   coopCounter: ['town', 7, 22], cafeTable: ['town', 21, 11], cafeCounter: ['town', 26, 11], reedsCounter: ['town', 16, 11],
   square: ['town', 19, 12], square2: ['town', 22, 15], squareBench: ['town', 20, 17], pondBench: ['town', 23, 25], townPond: ['town', 27, 27],
   pondEasel: ['town', 30, 26], yardCounter: ['town', 8, 8], hallDesk: ['town', 29, 17], roadEdge: ['town', 2, 13],
-  farmGate: ['farm', 12, 19], farmEasel: ['farm', 37, 23], home: [null, 0, 0],
+  farmGate: ['farm', 12, 19], farmEasel: ['farm', 37, 23], home: [null, 0, 0], millFront: ['mill', 17, 10], millStream: ['mill', 21, 14], orchardWalk: ['orchard', 12, 12],
 };
 const S = (...a) => a.map(([h, p]) => [h, ...P[p]]);
-const FEST_SPOTS = [[17, 12], [18, 14], [21, 12], [23, 15], [19, 16], [22, 17]];
+const FEST_SPOTS = [[17, 12], [18, 14], [21, 12], [23, 15], [19, 16], [22, 17], [17, 16]];
 const VILLAGERS = [
   { id: 'odile', name: 'Odile Brackwater', role: 'Co-op manager', shop: 'coop',
     look: { id: 'odile', skin: '#f1d1b5', hair: '#c9c3b6', shirt: '#c99a3a', pants: '#5a4636', bun: 1, glasses: 1 },
@@ -389,6 +392,17 @@ const VILLAGERS = [
       3: { lines: ["Don't look! ...Fine, look.", '*The painting shows your fields as coloured stripes.', 'Your rows make the best shapes. Like a quilt.'], choice: ["Can I have it when it's done?", "It's very... stripy."], after: 'Maybe. If you keep making nice stripes.' },
       6: { lines: ['Nobody here asked why I came to Tillwick.', 'The city was loud. Not outside. Inside my head.', "It's quiet here. You're part of why."], reward: 'painting', rewardText: 'Ellis gives you a painting of Bellbrook. It hangs in your house.' } } },
 ];
+VILLAGERS.push({ id: 'pell', name: 'Pell Arden', role: 'Keeper of the Old Mill seed library', shop: 'library',
+  look: { id: 'pell', skin: '#c08a64', hair: '#c9c3b6', shirt: '#7d5170', pants: '#5a4636', glasses: 1, beard: '#c9c3b6' },
+  sched: { def: S([0, 'home'], [8, 'millFront'], [12, 'millStream'], [13, 'millFront'], [18, 'home']), Sun: S([0, 'home'], [10, 'orchardWalk'], [15, 'millFront'], [18, 'home']) },
+  loves: ['wildGarlic', 'hazelnut', 'kale'], likes: ['peas', 'tea'], dislikes: ['machineOil', 'courgette'],
+  intro: "Ah, a farmer who walks. I'm Pell. This mill grinds nothing now; it keeps seeds. Bring me something new and I'll write it in the register.",
+  lines: ['Every seed is a letter from someone who farmed before you.', 'Wild plants are stubborn. Stubborn is useful.', 'Cross two good lines and you might get a better one. Or a stranger one.'],
+  season: ['Spring: the orchard strawberries set seed early.', 'Summer: the river grasses are full of wild grain.', 'Fall: hazelnuts in the hedges. Bring me some?', 'Winter: I sort the drawers and dream of spring.'],
+  gLove: 'Oh, that goes in the good drawer.', gLike: 'Kind of you. Thank you.', gDislike: 'Hm. Not for the library, I think.',
+  events: {
+    3: { lines: ['*Pell opens a drawer of tiny paper packets.', 'My grandmother started this register. Four hundred lines.', 'Most of them lost now. People bought whatever the catalogue said.'], choice: ["Let's find them again.", 'Four hundred is a lot of drawers.'], after: 'It is. Fill some of them for me.' },
+    6: { lines: ['I wrote your name in the register today. Not as a farmer. As a breeder.', 'Grandmother would have liked you.', 'Here. Her old wild melon. Plant it somewhere sunny.'], reward: 'melonSeed', rewardText: 'Pell gives you melon seeds.' } } });
 const FESTIVALS = [
   { id: 'bell', season: 0, day: FEST_DAY, start: 10, end: 16, name: 'Sowing Bell', desc: 'Hester rings the old bell and the town plants the square together. Chat with everyone, then plant the bell seed at the bell.' },
   { id: 'pull', season: 1, day: FEST_DAY, start: 10, end: 16, name: 'Tractor Pull', desc: 'The high street becomes a pulling lane. Talk to the bell post to take your three pulls.' },
@@ -402,8 +416,10 @@ const TUTORIAL = [
   { k: 'drive', text: 'Climb into the Pip 40 tractor by the shed' },
   { k: 'hitch', text: 'Drive next to the Tiller T2 and Hitch it' },
   { k: 'field', text: 'Till 12 tiles of Home Strip (south-west field)' },
-  { k: 'odile', text: 'Walk east along the road to Tillwick and meet Odile at the co-op' },
+  { k: 'odile', text: 'Walk east off the farm road, pick Tillwick on the Vale map, and meet Odile at the co-op (from 8am)' },
   { k: 'sleep', text: 'Head home to bed when you are tired' },
+  { k: 'wild', text: 'Visit Orchard Hill on the Vale map and take seed from a wild plant' },
+  { k: 'cross', text: 'Plant the wild seed next to shop seed of the same crop, then harvest for a cross' },
 ];
 
 /* ===== core.js ===== */
@@ -426,7 +442,8 @@ const money = n => fmt(n) + 'c';
 const cpb = n => (Math.round(n * 10) / 10).toFixed(1) + 'c';
 
 function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  // pixel art: render at a capped resolution and let CSS upscale (keeps phones at full frame rate)
+  DPR = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(900000 / Math.max(1, window.innerWidth * window.innerHeight)));
   VW = window.innerWidth; VH = window.innerHeight;
   cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
   // about 12-13 tiles visible on the short side; whole-number-ish zoom keeps pixels crisp
@@ -774,6 +791,7 @@ function propSprite(kind) {
   if (kind === 'stall') { px(g, 1, 4, 30, 8, O); for (let x = 2; x < 30; x += 4) px(g, x, 5, 4, 6, (x / 4 & 1) ? '#c2584a' : PAL.white); px(g, 2, 12, 2, 18, PAL.wood2); px(g, 28, 12, 2, 18, PAL.wood2); px(g, 1, 20, 30, 6, PAL.wood); px(g, 5, 17, 4, 3, '#d9a441'); px(g, 12, 17, 4, 3, '#c2584a'); px(g, 20, 17, 4, 3, '#77a55a'); }
   if (kind === 'flag') { px(g, 15, 0, 2, 32, '#7a6a5a'); px(g, 17, 1, 12, 8, '#d9a441'); px(g, 17, 5, 12, 2, '#c2584a'); }
   if (kind === 'pallet') { px(g, 2, 22, 28, 9, O); px(g, 3, 23, 26, 7, PAL.wood); for (let i = 0; i < 3; i++) { px(g, 4 + i * 8, 10 + (i & 1) * 2, 8, 12 - (i & 1) * 2, O); px(g, 5 + i * 8, 11 + (i & 1) * 2, 6, 10 - (i & 1) * 2, '#e3d3a8'); px(g, 6 + i * 8, 14 + (i & 1) * 2, 4, 3, ['#c99a3a', '#6e9a45', '#a8503c'][i]); } }
+  if (kind === 'wheel') { const cx = 12, cy = 26; g.fillStyle = PAL.ol2; g.beginPath(); g.arc(cx, cy, 12, 0, 7); g.fill(); g.fillStyle = PAL.wood; g.beginPath(); g.arc(cx, cy, 10, 0, 7); g.fill(); g.fillStyle = PAL.wood2; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.fillRect(cx + Math.cos(a) * 7 - 1, cy + Math.sin(a) * 7 - 1, 3, 3); } px(g, cx - 1, cy - 10, 2, 20, PAL.wood2); px(g, cx - 10, cy - 1, 20, 2, PAL.wood2); }
   if (kind === 'pump') { px(g, 9, 6, 14, 25, O); px(g, 10, 7, 12, 23, '#5f9187'); px(g, 12, 10, 8, 6, '#f3e6c4'); px(g, 22, 14, 4, 2, O); px(g, 25, 14, 2, 10, O); px(g, 9, 29, 14, 2, '#2f5552'); }
   if (kind === 'bell') { px(g, 14, 10, 4, 22, PAL.wood2); px(g, 6, 4, 20, 3, PAL.wood2); px(g, 10, 7, 12, 10, O); px(g, 11, 8, 10, 8, '#c99a3a'); px(g, 9, 16, 14, 2, O); px(g, 15, 17, 2, 2, O); px(g, 12, 9, 2, 5, '#e6c870'); }
   if (kind === 'easel') { px(g, 10, 12, 2, 20, PAL.wood2); px(g, 20, 12, 2, 20, PAL.wood2); px(g, 15, 8, 2, 24, PAL.wood2); px(g, 8, 4, 16, 13, O); px(g, 9, 5, 14, 11, PAL.white); px(g, 10, 10, 12, 2, '#6e9a45'); px(g, 10, 12, 12, 2, '#e6c870'); px(g, 15, 6, 4, 3, '#a9cbd6'); }
@@ -999,7 +1017,7 @@ function buildFarm() {
   addObj(m, { kind: 'pallet', x: 16, y: 9, w: 1, h: 1, spr: propSprite('pallet'), act: 'pallet', solid: true, ox: -8 });
   addObj(m, { kind: 'mail', x: 9, y: 7, w: 1, h: 1, spr: propSprite('mail'), act: 'mail', solid: true, ox: -8 });
   for (const f of m.fields) addObj(m, { kind: 'sign', x: f.x - 1 < 1 ? f.x : f.x - 1, y: f.y - 1, w: 1, h: 1, spr: propSprite('sign'), act: 'field' + f.id, solid: true, ox: -8 });
-  m.exits = [{ test: (x, y) => x >= m.w && y >= 20 && y <= 21, to: 'town', tx: 1, dy: -6 }];
+  m.exits = [{ test: (x, y) => x >= m.w && y >= 20 && y <= 21, to: 'hub' }];
   m.spawn = [6, 8];
   finishMap(m, R);
   return m;
@@ -1024,7 +1042,7 @@ function buildTown() {
   for (const [x, y] of [[12, 13], [24, 13], [15, 18], [33, 13], [2, 16]]) if (m.tile(x, y) === 'grass' || m.tile(x, y) === 'flowers') addObj(m, { kind: 'lamp', x, y, w: 1, h: 1, spr: propSprite('lamp'), solid: true, ox: -8, light: true });
   addObj(m, { kind: 'stall', x: 17, y: 11, w: 2, h: 1, spr: propSprite('stall'), solid: false, festival: true });
   addObj(m, { kind: 'stall', x: 21, y: 18, w: 2, h: 1, spr: propSprite('stall'), solid: false, festival: true });
-  m.exits = [{ test: (x, y) => x < 0 && y >= 14 && y <= 15, to: 'farm', tx: 58, dy: 6 }];
+  m.exits = [{ test: (x, y) => x < 0 && y >= 14 && y <= 15, to: 'hub' }];
   m.spawn = [1, 14];
   finishMap(m, R);
   return m;
@@ -1087,10 +1105,11 @@ function soilAt(m, x, y) { return m.in(x, y) ? m.soil[m.i(x, y)] : null; }
 function canTill(m, x, y) { const t = m.tile(x, y); return t === 'soil'; }
 function cropStage(s) {
   if (!s || !s.c) return -1; if (s.dead) return 'dead';
-  const cp = CROPS[s.c]; const r = s.d / cp.days;
+  const r = s.d / cropDays(s);
   return r >= 1 ? 3 : r >= .55 ? 2 : r >= .18 ? 1 : 0;
 }
-function cropRipe(s) { return s && s.c && !s.dead && s.d >= CROPS[s.c].days; }
+function cropRipe(s) { return s && s.c && !s.dead && s.d >= cropDays(s); }
+function cropDays(s) { const cp = CROPS[s.c], v = s.var && G.vars[s.var] ? G.vars[s.var].v : 0; return Math.max(2, Math.round(cp.days * (1 - .1 * v))); }
 
 // ---------- daily tick ----------
 // hand crops: grow 1 day per watered day, pause when dry, wither if the new season doesn't suit them.
@@ -1104,14 +1123,14 @@ function growDay(m, newSeason, seasonChanged) {
       const cp = CROPS[s.c];
       if (isField) {
         if (seasonChanged) {
-          const ok = cp.seasons.includes(newSeason) || s.d >= cp.days / 2 || (cp.dormant && newSeason === 3);
+          const ok = cp.seasons.includes(newSeason) || s.d >= cropDays(s) / 2 || (cp.dormant && newSeason === 3);
           if (!ok || (newSeason === 3 && !cp.dormant)) { m.soil[i] = { t: 0, w: 0, stub: 1 }; continue; }
         }
-        if (!(cp.dormant && newSeason === 3) && s.d < cp.days) s.d++;
+        if (!(cp.dormant && newSeason === 3) && s.d < cropDays(s)) s.d++;
       } else {
         const inSeason = m.id === 'gh' || cp.seasons.includes(newSeason);
         if (seasonChanged && !inSeason) s.dead = true;
-        else if (s.w && s.d < cp.days) s.d++;
+        else if (s.w && s.d < cropDays(s)) s.d++;
       }
     } else if (!s.c && s.t && !isField && !s.w && m.id !== 'gh' && Math.random() < .08) { m.soil[i] = null; continue; }
     s.w = 0;
@@ -1161,6 +1180,7 @@ function checkExit(p, veh) {
   if (out == null && outY == null) return;
   const ex = m.exits.find(e => e.test(out != null ? out : Math.floor(o.x / TS), outY != null ? outY : Math.floor(o.y / TS)));
   if (!ex) return;
+  if (ex.to === 'hub') { o.x = clamp(o.x, 14, m.w * TS - 14); if (veh) veh.sp = 0; Input.stick.on = false; Input.keys = {}; openVale(G.mapId); return; }
   if (ex.door) { if (veh) return; changeMap(ex.to, ex.door[0] * TS + 8, ex.door[1] * TS + 10); p.dir = 'd'; return; }
   const nx = ex.tx * TS + 8, ny = o.y + ex.dy * TS;
   if (veh) { veh.map = ex.to; veh.x = nx + (ex.tx > 2 ? -6 : 6); veh.y = ny; if (veh.imp) { const im = impById(veh.imp); im.map = ex.to; attachImpl(veh, im, true); } }
@@ -1202,7 +1222,7 @@ function useTool() {
     if (!s || !s.t || s.c) { Audio2.sfx('bump'); return; }
     const cp = CROPS[ITEMS[sid].seedOf];
     if (!cp.seasons.includes(G.season) && m.id !== 'gh') { toast(cp.name + ' won\'t grow in ' + SEASONS[G.season] + '.'); return; }
-    s.c = ITEMS[sid].seedOf; s.d = 0; s.dead = false; G.inv[sid]--; if (!G.inv[sid]) delete G.inv[sid];
+    s.c = ITEMS[sid].seedOf; s.var = ITEMS[sid].var; s.d = 0; s.dead = false; G.inv[sid]--; if (!G.inv[sid]) delete G.inv[sid];
     Audio2.sfx('plant'); tutDone('plant', true);
   } else if (tool === 'hand') {
     harvestHand(m, f.x, f.y);
@@ -1213,11 +1233,14 @@ function harvestHand(m, x, y) {
   const s = soilAt(m, x, y);
   if (!s || !s.c) return false;
   if (s.dead) { m.soil[m.i(x, y)] = { t: 1, w: s.w }; Audio2.sfx('hoe'); return true; }
-  if (!cropRipe(s)) { toast(CROPS[s.c].name + ': ' + (CROPS[s.c].days - s.d) + ' more day' + (CROPS[s.c].days - s.d === 1 ? '' : 's')); return true; }
-  const cp = CROPS[s.c]; const n = cp.yield || 1;
-  addItem(s.c, n); Audio2.sfx('pick'); popItem(x, y, s.c, n);
+  if (!cropRipe(s)) { toast(CROPS[s.c].name + ': ' + (cropDays(s) - s.d) + ' more day' + (cropDays(s) - s.d === 1 ? '' : 's')); return true; }
+  const cp = CROPS[s.c], r = varOf(s), key = r ? 'pv' + r.id : s.c;
+  const n = (cp.yield || 1) + (r && r.b > 0 && Math.random() < .25 * r.b ? 1 : 0);
+  addItem(key, n); Audio2.sfx('pick'); popItem(x, y, key, n);
+  if (r && Math.random() < .5) { addItem('sv' + r.id, 1); setTimeout(() => toast('Saved a seed of ' + varName(r)), 200); }
+  tryCross(m, x, y, s);
   G.stats.harvested = (G.stats.harvested || 0) + n;
-  if (cp.regrow) s.d = cp.days - cp.regrow; else m.soil[m.i(x, y)] = { t: 1, w: s.w };
+  if (cp.regrow) s.d = cropDays(s) - cp.regrow; else m.soil[m.i(x, y)] = { t: 1, w: s.w };
   return true;
 }
 function spend(e) {
@@ -1251,8 +1274,8 @@ function spawnForage() {
   const ks = Object.keys(FORAGE).filter(k => FORAGE[k].season === G.season || (k === 'posy' && G.season === 0 && G.day > 7));
   let n = irnd(3, 5);
   for (let i = 0; i < 100 && n > 0; i++) {
-    const town = Math.random() < .35, m = G.maps[town ? 'town' : 'farm'];
-    const x = town ? irnd(20, 34) : (Math.random() < .5 ? irnd(2, 6) : irnd(50, 57)), y = town ? irnd(20, 28) : irnd(2, 42);
+    const r0 = Math.random(), mid = r0 < .3 ? 'town' : r0 < .55 ? 'farm' : pick(['orchard', 'flats', 'mill']), m = G.maps[mid], town = mid === 'town';
+    const x = town ? irnd(20, 34) : mid === 'farm' ? (Math.random() < .5 ? irnd(2, 6) : irnd(50, 57)) : irnd(2, m.w - 3), y = town ? irnd(20, 28) : mid === 'farm' ? irnd(2, 42) : irnd(2, m.h - 3);
     if (m.tile(x, y) !== 'grass' && m.tile(x, y) !== 'flowers') continue;
     if (G.forage.some(f => f.map === m.id && f.x === x && f.y === y)) continue;
     G.forage.push({ map: m.id, x, y, id: pick(ks) });
@@ -1375,9 +1398,9 @@ function workImplement(v, im) {
       if (!im.fill || !im.seed) { warn('hop', 'The drill is empty. Fill it at the seed pallet by the shed.'); return; }
       const cp = CROPS[im.seed];
       if (!cp.seasons.includes(G.season)) { warn('ssn', cp.name + " can't be sown in " + SEASONS[G.season] + '. Refill the drill at the seed pallet.'); return; }
-      s.c = im.seed; s.d = 0; s.dead = false; s.f = 0; im.fill--; did++; workFx(x, y, '#4f3628');
+      s.c = im.seed; s.var = im.var || undefined; s.d = 0; s.dead = false; s.f = 0; im.fill--; did++; workFx(x, y, '#4f3628');
     } else if (d.kind === 'sprayer') {
-      if (!s || !s.c || s.f || s.dead || s.d >= CROPS[s.c].days / 2) continue;
+      if (!s || !s.c || s.f || s.dead || s.d >= cropDays(s) / 2) continue;
       if (!im.fill) { warn('tank', 'The sprayer is empty. Fill it at the seed pallet by the shed.'); return; }
       s.f = 1; im.fill--; did++; workFx(x, y, '#cfe3e6');
     }
@@ -1394,7 +1417,7 @@ function harvestAt(o, fx, fy, a, width, cap) {
     if (!cropRipe(s)) continue;
     const cp = CROPS[s.c];
     if (o.load > 0 && o.crop !== s.c) { warn('mix', 'The tank holds ' + CROPS[o.crop].name + '. Unload it before harvesting ' + cp.name + '.'); continue; }
-    const amt = cp.yieldTile * (s.f ? 1 + FERT_BONUS : 1);
+    const vr = varOf(s), amt = Math.round(cp.yieldTile * (s.f ? 1 + FERT_BONUS : 1) * (1 + .15 * (vr ? vr.b : 0)) * 10) / 10;
     if (o.load + amt > cap) { warn('full', 'Grain tank full! Unload at the grain bin, into a trailer, or sell on the co-op weigh pad.', 20); Audio2.sfx('bump'); return; }
     o.load = Math.round((o.load + amt) * 10) / 10; o.crop = s.c; m.soil[i] = { t: 0, w: 0, stub: 1 };
     G.stats.fieldHarvest = (G.stats.fieldHarvest || 0) + amt;
@@ -1418,7 +1441,7 @@ function loadHolder(v) { // what carries grain: the combine itself, or a hitched
 }
 function vehicleActions(v) {
   const acts = [], d = vehDef(v), im = v.imp && impById(v.imp), idf = im && MACHINES[im.model], slow = Math.abs(v.sp) < TS * 1.5;
-  const atBin = G.mapId === 'farm' && nearObj('silo', 64), atTank = G.mapId === 'farm' && nearObj('fuel', 44), atPump = G.mapId === 'town' && nearObj('pump', 44), atPallet = G.mapId === 'farm' && nearObj('pallet', 48);
+  const atBin = G.mapId === 'farm' && nearObj('silo', 84), atTank = G.mapId === 'farm' && nearObj('fuel', 44), atPump = G.mapId === 'town' && nearObj('pump', 44), atPallet = G.mapId === 'farm' && nearObj('pallet', 48);
   const h = loadHolder(v);
   if (h && h.load > 0 && slow) {
     const tr = G.imps.find(t => t !== h && MACHINES[t.model].kind === 'trailer' && t.map === v.map && Math.hypot(t.x - v.x, t.y - v.y) < 2.5 * TS && (!t.load || t.crop === h.crop) && t.load < MACHINES[t.model].cap);
@@ -1431,8 +1454,7 @@ function vehicleActions(v) {
   if (atPallet && im && slow && idf.hopper) acts.push(['Fill seed', () => fillSeeder(im)]);
   if (atPallet && im && slow && idf.tank) acts.push(['Fill', () => fillSprayer(im)]);
   if (d.kind === 'tractor' && slow) {
-    if (im) acts.push(['Unhitch', () => detach(v)]);
-    else { const near = hitchable(v); if (near) acts.push(['Hitch', () => hitch(v, near)]); }
+    if (!im) { const near = hitchable(v); if (near) acts.push(['Hitch', () => hitch(v, near)]); }
   }
   return acts;
 }
@@ -1462,15 +1484,23 @@ function fillSeeder(im) {
   const d = MACHINES[im.model], ks = Object.keys(CROPS).filter(k => CROPS[k].field && CROPS[k].seasons.includes(G.season));
   if (!ks.length) { toast('Nothing can be sown in ' + SEASONS[G.season] + '.'); return; }
   const disc = G.flags.seedDisc ? .9 : 1;
-  const go = k => {
-    if (im.seed && im.seed !== k) im.fill = 0;           // changing crop empties the hopper
-    const n = Math.floor(d.hopper - (im.fill || 0)), cost = Math.ceil(n * CROPS[k].seedTile * disc);
-    if (n <= 0) { toast('Hopper is full'); return; }
-    if (G.money < cost) { const can = Math.floor(G.money / (CROPS[k].seedTile * disc)); if (can <= 0) { toast('Not enough coins for seed'); return; } im.fill = (im.fill || 0) + can; G.money -= Math.ceil(can * CROPS[k].seedTile * disc); }
-    else { im.fill = d.hopper; G.money -= cost; }
-    im.seed = k; Audio2.sfx('pour'); toast('Drill filled with ' + CROPS[k].name + ' (' + Math.floor(im.fill) + ' tiles)'); UI.hud();
+  const goVar = r => {
+    if (im.seed !== r.crop || im.var !== r.id) im.fill = 0;
+    const n = Math.min(Math.floor(d.hopper - (im.fill || 0)), G.bulk[r.id] || 0); if (n <= 0) { toast('Hopper is full'); return; }
+    G.bulk[r.id] -= n; im.fill = (im.fill || 0) + n; im.seed = r.crop; im.var = r.id; Audio2.sfx('pour'); toast('Drill filled with ' + varName(r) + ' (' + Math.floor(im.fill) + ' tiles)'); UI.hud();
   };
-  UI.choose('Fill the drill with which seed? (' + d.hopper + ' tiles' + (G.flags.seedDisc ? ', 10% off' : '') + ')', ks.map(k => [CROPS[k].name + ' · ' + cpb(CROPS[k].seedTile * disc) + '/tile', () => go(k)]));
+  const go = k => {
+    const swap = im.fill > 0 && (im.seed !== k || im.var);
+    const keep = swap ? 0 : (im.fill || 0), per = CROPS[k].seedTile * disc;
+    const n = Math.min(Math.floor(d.hopper - keep), Math.floor(G.money / per)), cost = Math.ceil(n * per);
+    if (d.hopper - keep <= 0) { toast('Hopper is full'); return; }
+    if (n <= 0) { toast('Not enough coins for seed'); return; }
+    const doIt = () => { if (swap) { if (!im.var) earn(Math.floor(im.fill * CROPS[im.seed].seedTile)); else G.bulk[im.var] = (G.bulk[im.var] || 0) + Math.floor(im.fill); im.fill = 0; im.var = null; }
+      im.fill = (im.fill || 0) + n; G.money -= cost; im.seed = k; Audio2.sfx('pour'); toast('Drill filled with ' + CROPS[k].name + ' (' + Math.floor(im.fill) + ' tiles)'); UI.hud(); };
+    UI.say('Seed pallet', 'Fill ' + n + ' tiles of ' + CROPS[k].name + ' for ' + money(cost) + '?' + (swap ? '<br><small>The ' + Math.floor(im.fill) + ' tiles of ' + (im.var ? varName(G.vars[im.var]) : CROPS[im.seed].name) + ' in the drill go back to the store' + (im.var ? '' : ' (refunded)') + '.</small>' : ''), [['Fill', doIt], ['Cancel', null, true]]);
+  };
+  const vs = Object.values(G.vars).filter(r => (G.bulk[r.id] || 0) > 0 && CROPS[r.crop].seasons.includes(G.season));
+  UI.choose('Fill the drill with which seed? (' + d.hopper + ' tiles' + (G.flags.seedDisc ? ', 10% off' : '') + ')', [...vs.map(r => [varName(r) + ' · your seed (' + G.bulk[r.id] + ')', () => goVar(r)]), ...ks.map(k => [CROPS[k].name + ' · ' + cpb(CROPS[k].seedTile * disc) + '/tile', () => go(k)])]);
 }
 function fillSprayer(im) {
   const d = MACHINES[im.model], n = d.tank - (im.fill || 0), cost = Math.ceil(n * FERT_TILE);
@@ -1616,10 +1646,11 @@ function giftMenu(a) {
 function giveGift(a, k) {
   const n = a.def, st = npcState(n.id); takeItem(k, 1); st.gift = absDay();
   let pts = GIFT_PTS.neutral, txt = n.gNeutral || 'Oh, thank you.', tag = '';
-  if (n.likes.includes(k)) tag = 'like';
-  if (n.loves.includes(k)) { pts = GIFT_PTS.love; txt = n.gLove; tag = 'love'; }
-  else if (n.likes.includes(k)) { pts = GIFT_PTS.like; txt = n.gLike; tag = 'like'; }
-  else if (n.dislikes.includes(k)) { pts = GIFT_PTS.dislike; txt = n.gDislike; }
+  if (n.likes.includes(baseKey(k))) tag = 'like';
+  const bk = baseKey(k);
+  if (n.loves.includes(bk)) { pts = GIFT_PTS.love; txt = n.gLove; tag = 'love'; }
+  else if (n.likes.includes(bk)) { pts = GIFT_PTS.like; txt = n.gLike; tag = 'like'; }
+  else if (n.dislikes.includes(bk)) { pts = GIFT_PTS.dislike; txt = n.gDislike; }
   addPts(n.id, pts); if (tag !== 'love') Audio2.sfx('talk');
   UI.say(n.name, fill(txt).split('{item}').join(ITEMS[k].name.toLowerCase()));
   if (tag === 'love') FX.push({ x: a.x, y: a.y - 26, vx: 0, vy: -14, t: 1.2, heart: true, map: G.mapId });
@@ -1666,7 +1697,7 @@ const dueText = c => { const d = c.due - absDay(); return d <= 0 ? 'due today' :
 function openShop(k) {
   const s = SHOPS[k];
   if (!shopOpen(k)) { const f = festActive(); UI.say(s.name, f ? 'Closed for the ' + f.name + '. Everyone is at the square.' : 'Closed right now. Open ' + hrs(s.hours[0]) + ' to ' + hrs(s.hours[1]) + (s.closed != null ? ', closed ' + [].concat(s.closed).map(d => DAYNAMES[d]).join(' and ') : '') + '.'); return; }
-  ({ store: shopStore, cafe: shopCafe, dealer: shopDealer, coop: shopCoop, hall: shopHall })[k]();
+  ({ store: shopStore, cafe: shopCafe, dealer: shopDealer, coop: shopCoop, hall: shopHall, library: shopLibrary })[k]();
 }
 const hrs = h => (h % 12 || 12) + (h < 12 || h === 24 ? 'am' : 'pm');
 function buy(price, f) { if (G.money < price) { toast('Not enough coins'); Audio2.sfx('bump'); return false; } G.money -= price; G.stats.spent = (G.stats.spent || 0) + price; f(); Audio2.sfx('buy'); UI.refresh(); return true; }
@@ -1675,7 +1706,7 @@ function seasonOK(it) { return it.from == null || G.year > 1 || G.season >= it.f
 function sellTab(body) {
   const keys = Object.keys(G.inv).filter(k => ITEMS[k].crop || ITEMS[k].forage);
   if (!keys.length) body.appendChild(el('div', 'note', 'Nothing to sell. Tamsin buys garden crops and forage.'));
-  keys.forEach(k => { const pr = ITEMS[k].crop ? CROPS[k].sell : ITEMS[k].sell; body.appendChild(row(k, ITEMS[k].name + ' ×' + G.inv[k], 'each ' + money(pr), null, 'Sell all', () => { const n = G.inv[k]; takeItem(k, n); earn(n * pr); Audio2.sfx('coins'); UI.refresh(); })); });
+  keys.forEach(k => { const pr = itemSell(k); body.appendChild(row(k, ITEMS[k].name + ' ×' + G.inv[k], 'each ' + money(pr), null, 'Sell all', () => { const n = G.inv[k]; takeItem(k, n); earn(n * pr); Audio2.sfx('coins'); UI.refresh(); })); });
 }
 function shopStore() {
   let tab = 'seeds';
@@ -1766,6 +1797,196 @@ function fieldSummary(i) {
   return (parts.length ? parts.join(', ') : 'nothing growing') + (tilled ? ' · ' + Math.round(tilled / n * 100) + '% tilled' : '') + (ripe ? ' · ' + ripe + ' tiles ripe' : '');
 }
 
+/* ===== breed.js ===== */
+// ---------- Heirlooms: varieties, wild parents, crossing, the seed library ----------
+const TRAITS = [['v', 'Vigor'], ['b', 'Bounty'], ['f', 'Flavor']];
+const VAR_ADJ = ['Bellbrook', 'Amber', 'Ruby', 'Lark', 'Copper', 'Mill', 'Brook', 'Hollow', 'Sunny', 'Velvet', 'Old', 'Little', 'Morning', 'Frost', 'Hester\'s', 'Kettle', 'Long', 'Round', 'Vale', 'Wren', 'Pebble', 'Honey', 'Ember', 'Moss'];
+const VAR_NOUN = ['Gem', 'Crown', 'Button', 'Glory', 'Beauty', 'Pride', 'Lantern', 'Bell', 'Heart', 'Jewel', 'Star', 'Thimble', 'Giant', 'Sweet', 'Queen', 'Drum', 'Pocket', 'Blush', 'Ribbon', 'Wonder'];
+const stars = n => n > 0 ? '★'.repeat(n) : n < 0 ? '−' : '·';
+const traitText = r => TRAITS.filter(([k]) => !(k === 'f' && CROPS[r.crop].field)).map(([k, l]) => l + ' ' + stars(r[k])).join('  ');
+const traitSum = r => r.v + r.b + (CROPS[r.crop].field ? 0 : r.f);
+function varName(r) { return r.name + ' ' + CROPS[r.crop].name.toLowerCase(); }
+function newVariety(crop, t, wild, parents) {
+  const id = G.nextVar++; let name;
+  for (let i = 0; i < 20; i++) { name = pick(VAR_ADJ) + ' ' + pick(VAR_NOUN); if (!Object.values(G.vars).some(r => r.crop === crop && r.name === name)) break; }
+  const r = { id, crop, name: wild ? 'Wild ' + pick(VAR_NOUN) : name, v: t.v, b: t.b, f: t.f, wild: !!wild, gen: parents ? Math.max(...parents.map(p => p ? p.gen : 0)) + 1 : 0, reg: false, day: absDay() };
+  G.vars[id] = r; regVarItems(r); return r;
+}
+function regVarItems(r) {
+  ITEMS['sv' + r.id] = { name: varName(r) + ' seeds', seedOf: r.crop, var: r.id, desc: traitText(r) };
+  ITEMS['pv' + r.id] = { name: varName(r), crop: r.crop, var: r.id, desc: traitText(r) };
+}
+function regAllVarItems() { for (const id in G.vars) regVarItems(G.vars[id]); }
+const varOf = s => s && s.var ? G.vars[s.var] : null;
+const baseKey = k => (ITEMS[k] && ITEMS[k].crop) || k;
+function itemSell(k) {
+  const it = ITEMS[k]; if (!it) return 0;
+  if (it.crop) { const cp = CROPS[it.crop], f = it.var ? G.vars[it.var].f : 0; const base = cp.field ? Math.round(cp.yieldTile * cp.price * 2) : cp.sell; return Math.round(base * (1 + .15 * Math.max(0, f)) * (f < 0 ? .85 : 1)); }
+  return it.sell || 0;
+}
+// ---------- wild parents ----------
+function wildPlantAt(mapId, x, y) { return (WILD[mapId] || []).find(w => w.x === x && w.y === y); }
+function wildInFront() { const f = facingTile(); return (WILD[G.mapId] || []).find(w => w.x === f.x && w.y === f.y); }
+function wildReady(w) { return CROPS[w.crop].seasons.includes(G.season) && G.wild[G.mapId + w.x + '_' + w.y] !== seasonKey(); }
+function pickWild(w) {
+  const key = G.mapId + w.x + '_' + w.y, cp = CROPS[w.crop];
+  if (!cp.seasons.includes(G.season)) { UI.say('Wild ' + cp.name.toLowerCase(), 'An old wild ' + cp.name.toLowerCase() + ' plant. Its seed sets in ' + cp.seasons.map(s => SEASONS[s]).join(' and ') + '.'); return; }
+  if (G.wild[key] === seasonKey()) { UI.say('Wild ' + cp.name.toLowerCase(), 'You have taken its seed this season. It will set seed again next season.'); return; }
+  let r = G.wildVar[key] && G.vars[G.wildVar[key]];
+  if (!r) { // one strong trait, one weak
+    const t = { v: 0, b: 0, f: 0 }, ks = ['v', 'b', 'f'].sort(() => Math.random() - .5);
+    t[ks[0]] = 2 + (Math.random() < .3); t[ks[1]] = -1; t[ks[2]] = Math.random() < .5 ? 1 : 0;
+    if (cp.field && ks[0] === 'f') { t.b = 2; t.f = 0; }
+    r = newVariety(w.crop, t, true); G.wildVar[key] = r.id;
+  }
+  G.wild[key] = seasonKey(); addItem('sv' + r.id, 3); Audio2.sfx('pick'); popItem(w.x, w.y, 'sv' + r.id, 3);
+  UI.say('Wild heirloom', 'You gather 3 seeds of <b>' + varName(r) + '</b>.<br><small>' + traitText(r) + '</small><br>Plant it next to a different ' + cp.name.toLowerCase() + ' in your garden to cross them.');
+  tutDone('wild', true);
+}
+// ---------- crossing ----------
+function tryCross(m, x, y, s) {
+  const A = varOf(s) || { v: 0, b: 0, f: 0, gen: 0, id: 0 };
+  const ns = [[0, -1], [0, 1], [-1, 0], [1, 0]].map(([dx, dy]) => soilAt(m, x + dx, y + dy)).filter(n => n && n.c === s.c && !n.dead && (n.var || 0) !== (s.var || 0) && n.d >= cropDays(n) / 2);
+  if (!ns.length || Math.random() > .4) return null;
+  const B = varOf(pick(ns)) || { v: 0, b: 0, f: 0, gen: 0, id: 0 };
+  const t = {};
+  for (const k of ['v', 'b', 'f']) { const avg = (A[k] + B[k]) / 2, nudge = pick([-1, 0, 0, 1, 1]); t[k] = clamp(Math.round(avg + (Math.random() < .5 ? .49 : 0)) + nudge, -1, 3); }
+  const r = newVariety(s.c, t, false, [A, B]);
+  addItem('sv' + r.id, 2); G.stats.crosses = (G.stats.crosses || 0) + 1;
+  setTimeout(() => toast('🌱 Cross! 2 seeds of ' + varName(r) + ' (' + traitText(r) + ')'), 300);
+  tutDone('cross', true);
+  return r;
+}
+// ---------- seed library (Old Mill) ----------
+function shopLibrary() {
+  let tab = 'catalogue';
+  UI.panel(SHOPS.library.name, body => {
+    tabs(body, [['catalogue', 'Your varieties'], ['register', 'Register'], ['multiply', 'Multiply'], ['samples', 'Samples']], tab, t => tab = t);
+    const mine = Object.values(G.vars);
+    if (tab === 'catalogue') {
+      body.appendChild(el('div', 'note', 'Every variety you have found or bred. Seeds in your bag: plant them in the garden. A ripe variety plant also gives a seed back half the time, so a good line never has to be lost.'));
+      if (!mine.length) body.appendChild(el('div', 'note', '<b>None yet.</b> Wild plants grow on Orchard Hill, River Flats and around the mill. Take their seed, plant it beside shop seed of the same crop, and harvest.'));
+      mine.sort((a, b) => traitSum(b) - traitSum(a)).forEach(r => body.appendChild(row('sv' + r.id, varName(r) + (r.reg ? ' ✔' : ''), traitText(r) + ' · ' + (r.wild ? 'wild' : 'generation ' + r.gen) + ' · seeds ' + (G.inv['sv' + r.id] || 0) + (CROPS[r.crop].field ? ' · bulk ' + (G.bulk[r.id] || 0) + ' tiles' : ''), null)));
+    } else if (tab === 'register') {
+      body.appendChild(el('div', 'note', 'Register a bred variety whose stars add up to 3 or more. Pell pays 100c per star, and the Vale takes note: ' + G.reg + ' registered' + (G.reg < 3 ? ', the Wildwood opens at 3.' : '.')));
+      const can = mine.filter(r => !r.wild && !r.reg && traitSum(r) >= 3);
+      if (!can.length) body.appendChild(el('div', 'note', 'Nothing to register yet.'));
+      can.forEach(r => body.appendChild(row('sv' + r.id, varName(r), traitText(r), money(traitSum(r) * 100), 'Register', () => { r.reg = true; G.reg++; earn(traitSum(r) * 100); Audio2.sfx('heart'); toast(varName(r) + ' is in the Vale register!'); if (G.reg === 3) setTimeout(() => UI.say('Pell Arden', 'Three new lines in one year. The Wildwood path is open to you now: the oldest wild plants grow there.'), 400); UI.refresh(); })));
+    } else if (tab === 'multiply') {
+      body.appendChild(el('div', 'note', 'Turn a field variety into bulk seed for the drill. Needs 1 seed packet of it. Costs 1.5× normal seed per tile. Load it into the drill at your seed pallet.'));
+      const fv = mine.filter(r => CROPS[r.crop].field && G.inv['sv' + r.id] > 0);
+      if (!fv.length) body.appendChild(el('div', 'note', 'No field-crop varieties in your bag. Buy samples here, cross them in the garden, then come back.'));
+      fv.forEach(r => { const c = Math.ceil(CROPS[r.crop].seedTile * 1.5 * 100); body.appendChild(row('sv' + r.id, varName(r), traitText(r) + ' · bulk ' + (G.bulk[r.id] || 0) + ' tiles', money(c) + '/100', 'Make 100', () => buy(c, () => { G.bulk[r.id] = (G.bulk[r.id] || 0) + 100; toast('+100 tiles of ' + varName(r) + ' seed at your pallet'); }), G.money < c)); });
+    } else {
+      body.appendChild(el('div', 'note', 'Sample packets of field crops for garden trials. Grow them by hand, cross them with wild grain from the River Flats, then multiply the winner.'));
+      for (const k in CROPS) { const cp = CROPS[k]; if (!cp.field) continue; const id = k + 'Sample'; body.appendChild(row(id, cp.name + ' sample', 'Garden: ' + cp.days + ' days · ' + cp.seasons.map(s => SEASONS[s].slice(0, 3)).join('/'), money(ITEMS[id].price) + ' ×5', 'Buy', () => buy(ITEMS[id].price * 5, () => addItem(id, 5)), G.money < ITEMS[id].price * 5)); }
+    }
+  });
+}
+
+/* ===== hub.js ===== */
+// ---------- The Vale: hub map linking the farm, town and the wild places ----------
+const VALE = [
+  { id: 'farm', name: 'Bellbrook Farm', x: 26, y: 58, arrive: [57, 20], desc: 'Your farm, garden and fields.' },
+  { id: 'town', name: 'Tillwick', x: 58, y: 52, arrive: [2, 14], desc: 'Shops, the co-op and your neighbours.' },
+  { id: 'orchard', name: 'Orchard Hill', x: 40, y: 22, arrive: [2, 10], desc: 'Old trees and wild berries and peas.' },
+  { id: 'flats', name: 'River Flats', x: 70, y: 76, arrive: [2, 10], desc: 'Wild grasses and roots along the river.' },
+  { id: 'mill', name: 'Old Mill', x: 82, y: 28, arrive: [2, 10], desc: 'Pell Arden\'s seed library.' },
+  { id: 'wild', name: 'Wildwood', x: 12, y: 20, arrive: [2, 10], desc: 'The oldest wild plants in the Vale.', lock: () => G.reg < 3, lockText: 'Register 3 varieties at the Old Mill to open the path.' },
+];
+const WILD = {
+  orchard: [{ x: 8, y: 5, crop: 'strawberry' }, { x: 9, y: 17, crop: 'blueberry' }, { x: 24, y: 19, crop: 'peas' }, { x: 6, y: 13, crop: 'radish' }, { x: 30, y: 4, crop: 'tomato' }, { x: 20, y: 2, crop: 'cranberry' }],
+  flats: [{ x: 8, y: 5, crop: 'wheat' }, { x: 24, y: 5, crop: 'oats' }, { x: 28, y: 19, crop: 'carrot' }, { x: 10, y: 19, crop: 'barley' }, { x: 31, y: 9, crop: 'soybean' }, { x: 14, y: 8, crop: 'lettuce' }],
+  mill: [{ x: 6, y: 16, crop: 'beetroot' }, { x: 26, y: 16, crop: 'courgette' }, { x: 5, y: 4, crop: 'kale' }, { x: 27, y: 4, crop: 'canola' }],
+  wild: [{ x: 16, y: 8, crop: 'melon' }, { x: 20, y: 15, crop: 'pumpkin' }, { x: 8, y: 14, crop: 'sunflower' }, { x: 26, y: 6, crop: 'maize' }, { x: 24, y: 18, crop: 'wwheat' }, { x: 12, y: 4, crop: 'blueberry' }],
+};
+function areaBase(id, w, h, seed) {
+  const m = new GameMap(id, w, h), R = srng(seed);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const e = Math.min(x, y, w - 1 - x, h - 1 - y); m.set(x, y, e < 1 ? (R() < .5 ? 'pine' : 'tree') : R() < .05 ? 'flowers' : 'grass'); }
+  m.rect(0, 10, 6, 2, 'path');
+  m.exits = [{ test: (x, y) => x < 0 && y >= 10 && y <= 11, to: 'hub' }];
+  m.spawn = [2, 10];
+  return [m, R];
+}
+function clearWild(m, id) { for (const w of WILD[id]) { m.set(w.x, w.y, 'grass'); for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) if (SOLID.has(m.tile(w.x + dx, w.y + dy)) && m.tile(w.x + dx, w.y + dy) !== 'water') m.set(w.x + dx, w.y + dy, 'grass'); } }
+function buildOrchard() {
+  const [m, R] = areaBase('orchard', 34, 22, 31);
+  for (let y = 3; y < 20; y += 3) for (let x = 13; x < 32; x += 3) if (R() < .9) m.set(x, y, 'tree');
+  m.rect(6, 10, 26, 1, 'path'); m.rect(12, 2, 1, 18, 'path');
+  for (let i = 0; i < 18; i++) m.set(irnd(2, 11), irnd(2, 19), 'bush');
+  m.rect(0, 10, 13, 2, 'path');
+  clearWild(m, 'orchard'); finishMap(m, R); return m;
+}
+function buildFlats() {
+  const [m, R] = areaBase('flats', 36, 22, 47);
+  for (let x = 1; x < 35; x++) { const yy = 13 + Math.round(Math.sin(x * .3)); m.rect(x, yy, 1, 3, 'water'); }
+  m.rect(16, 11, 3, 7, 'path'); m.rect(0, 10, 18, 2, 'path');
+  for (let i = 0; i < 25; i++) { const x = irnd(2, 33), y = irnd(2, 20); if (m.tile(x, y) === 'grass') m.set(x, y, R() < .5 ? 'flowers' : 'bush'); }
+  clearWild(m, 'flats'); finishMap(m, R); return m;
+}
+function buildMill() {
+  const [m, R] = areaBase('mill', 32, 20, 59);
+  m.rect(22, 1, 2, 18, 'water'); m.rect(22, 12, 2, 1, 'path'); m.rect(0, 10, 22, 2, 'path'); m.rect(22, 10, 9, 2, 'path');
+  m.rect(16, 9, 2, 1, 'path');
+  addBld(m, { key: 'mill', x: 13, y: 4, w: 7, h: 5, roof: 'S', act: 'library', sign: true, door: 3, wall: '#c9c3b6', wall2: '#a39a8a', chimney: false });
+  addObj(m, { kind: 'wheel', x: 20, y: 6, w: 1, h: 3, spr: propSprite('wheel'), solid: true, ox: -4 });
+  for (let i = 0; i < 12; i++) { const x = irnd(2, 20), y = irnd(14, 18); if (m.tile(x, y) === 'grass') m.set(x, y, 'bush'); }
+  m.set(21, 14, 'grass'); m.set(17, 10, 'path');
+  clearWild(m, 'mill'); finishMap(m, R); return m;
+}
+function buildWildwood() {
+  const [m, R] = areaBase('wild', 32, 22, 71);
+  for (let y = 1; y < 21; y++) for (let x = 1; x < 31; x++) if (R() < .34) m.set(x, y, R() < .6 ? 'tree' : 'pine');
+  m.rect(0, 10, 30, 2, 'path'); m.rect(15, 3, 2, 17, 'path');
+  for (const w of WILD.wild) m.rect(w.x - 1, w.y - 1, 3, 3, 'grass');
+  clearWild(m, 'wild'); finishMap(m, R); return m;
+}
+// draw the Vale map
+function drawVale(c, cur) {
+  const g = c.getContext('2d'), W = c.width, H = c.height; g.imageSmoothingEnabled = false;
+  const X = p => p / 100 * W, Y = p => p / 100 * H;
+  g.fillStyle = '#9cbf5a'; g.fillRect(0, 0, W, H);
+  // hills
+  g.fillStyle = '#86ad4e'; for (const [x, y, r] of [[40, 18, 16], [12, 16, 14], [85, 20, 12], [60, 90, 18]]) { g.beginPath(); g.ellipse(X(x), Y(y), X(r), Y(r * .8), 0, 0, 7); g.fill(); }
+  // woods
+  g.fillStyle = '#4f7a3a'; for (let i = 0; i < 46; i++) { const r = hash(i * 31 + 7), q = hash(i * 17 + 3); const x = r < .5 ? r * 30 : 90 + q * 10, y = q * 100; g.beginPath(); g.arc(X(x), Y(y), 7 * W / 400, 0, 7); g.fill(); }
+  // river
+  g.strokeStyle = '#6fa3b8'; g.lineWidth = 10 * W / 400; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(100), Y(10)); g.bezierCurveTo(X(80), Y(45), X(90), Y(70), X(60), Y(96)); g.stroke();
+  // roads between places
+  g.strokeStyle = '#e6d6ae'; g.lineWidth = 4 * W / 400; g.setLineDash([]);
+  const road = (a, b) => { const A = VALE.find(v => v.id === a), B = VALE.find(v => v.id === b); g.beginPath(); g.moveTo(X(A.x), Y(A.y)); g.quadraticCurveTo(X((A.x + B.x) / 2), Y((A.y + B.y) / 2 + 6), X(B.x), Y(B.y)); g.stroke(); };
+  road('farm', 'town'); road('farm', 'orchard'); road('town', 'mill'); road('town', 'flats'); road('orchard', 'mill');
+  g.setLineDash([4, 4]); road('farm', 'wild'); g.setLineDash([]);
+  // places
+  for (const v of VALE) {
+    const locked = v.lock && v.lock(), x = X(v.x), y = Y(v.y), r = 11 * W / 400;
+    g.fillStyle = '#2e2a2b'; g.beginPath(); g.arc(x, y + 2, r, 0, 7); g.fill();
+    g.fillStyle = locked ? '#a39a8a' : v.id === cur ? '#c99a3a' : '#f3e6c4'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.fillStyle = '#2e2a2b'; g.font = 'bold ' + Math.round(12 * W / 400) + 'px Trebuchet MS, sans-serif'; g.textAlign = 'center';
+    g.fillText((locked ? '🔒 ' : '') + v.name, x, y + r + 14 * W / 400);
+    if (v.id === cur) { g.fillStyle = '#a8503c'; g.beginPath(); g.moveTo(x, y - r - 2); g.lineTo(x - 5, y - r - 12); g.lineTo(x + 5, y - r - 12); g.fill(); }
+  }
+}
+function openVale(from) {
+  const veh = G.p.veh && vehById(G.p.veh);
+  UI.panel('The Vale', body => {
+    body.appendChild(el('div', 'note', 'Where to? ' + (veh ? 'By ' + vehDef(veh).name.replace(/^\w+ /, '') + ': 10 minutes a trip.' : 'On foot: 20 minutes a trip.')));
+    const c = document.createElement('canvas'); c.width = 800; c.height = 440; c.style.cssText = 'height:min(50vh,380px);max-width:100%;border-radius:10px;display:block;margin:0 auto 8px;cursor:pointer';
+    drawVale(c, from); body.appendChild(c);
+    c.onclick = e => { const b = c.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * 100, py = (e.clientY - b.top) / b.height * 100; const v = VALE.find(v => Math.hypot(v.x - px, (v.y - py) * .55) < 6); if (v) go(v); };
+    const go = v => { if (v.lock && v.lock()) { toast(v.lockText); return; } if (v.id === from) { UI.close(); return; } UI.close(); travel(v.id); };
+    for (const v of VALE) { const locked = v.lock && v.lock(); body.appendChild(row(null, v.name + (v.id === from ? ' (here)' : ''), locked ? v.lockText : v.desc, null, v.id === from ? 'Stay' : 'Go', () => go(v), locked)); }
+  });
+}
+function travel(to) {
+  const v = VALE.find(n => n.id === to), veh = G.p.veh && vehById(G.p.veh);
+  G.time += veh ? 10 : 20;
+  const x = v.arrive[0] * TS + 8, y = v.arrive[1] * TS + 10;
+  if (veh) { veh.map = to; veh.x = x + 12; veh.y = y; veh.a = to === 'farm' ? Math.PI : 0; veh.sp = 0; if (veh.imp) { const im = impById(veh.imp); im.map = to; attachImpl(veh, im, true); } }
+  changeMap(to, veh ? veh.x : x, y); G.p.dir = to === 'farm' ? 'l' : 'r';
+  if (!G.seen[to]) { G.seen[to] = 1; const t = { orchard: 'Orchard Hill: wild plants grow among the old trees. Face one and press the button to take its seed.', flats: 'River Flats: wild grain and roots grow along the river.', mill: 'The Old Mill: Pell Arden keeps the seed library here.', wild: 'The Wildwood: the oldest plants in the Vale.' }[to]; if (t) setTimeout(() => toast(t), 400); }
+}
+
 /* ===== ui.js ===== */
 // ---------- UI: HUD, toolbar, touch buttons, dialogs, panels ----------
 const UI = {
@@ -1779,6 +2000,7 @@ const UI = {
     tap($('bAct'), () => doAction());
     tap($('bVeh'), () => { if (G.p.veh) exitVehicle(); else { const v = nearVehicle(); if (v) enterVehicle(v); } });
     tap($('bWork'), () => toggleWork());
+    tap($('bHitch'), () => { const v = vehById(G.p.veh); if (v && v.imp && Math.abs(v.sp) < TS * 1.5) detach(v); });
     tap($('bBag'), () => openBag());
     this.buildToolbar(); this.layout();
   },
@@ -1844,6 +2066,7 @@ const UI = {
     bv.classList.toggle('hide', !G.p.veh && !nv);
     if (!G.p.veh && nv) bv.textContent = 'Drive';
     $('bWork').classList.toggle('hide', !G.p.veh || !workable());
+    const hv = G.p.veh && vehById(G.p.veh); $('bHitch').classList.toggle('hide', !(hv && hv.imp && Math.abs(hv.sp) < TS * 1.5));
   },
   say(name, text, btns) {
     this.open = 'dlg'; $('dlg').classList.remove('hide');
@@ -1854,7 +2077,7 @@ const UI = {
       b.onclick = () => { Audio2.sfx('ui'); UI.closeDlg(); f && f(); }; bb.appendChild(b);
     });
   },
-  closeDlg() { $('dlg').classList.add('hide'); if (this.open === 'dlg') this.open = null; },
+  closeDlg() { $('dlg').classList.add('hide'); if (this.open === 'dlg') this.open = $('panel').classList.contains('hide') ? null : 'panel'; },
   panel(title, build) {
     this.closeDlg(); this.open = 'panel'; $('panel').classList.remove('hide'); $('pTitle').textContent = title;
     const body = $('pBody'); body.innerHTML = ''; this._build = build; build(body); body.scrollTop = 0;
@@ -1915,7 +2138,7 @@ function itemMenu(k) {
   if (it.place) opts.push(['Place (facing tile)', () => { UI.close(); placeSprinkler(k); }]);
   if (k === 'painting' || k === 'fieldBook') {}
   if (it.seedOf) opts.push(['Use as seeds', () => { G.seed = k; G.tool = TOOLBAR.indexOf('seeds'); UI.close(); }]);
-  if (!opts.length) { toast(it.name + (it.crop ? ' · sells for ' + money(CROPS[it.crop].sell) : '')); return; }
+  if (!opts.length) { toast(it.name + (it.desc ? ' · ' + it.desc : '') + (it.crop ? ' · sells for ' + money(itemSell(k)) : '')); return; }
   UI.choose(it.name + (it.desc ? '<br><small>' + it.desc + '</small>' : ''), opts);
 }
 function openSeedPicker() {
@@ -1927,7 +2150,7 @@ function openMenu() {
   UI.panel('Menu', body => {
     body.appendChild(el('div', 'note', `${SEASONS[G.season]} ${G.day}, year ${G.year}. Earned so far: ${money(G.stats.earned || 0)}. The game saves each night when you sleep.`));
     body.appendChild(row(null, 'Sound', Audio2.muted ? 'off' : 'on', null, Audio2.muted ? 'Turn on' : 'Turn off', () => { Audio2.toggle(); UI.refresh(); }));
-    body.appendChild(row(null, 'Controls', Input.touchMode ? 'Left thumb: move. Big button: use / talk / act. Drive: get in a tractor.' : 'WASD/arrows move · Space/E use · F drive/exit · R work on/off · 1-4 tools · B bag · Esc menu', null));
+    body.appendChild(row(null, 'Controls', Input.touchMode ? 'Left thumb: move. Big button: use / talk / act. Drive: get in a tractor.' : 'WASD/arrows move · Space/E use · F drive/exit · R work on/off · H unhitch · 1-4 tools · B bag · Esc menu', null));
     body.appendChild(row(null, 'Quit to title', 'Progress since your last sleep is kept in a quick save', null, 'Quit', () => { quickSave(); location.reload(); }));
   });
 }
@@ -1947,10 +2170,11 @@ function newState(name) {
     vehs: [], imps: [], nextId: 1, silo: {}, fields: [true, false, false, false], rent: {},
     npc: {}, pm: null, pmY: null, spike: null, contracts: [], offers: [], crate: {}, crateDone: false, pay: 0,
     flags: {}, stats: {}, weather: 'sun', spr: [], forage: [], tut: 0, festDone: {}, log: [],
+    vars: {}, nextVar: 1, bulk: {}, wild: {}, wildVar: {}, reg: 0, seen: { farm: 1, town: 1 },
   };
 }
 function setupWorld() {
-  G.maps = { farm: buildFarm(), town: buildTown(), gh: buildGreenhouse() };
+  G.maps = { farm: buildFarm(), town: buildTown(), gh: buildGreenhouse(), orchard: buildOrchard(), flats: buildFlats(), mill: buildMill(), wild: buildWildwood() };
   G._w = {};
 }
 function newGame(name) {
@@ -1990,7 +2214,7 @@ function saveGame() { if (!G.started) return; Store.set(SAVE_KEY, serialize()); 
 function quickSave() { saveGame(); }
 function loadGame() {
   const o = Store.get(SAVE_KEY); if (!o) return false;
-  G = Object.assign(newState(o.name), o); setupWorld();
+  G = Object.assign(newState(o.name), o); setupWorld(); regAllVarItems();
   for (const id of ['farm', 'gh']) { const m = G.maps[id]; m.soil.fill(null); for (const [i, s] of (o.soil && o.soil[id]) || []) m.soil[i] = s; }
   delete G.soil;
   if (G.p.veh && !vehById(G.p.veh)) G.p.veh = null;
@@ -2020,6 +2244,7 @@ function currentAction() {
   const a = npcInFront(); if (a) return ['Talk', () => talkTo(a)];
   const o = objInFront(); if (o) { const r = objAction(o); if (r) return r; }
   const fq = forageInFront(); if (fq) return ['Pick', () => pickForage(fq)];
+  const wq = wildInFront(); if (wq) return [wildReady(wq) ? 'Seed' : 'Look', () => pickWild(wq)];
   const m = curMap(), f = facingTile(), s = soilAt(m, f.x, f.y);
   if (s && cropRipe(s) && m.fieldId[m.i(f.x, f.y)] < 0) return ['Pick', () => { harvestHand(m, f.x, f.y); UI.hud(); }];
   return null;
@@ -2045,6 +2270,7 @@ function objAction(o) {
   if (k === 'gh') return [G.flags.greenhouse ? 'Enter' : 'Look', () => { if (!G.flags.greenhouse) { UI.say('Greenhouse', 'Broken panes and brambles. Hester at the Town Hall can arrange a restoration' + (G.season < 1 && G.year === 1 ? ' from summer.' : '.')); return; } changeMap('gh', 5 * TS + 8, 6 * TS + 10); G.p.dir = 'u'; }];
   if (k && k.startsWith('field')) { const i = +k.slice(5), fi = FIELD_INFO[i]; return ['Sign', () => UI.say(fi.name, (fieldMine(i) ? (G.fields[i] ? 'Your field. ' : 'Rented this season. ') : 'For sale: ' + money(fieldPrice(i)) + ', or rent for ' + money(fi.rent) + ' a season. Ask Odile at the co-op. ') + fi.w * fi.h + ' tiles. ' + fieldSummary(i) + '.')]; }
   if (['store', 'cafe', 'dealer', 'coop', 'hall'].includes(k)) return [SHOPS[k].name.split(' ')[0].replace("'s", ''), () => openShop(k)];
+  if (k === 'library') return ['Library', () => openShop('library')];
   if (k === 'board') return ['Board', () => openBoard()];
   if (k === 'bell') return ['Bell', () => f ? festivalActivity(f) : UI.say('The old bell', 'Tillwick\'s old bell. ' + FESTIVALS.find(x => x.season === G.season).name + ' is on ' + SEASONS[G.season] + ' ' + FEST_DAY + '.')];
   if (k === 'coopSilo') return ['Silo', () => UI.say('Co-op silos', 'Tip grain on the weigh pad next to the silos to sell it.')];
@@ -2052,7 +2278,7 @@ function objAction(o) {
   return null;
 }
 function readMail() {
-  const tips = ['Market crate: anything you put in by 6pm, Tamsin collects and pays overnight.', 'Field work: hitch the Tiller to the Pip 40 and drive over Home Strip. Then swap to the Drill (it is full of barley).', 'Barley takes 8 days. When it turns gold, rent a Reaper at the co-op for 250c.', 'Grain sells on the co-op weigh pad. Prices drift daily; winter pays best if you can store it in the grain bin.', 'Garden crops need water every day. If you forget, they just wait.'];
+  const tips = ['The Vale: walk off the end of the farm road to see the valley map. Wild heirloom plants grow on Orchard Hill and the River Flats.', 'Plant wild seed next to shop seed of the same crop. When one is ripe and its neighbour is at least half grown, harvesting can give cross seeds.', 'Market crate: anything you put in by 6pm, Tamsin collects and pays overnight.', 'Field work: hitch the Tiller to the Pip 40 and drive over Home Strip. Then swap to the Drill (it is full of barley).', 'Barley takes 8 days. When it turns gold, rent a Reaper at the co-op for 250c.', 'Grain sells on the co-op weigh pad. Prices drift daily; winter pays best if you can store it in the grain bin.', 'Garden crops need water every day. If you forget, they just wait.'];
   UI.say('Letter from the co-op', tips[(absDay() - 1) % tips.length]);
 }
 function askSleep() {
@@ -2063,13 +2289,13 @@ function openCrate() {
   UI.panel('Market crate', body => {
     body.appendChild(el('div', 'note', G.time < 18 * 60 ? 'Tamsin collects at 6pm and pays you overnight.' : 'Already collected today. Anything in here goes tomorrow at 6pm.'));
     const keys = Object.keys(G.inv).filter(k => ITEMS[k].crop || ITEMS[k].forage);
-    keys.forEach(k => { const pr = ITEMS[k].crop ? CROPS[k].sell : ITEMS[k].sell; body.appendChild(row(k, ITEMS[k].name + ' ×' + G.inv[k], money(pr) + ' each', null, 'Put all in', () => { G.crate[k] = (G.crate[k] || 0) + G.inv[k]; takeItem(k, G.inv[k]); Audio2.sfx('pick'); UI.refresh(); })); });
+    keys.forEach(k => { const pr = itemSell(k); body.appendChild(row(k, ITEMS[k].name + ' ×' + G.inv[k], money(pr) + ' each', null, 'Put all in', () => { G.crate[k] = (G.crate[k] || 0) + G.inv[k]; takeItem(k, G.inv[k]); Audio2.sfx('pick'); UI.refresh(); })); });
     const ck = Object.keys(G.crate);
     if (ck.length) { body.appendChild(el('div', 'note', '<b>In the crate</b> (worth ' + money(crateValue()) + ')')); ck.forEach(k => body.appendChild(row(k, ITEMS[k].name + ' ×' + G.crate[k], '', null, 'Take back', () => { addItem(k, G.crate[k]); delete G.crate[k]; UI.refresh(); }))); }
     if (!keys.length && !ck.length) body.appendChild(el('div', 'note', 'Harvest something from the garden first.'));
   });
 }
-function crateValue() { let n = 0; for (const k in G.crate) n += G.crate[k] * (ITEMS[k].crop ? CROPS[k].sell : ITEMS[k].sell); return n; }
+function crateValue() { let n = 0; for (const k in G.crate) n += G.crate[k] * itemSell(k); return n; }
 function openBin() {
   UI.panel('Grain bin', body => {
     body.appendChild(el('div', 'note', 'Holds ' + fmt(SILO_CAP) + ' ' + UNIT + '. Unload a harvester here, or bring a trailer and press Load to haul grain to the co-op. Storing grain for winter usually pays.'));
@@ -2102,10 +2328,10 @@ function openBoard() {
 
 // ---------- festivals ----------
 const FEST_LINES = {
-  bell: ['A good turnout. I counted.', 'Isn\'t this the best? I knew it would be.', 'Mm. Nice bell.', 'I brought seed buns. Have one.', 'Ring it properly this year, {name}.', 'The square looks like a painting today.'],
-  pull: ['I\'ll be keeping score. Officially.', 'Go on, {name}! Pull!', 'Easy on the clutch. Steady.', 'I made sled-shaped biscuits. Sorry.', 'In my day we pulled with horses. And won.', 'All that dust in the light. Lovely.'],
-  supper: ['One plate each. I wrote it down.', 'Pass the gravy! Who made the gravy?', 'Good table. Good people.', 'I baked the long loaf. It\'s very long.', 'Forty-one suppers. This is a good one.', 'Lanterns and faces. My favourite colours.'],
-  frost: ['Switch is ready. Ledger says so.', 'Cocoa for everyone! Wynn made it.', 'Wiring\'s mine. It\'ll hold.', 'I made cocoa. Too much cocoa.', 'Light it, Odile. Before my feet freeze.', 'The silos look like candles.'],
+  bell: ['A good turnout. I counted.', 'Isn\'t this the best? I knew it would be.', 'Mm. Nice bell.', 'I brought seed buns. Have one.', 'Ring it properly this year, {name}.', 'The square looks like a painting today.', 'Good seed, good people. Same thing really.'],
+  pull: ['I\'ll be keeping score. Officially.', 'Go on, {name}! Pull!', 'Easy on the clutch. Steady.', 'I made sled-shaped biscuits. Sorry.', 'In my day we pulled with horses. And won.', 'All that dust in the light. Lovely.', 'I prefer seed drills to sleds, but go on.'],
+  supper: ['One plate each. I wrote it down.', 'Pass the gravy! Who made the gravy?', 'Good table. Good people.', 'I baked the long loaf. It\'s very long.', 'Forty-one suppers. This is a good one.', 'Lanterns and faces. My favourite colours.', 'Everything on this table started as a seed.'],
+  frost: ['Switch is ready. Ledger says so.', 'Cocoa for everyone! Wynn made it.', 'Wiring\'s mine. It\'ll hold.', 'I made cocoa. Too much cocoa.', 'Light it, Odile. Before my feet freeze.', 'The silos look like candles.', 'The silos in lights. Grandmother would laugh.'],
 };
 function festivalActivity(f) {
   const key = f.id + G.year;
@@ -2115,7 +2341,7 @@ function festivalActivity(f) {
   else if (f.id === 'supper') {
     const keys = Object.keys(G.inv).filter(k => ITEMS[k].crop || ITEMS[k].forage || ITEMS[k].food);
     if (!keys.length) { UI.say('Long Table Supper', 'Bring something from your farm or the café to put on the table.'); return; }
-    UI.panel('Put one thing on the table', body => { const grid = el('div', 'grid'); keys.forEach(k => { const c = el('div', 'cell'); c.appendChild(iconCanvas(k)); c.appendChild(el('div', null, ITEMS[k].name)); c.onclick = () => { UI.close(); takeItem(k, 1); G.festDone[key] = 1; let love = 0; for (const n of VILLAGERS) { const pts = n.loves.includes(k) ? GIFT_PTS.love : n.likes.includes(k) ? GIFT_PTS.like : n.dislikes.includes(k) ? 0 : GIFT_PTS.neutral; if (pts >= GIFT_PTS.love) love++; addPts(n.id, pts); } Audio2.sfx('heart'); UI.say('', '<i>The ' + ITEMS[k].name.toLowerCase() + ' goes round the table. ' + (love ? love + ' of your neighbours clearly love it.' : 'Everyone takes a little.') + ' Lanterns come on, and there are six short toasts: to the co-op, the bakery, the machines, the painters, Hester\'s forty-one years, and to Bellbrook\'s new farmer.</i>'); }; grid.appendChild(c); }); body.appendChild(grid); });
+    UI.panel('Put one thing on the table', body => { const grid = el('div', 'grid'); keys.forEach(k => { const c = el('div', 'cell'); c.appendChild(iconCanvas(k)); c.appendChild(el('div', null, ITEMS[k].name)); c.onclick = () => { UI.close(); takeItem(k, 1); G.festDone[key] = 1; let love = 0; for (const n of VILLAGERS) { const bk = baseKey(k), pts = n.loves.includes(bk) ? GIFT_PTS.love : n.likes.includes(bk) ? GIFT_PTS.like : n.dislikes.includes(bk) ? 0 : GIFT_PTS.neutral; if (pts >= GIFT_PTS.love) love++; addPts(n.id, pts); } Audio2.sfx('heart'); UI.say('', '<i>The ' + ITEMS[k].name.toLowerCase() + ' goes round the table. ' + (love ? love + ' of your neighbours clearly love it.' : 'Everyone takes a little.') + ' Lanterns come on, and there are six short toasts: to the co-op, the bakery, the machines, the painters, Hester\'s forty-one years, and to Bellbrook\'s new farmer.</i>'); }; grid.appendChild(c); }); body.appendChild(grid); });
   } else if (f.id === 'frost') UI.say('Frost Lights', 'The square is deep in snow. Grab a shovel and help clear it?', [['Help clear the square', () => { G.festDone[key] = 1; G.flags.frostLights = 1; addItem('lantern', 1); earn(300); Audio2.sfx('heart'); UI.say('Odile Brackwater', 'Three, two, one... <i>The co-op silos blaze with little lights.</i> Hester presses 300c and a Frost Lantern into your hands.'); }], ['Later', null, true]]);
 }
 function tractorPull(key) {
@@ -2228,6 +2454,8 @@ function render() {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const s = m.soil[m.i(x, y)]; if (s) ctx.drawImage(soilTile(s, m.fieldId[m.i(x, y)] >= 0), x * TS, y * TS); }
   // field borders for fields you don't have
   if (m.id === 'farm') for (const f of m.fields) if (!fieldMine(f.id)) { ctx.strokeStyle = 'rgba(110,78,53,.8)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.strokeRect(f.x * TS + .5, f.y * TS + .5, f.w * TS - 1, f.h * TS - 1); ctx.setLineDash([]); }
+  // wild heirloom plants
+  for (const w of WILD[m.id] || []) { const ready = wildReady(w); ctx.drawImage(SPR('wild' + w.crop + ready + G.season, () => { const [c, g] = mkCanvas(TS, TS + 4); px(g, 2, 13, 12, 4, '#6e9a45'); drawCrop(g, 0, 0, CROPS[w.crop], CROPS[w.crop].seasons.includes(G.season) ? (ready ? 3 : 2) : 1, false); px(g, 13, 8, 1, 7, '#6e4e35'); px(g, 11, 6, 5, 3, ready ? '#fbf6ea' : '#c9c3b6'); return c; }), w.x * TS, w.y * TS - 2); }
   // sprinklers, forage
   for (const q of G.spr) if (q.map === m.id) ctx.drawImage(itemIcon(q.k), q.x * TS, q.y * TS);
   for (const q of G.forage) if (q.map === m.id && q.x >= x0 && q.x <= x1 && q.y >= y0 && q.y <= y1) ctx.drawImage(itemIcon(q.id), q.x * TS, q.y * TS + Math.sin(performance.now() / 400 + q.x) * 1);
@@ -2318,6 +2546,7 @@ function handleKeys() {
   if (Input.take('Space') || Input.take('KeyE') || Input.take('Enter')) { Audio2.unlock(); doAction(); }
   if (Input.take('KeyF')) { if (G.p.veh) exitVehicle(); else { const v = nearVehicle(); if (v) enterVehicle(v); } }
   if (Input.take('KeyR')) toggleWork();
+  if (Input.take('KeyH')) { const v = G.p.veh && vehById(G.p.veh); if (v && v.imp) detach(v); }
   if (Input.take('KeyB') || Input.take('KeyI')) openBag();
   if (Input.take('KeyQ')) openSeedPicker();
   for (let i = 0; i < TOOLBAR.length; i++) if (Input.take('Digit' + (i + 1))) { G.tool = i; UI.hud(); }
@@ -2340,7 +2569,7 @@ function showTitle() {
   for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#e6c870' : '#d9b45a'; g.fillRect(0, 44 + i * 3.5, 160, 3); }
   const s1 = siloSprite(false); g.drawImage(s1, 116, -2, 30, 48);
   const tr = vehicleSprite({ kind: 'tractor', col: '#4f8c86', col2: '#3f7570', size: 1 }); g.drawImage(tr, 30, 26, 64, 48);
-  const h = el('h1', null, TITLE); const sub = el('div', 'sub', 'Bellbrook Farm · a small town · big fields');
+  const h = el('h1', null, TITLE); const sub = el('div', 'sub', 'Breed heirloom seeds · drive big fields · find your place in the Vale');
   t.appendChild(c); t.appendChild(h); t.appendChild(sub);
   if (has) { const b = el('button', 'pb', 'Continue'); b.onclick = () => { Audio2.unlock(); loadGame(); }; t.appendChild(b); }
   const nb = el('button', 'pb' + (has ? ' alt' : ''), 'New farm');
