@@ -983,6 +983,7 @@ function parseMap(m, rows, R, legend) {
 function buildFarm() {
   const m = new GameMap('farm', 60, 45), R = srng(1234);
   parseMap(m, FARM_MAP, R, { T: 'border', '.': 'grass', '~': 'water', '=': 'road', '>': 'road', ':': 'yard', '#': 'fence', g: 'soil', '1': 'field', '2': 'field', '3': 'field', '4': 'field' });
+  m.set(8, 10, 'yard'); m.set(9, 10, 'yard'); // north gate from the house into the garden
   m.fields = FIELD_INFO.map((f, i) => ({ id: i, x: f.x, y: f.y, w: f.w, h: f.h }));
   for (const f of m.fields) for (let y = f.y; y < f.y + f.h; y++) for (let x = f.x; x < f.x + f.w; x++) {
     m.fieldId[m.i(x, y)] = f.id;
